@@ -259,7 +259,7 @@ p {
 
 /* Sections Common */
 .section {
-  padding: 5rem 3rem;
+  padding: 6rem 2rem;
   max-width: 1280px;
   margin: 0 auto;
 }
@@ -464,7 +464,7 @@ p {
   flex-direction: column;
   align-items: center;
   border-radius: 30px;
-  padding: 2rem 2rem;
+  padding: 6rem 2rem;
   margin: 2rem;
   max-width: calc(100% - 4rem);
 }

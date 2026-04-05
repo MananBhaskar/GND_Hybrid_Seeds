@@ -117,7 +117,7 @@ function App() {
         </div>
 
         <div className="engineered-image">
-          <img src="./Enginerr_image.png" alt="Scientist in field" />
+          <img src="https://images.unsplash.com/photo-1599813358983-4a1d3032d169?q=80&w=800&auto=format&fit=crop" alt="Scientist in field" />
           <div className="floating-badge">
             <span className="badge-number">10k+</span>
             <span className="badge-text">Farmers across 15 Indian States</span>
