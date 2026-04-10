@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
 import { Instagram, Facebook, Mail, ArrowRight, MapPin, Phone, Globe, Share2, Users, Tractor, ChevronDown, ChevronUp } from 'lucide-react';
+import './Contact.css';
 
 function Contact() {
   const [openFaq, setOpenFaq] = useState(0);

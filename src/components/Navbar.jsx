@@ -16,13 +16,13 @@ function Navbar() {
         </div>
         <ul className="nav-links">
           <li><Link to="/" className={currentPath === '/' ? 'active' : ''}>Home</Link></li>
-          <li><Link to="#">About Us</Link></li>
-          <li><Link to="#">Products</Link></li>
+          <li><Link to="/about" className={currentPath === '/about' ? 'active' : ''}>About Us</Link></li>
+          <li><Link to="/products" className={currentPath === '/products' ? 'active' : ''}>Products</Link></li>
           <li><Link to="/contact" className={currentPath === '/contact' ? 'active' : ''}>Contact Us</Link></li>
         </ul>
         <div className="nav-actions">
           <button className="btn btn-outline text-black border-none" style={{ fontWeight: 600 }}>Seed Catalog</button>
-          <button className="btn btn-primary" style={{ backgroundColor: '#0a5229' }}>Get Started</button>
+          <button className="btn btn-primary" style={{ backgroundColor: '#0a5229' }}>Downlad Catalog <Download /></button>
           <Menu className="mobile-menu" size={24} />
         </div>
       </div>

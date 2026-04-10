@@ -4,7 +4,11 @@ import './App.css';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import Contact from './pages/Contact';
+import About from './pages/About/About';
+import Contact from './pages/Contact/Contact';
+import Products from './pages/Products/Products';
+import ProductDetails from './pages/Products/ProductDetails';
+import VarietyDetails from './pages/Products/VarietyDetails';
 
 function App() {
   return (
@@ -13,6 +17,10 @@ function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/products/:id" element={<ProductDetails />} />
+          <Route path="/products/:id/variety/:varietyId" element={<VarietyDetails />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
         <Footer />
