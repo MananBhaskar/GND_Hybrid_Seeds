@@ -1,131 +1,47 @@
 export const productsData = [
   {
     id: 1,
-    name: "GND Super Gold Tomato",
-    varieties: "4 Varieties",
-    image: "/seed_bag.png",
-    description: "High yielding tomatoes characterized by vibrant colors and remarkable disease resistance, making them perfect for local markets and long distance transport.",
-    features: [
-      "Disease Resistant",
-      "High Yield Potential",
-      "Excellent Shelf Life",
-      "Adaptable to varying soil conditions"
-    ],
+    name: "Beet Root",
+    varieties: "1 Variety",
+    image: "./product_pics/beetroot_main.jpg",
     varietiesList: [
       {
         varietyId: "v1-1",
-        name: "Super Gold T-1",
-        type: "Hybrid Seed",
-        cropName: "Tomato",
-        traits: "Early maturity, round shape, 80-100g",
-        description: "Super Gold T-1 is bred for rapid growth cycles, ensuring early entry to the market with an exceptionally round fruit shape.",
+        name: "Latika",
+        type: "O.P",
+        cropName: "Beetroot",
+        image: "./Crops/Beetroot/Latika(1).png",
         benefits: [
-          "Early market advantage due to short maturity.",
-          "High immunity to tomato leaf curl virus.",
-          "Maintains firmness during transport over 300+ km."
+          "Higher yield per acre.",
+          "Better disease resistance.",
+          "Tolerates heat, drought, and stress.",
+          "Faster growth and early harvest.",
+          "Lower pesticide requirement."
         ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "60-65 Days" },
-          { label: "Sowing Season", value: "Summer / Kharif" },
-          { label: "Fruit Weight", value: "80-100g" },
-          { label: "Shape", value: "Round" }
+        Parameters: [
+          { label: "First Harvest", value: "60 Days after Sowing" },
+          { label: "Seed Quantity per acre", value: "4-6 kg" },
+          { label: "Sowing Distance between plants ", value: "4-6 inches" },
+
         ],
-        physicalFeatures: [
-          "Compact bushy plant habit.",
-          "Fruit exhibits a uniform bright red color.",
-          "Dense internal flesh with minimal gel."
+        ObservableTraits: [
+          { label: "Color", value: "Dark Red" },
+          { label: "Shape", value: "Globe Shaped" },
+          { label: "Fruit Weight", value: "80-100 gm" },
+
         ]
       },
-      {
-        varietyId: "v1-2",
-        name: "Super Gold T-2",
-        type: "Hybrid Seed",
-        cropName: "Tomato",
-        traits: "Medium maturity, oval shape, excellent transportability",
-        description: "An oval-shaped variant that balances yield with superior skin thickness, dramatically reducing post-harvest losses.",
-        benefits: [
-          "Extended shelf life up to 14 days post-harvest.",
-          "High tolerance to early blight.",
-          "Ideal for processing and purees due to low water content."
-        ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "70-75 Days" },
-          { label: "Sowing Season", value: "Rabi" },
-          { label: "Fruit Weight", value: "90-110g" },
-          { label: "Shape", value: "Blocky Oval" }
-        ],
-        physicalFeatures: [
-          "Semi-determinate growth.",
-          "Thick fruit walls.",
-          "Deep red coloration when fully ripe."
-        ]
-      },
-      {
-        varietyId: "v1-3",
-        name: "Super Gold T-3",
-        type: "Hybrid Seed",
-        cropName: "Tomato",
-        traits: "High heat tolerance, flat-round, 90-110g",
-        description: "Specifically selected for peak summer cultivation, capable of fruiting even when temperatures soar above historical averages.",
-        benefits: [
-          "Maintains fruit set in temperatures up to 40°C.",
-          "Resistant to blossom end rot.",
-          "High lycopene content for premium market pricing."
-        ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "65-70 Days" },
-          { label: "Sowing Season", value: "Late Summer" },
-          { label: "Fruit Weight", value: "90-110g" },
-          { label: "Shape", value: "Flat-Round" }
-        ],
-        physicalFeatures: [
-          "Broad leaf canopy prevents fruit sunburn.",
-          "Sturdy pedicels.",
-          "Smooth, unribbed shoulders."
-        ]
-      },
-      {
-        varietyId: "v1-4",
-        name: "Super Gold Premium",
-        type: "Hybrid Seed",
-        cropName: "Tomato",
-        traits: "Premium color, virus tolerant, long shelf life",
-        description: "The flagship tomato variety combining the absolute best disease resistance profiles with top-tier aesthetic fruit quality.",
-        benefits: [
-          "Unmatched combined resistance to TYLCV, ToMV, and Nematodes.",
-          "Extremely uniform grading size reduces sorting labor.",
-          "Highest market auction rates due to glossy finish."
-        ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "75-80 Days" },
-          { label: "Sowing Season", value: "Kharif / Rabi" },
-          { label: "Fruit Weight", value: "100-120g" },
-          { label: "Shape", value: "Square Round" }
-        ],
-        physicalFeatures: [
-          "Vigorous indeterminate growth requiring staking.",
-          "Extremely glossy, deep scarlet skin.",
-          "Firm, meaty texture."
-        ]
-      }
     ]
   },
   {
     id: 2,
-    name: "GND Pro-Yield Maize",
+    name: "Bhindi",
     varieties: "3 Varieties",
-    image: "/seed_bag.png",
-    description: "Drought-tolerant maize variety with strong stalks and heavy ears, providing steady output for challenging environments.",
-    features: [
-      "Drought Tolerant",
-      "Strong Stalks preventing lodging",
-      "Heavy Grain Weight",
-      "Early Maturity"
-    ],
+    image: "/maize_crop.png",
     varietiesList: [
       {
         varietyId: "v2-1",
-        name: "Pro-Yield M-100",
+        name: "Green Star",
         type: "Hybrid Corn",
         cropName: "Maize",
         traits: "Yellow grain, 100-110 days maturity",
@@ -149,248 +65,254 @@ export const productsData = [
       },
       {
         varietyId: "v2-2",
-        name: "Pro-Yield M-200",
-        type: "Hybrid Corn",
-        cropName: "Maize",
-        traits: "Orange-yellow grain, excellent fodder quality",
-        description: "A dual-purpose maize hybrid providing both high-quality grain and exceptional green fodder for dairy framing applications.",
+        name: "Saira",
+        type: "Super Selection",
+        cropName: "Bhindi",
+        image: "./Crops/Bhindi/Saira/Saira(1).png",
         benefits: [
-          "Stays green even at the time of grain harvest.",
-          "Highly palatable stalks improve dairy output.",
-          "Resistant to Turcicum leaf blight."
+          "Higher yield per acre.",
+          "Better disease resistance.",
+          "Tolerates heat, drought, and stress.",
+          "Faster growth and early harvest.",
         ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "115-120 Days" },
-          { label: "Grain Color", value: "Orange-Yellow" },
-          { label: "Fodder Yield", value: "Very High" },
-          { label: "Plant Height", value: "Tall (200cm+)" }
+        Parameters: [
+          { label: "First Harvest", value: "40-45 Days" },
+          { label: "Seed Quantity per acre", value: "5-6 kg" },
+          { label: "Sowing Distance between plants ", value: "30-45 cm" },
+
         ],
-        physicalFeatures: [
-          "Flint to semi-flint grain type.",
-          "Thick stalks with strong brace roots.",
-          "Broad, dark green leaves."
+        ObservableTraits: [
+          { label: "Fruit Color", value: "Dark Green" },
+          { label: "Fruit Length", value: "15-16 cm" },
+          { label: "Fruit Width", value: "1.3-1.5 cm" },
+          { label: "Plant Height", value: "Tall" },
         ]
       },
       {
         varietyId: "v2-3",
-        name: "Pro-Yield Elite",
-        type: "Hybrid Corn",
-        cropName: "Maize",
-        traits: "High starch content, perfect for industrial use",
-        description: "Developed strictly for peak industrial yield. This hybrid expresses a massive starch matrix highly valued by the processing sector.",
+        name: "Super Pari",
+        type: "F1 Hybrid",
+        cropName: "Bhindi",
         benefits: [
-          "Premium procurement rates from starch mills.",
-          "Extremely high test-weight grains.",
-          "Strong root systems prevent wind lodging."
+          "Higher yield per acre.",
+          "Better disease resistance.",
+          "Medium Tolerane to YVMV and Elev.",
+          "Tolerates heat, drought, and stress.",
+          "Faster growth and early harvest.",
         ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "120-130 Days" },
-          { label: "Starch Content", value: "72%+" },
-          { label: "Yield Potential", value: "40-45 q/acre" },
-          { label: "Cob Size", value: "Large & Girthy" }
+        Parameters: [
+          { label: "First Harvest", value: "40-45 Days" },
+          { label: "Seed Quantity per acre", value: "4-5 kg" },
+          { label: "Sowing distance between plants ", value: "30-45 cm" },
+
         ],
-        physicalFeatures: [
-          "Deep orange dent grains.",
-          "Heavy cob weight.",
-          "Erect leaf orientation for close planting."
+        ObservableTraits: [
+          { label: "Fruit Color", value: "Deep Dark Green" },
+          { label: "Fruit Length", value: "12-14 cm" },
+          { label: "Fruit Width", value: "1.5-1.8 cm" },
         ]
       }
     ]
   },
   {
     id: 3,
-    name: "GND Emerald Chili",
-    varieties: "5 Varieties",
-    image: "/seed_bag.png",
-    description: "Produces an abundance of spicy, green chilies with excellent shelf life. Highly sought after by both local grids and export markets.",
-    features: [
-      "High Pungency",
-      "Continuous Picking",
-      "Virus Tolerant",
-      "Attractive Dark Green Color"
-    ],
+    name: "BitterGourd",
+    varieties: "4 Varieties",
+    image: "/chili_crop.png",
     varietiesList: [
       {
         varietyId: "v3-1",
-        name: "Emerald C-1",
-        type: "Hybrid Seed",
-        cropName: "Chili",
-        traits: "Light green, high pungency, 8-10 cm",
-        description: "A highly pungent light-green chili designed for the fresh market. It boasts an incredibly early first-pick date.",
+        name: "Amanat",
+        type: "F1 Hybrid",
+        cropName: "BitterGourd",
         benefits: [
-          "Quick returns on investment with early harvests.",
-          "Extremely spicy flavor profile favored by regional cuisines.",
-          "Tolerant to sucking pests."
+          "Higher yield per acre.",
+          "Higher demand in market → better price.",
+          "Faster growth and early harvest.",
         ],
-        technicalSpecifications: [
-          { label: "First Picking", value: "55-60 Days" },
-          { label: "Length", value: "8-10 cm" },
-          { label: "Pungency", value: "Very High" },
-          { label: "Fruit Color", value: "Light Green" }
+        Parameters: [
+          { label: "First Harvest", value: "50-55 Days" },
+          { label: "Seed Quantity per acre", value: "2.5-4 kg" },
+          { label: "Sowing distance between plants ", value: "15-20 cm" },
+
         ],
-        physicalFeatures: [
-          "Pendant bearing habit.",
-          "Slightly wrinkled skin texture.",
-          "Dense branching pattern."
+        ObservableTraits: [
+          { label: "Fruit Color", value: " Dark Green" },
+          { label: "Fruit Length", value: "25-28cm" },
+          { label: "Fruit Weight", value: "110-125gm" },
         ]
       },
       {
         varietyId: "v3-2",
-        name: "Emerald C-2",
-        type: "Hybrid Seed",
-        cropName: "Chili",
-        traits: "Dark green, medium pungency, excellent shelf life",
-        description: "A smooth, dark green chili with an incredibly robust skin, enabling long-distance transport without shriveling.",
+        name: "Areet",
+        type: "F1 Hybrid",
+        cropName: "BitterGourd",
+
         benefits: [
-          "Stays fresh and turgid for days post-harvest.",
-          "Consistent uniform length prevents rejection.",
-          "Resistant to powdery mildew."
+          "Higher yield per acre.",
+          "Better tolerance to common diseases.",
+          "Higher demand in market → better price.",
+          "Faster growth and early harvest.",
         ],
-        technicalSpecifications: [
-          { label: "First Picking", value: "65-70 Days" },
-          { label: "Length", value: "10-12 cm" },
-          { label: "Pungency", value: "Medium" },
-          { label: "Fruit Color", value: "Dark Green" }
+        Parameters: [
+          { label: "First Harvest", value: "50-55 Days" },
+          { label: "Seed Quantity per acre", value: "2.5-4 kg" },
+          { label: "Sowing distance between plants ", value: "15-20 cm" },
+
         ],
-        physicalFeatures: [
-          "Smooth, glossy fruit surface.",
-          "Straight and firm pods.",
-          "Tall erect plant structure."
+        ObservableTraits: [
+          { label: "Fruit Color", value: " Shining Green" },
+          { label: "Fruit Length", value: "20-22 cm" },
+          { label: "Fruit Weight", value: "130-150 gm" },
         ]
       },
       {
         varietyId: "v3-3",
-        name: "Emerald C-3",
-        type: "Hybrid Seed",
-        cropName: "Chili",
-        traits: "Dual purpose (green/dry), high yield",
-        description: "A highly versatile hybrid that dries effortlessly into a vibrant red powder, while remaining profitable when sold fresh.",
+        name: "Kareli",
+        type: "F1 Hybrid",
+        cropName: "BitterGourd",
         benefits: [
-          "Dual market (fresh or dry) provides price security.",
-          "High color retention when sun-dried (high ASTA).",
-          "Tolerant to fruit rot and anthracnose."
+          "Higher yield per acre.",
+          "Better tolerance to common diseases.",
+          "Higher demand in market → better price.",
+          "Faster growth and early harvest.",
+          "Performs well in various climates.",
         ],
-        technicalSpecifications: [
-          { label: "First Picking", value: "70-75 Days" },
-          { label: "Yield Type", value: "Green / Red Dry" },
-          { label: "ASTA Value", value: "High" },
-          { label: "Fruit Color", value: "Green turning Deep Red" }
+        Parameters: [
+          { label: "First Harvest", value: "55-60 Days" },
+          { label: "Seed Quantity per acre", value: "2.5-4 kg" },
+          { label: "Sowing distance between plants ", value: "15-20 cm" },
         ],
-        physicalFeatures: [
-          "Medium thick walls to aid drying.",
-          "Slight curve at the tip.",
-          "Vigorous semi-spreading habit."
+        ObservableTraits: [
+          { label: "Fruit Color", value: " Shining Green" },
+          { label: "Fruit Length", value: "25-30cm" },
+          { label: "Fruit Weight", value: "110-125gm" },
         ]
       },
       {
         varietyId: "v3-4",
-        name: "Emerald Flame",
-        type: "Hybrid Seed",
-        cropName: "Chili",
-        traits: "Very high pungency, export quality",
-        description: "Our hottest commercial variety, tailored specifically for the spice extract (oleoresin) and export powder markets.",
+        name: "White King",
+        type: "F1 Hybrid",
+        cropName: "Bitter Gourd",
         benefits: [
-          "Premium price at industrial spice procurements.",
-          "High capsaicin levels.",
-          "Excellent field holding capacity."
+          "Higher yield per acre.",
+          "Better tolerance to common diseases.",
+          "Higher demand in market → better price.",
+          "Faster growth and early harvest.",
+          "Performs well in various climates."
         ],
-        technicalSpecifications: [
-          { label: "First Picking", value: "75-80 Days" },
-          { label: "Pungency (SHU)", value: "Extremely High" },
-          { label: "Length", value: "6-8 cm" },
-          { label: "Capsaicin Content", value: "Premium" }
+        Parameters: [
+          { label: "First Harvest", value: "55-60 Days" },
+          { label: "Seed Quantity per acre", value: "2.5-4 kg" },
+          { label: "Sowing distance between plants ", value: "15-20 cm" },
         ],
-        physicalFeatures: [
-          "Small, highly wrinkled pods.",
-          "Upright cluster bearing.",
-          "Dark red when fully mature."
-        ]
-      },
-      {
-        varietyId: "v3-5",
-        name: "Emerald Compact",
-        type: "Hybrid Seed",
-        cropName: "Chili",
-        traits: "Short internodes, high density planting",
-        description: "Bred for modern intensive farming, allowing for nearly double the plant population per acre compared to standard varieties.",
-        benefits: [
-          "Massive yield bumps due to high-density planting.",
-          "Easier harvesting due to concentrated fruiting.",
-          "Highly resistant to leaf curl virus."
-        ],
-        technicalSpecifications: [
-          { label: "First Picking", value: "60-65 Days" },
-          { label: "Spacing", value: "45cm x 30cm" },
-          { label: "Length", value: "9-11 cm" },
-          { label: "Growth Habit", value: "Compact Determinate" }
-        ],
-        physicalFeatures: [
-          "Very short internodal distances.",
-          "Umbrella-like canopy protects fruit.",
-          "Heavy clustered fruit set."
+        ObservableTraits: [
+          { label: "Fruit Color", value: " Light Green Color" },
+          { label: "Fruit Length", value: "15-20cm" },
+          { label: "Fruit Weight", value: "130-150 gm" },
         ]
       }
     ]
   },
   {
     id: 4,
-    name: "GND Royal Wheat",
-    varieties: "2 Varieties",
-    image: "/seed_bag.png",
-    description: "Premium wheat seeds developed for maximum grain fill and resistance to rust diseases. Ensures a plentiful harvest.",
-    features: [
-      "Rust Resistant",
-      "High Protein Content",
-      "Excellent Tillering",
-      "Wide Adaptability"
-    ],
+    name: "Bottle Gourd",
+    varieties: "4 Varieties",
+    image: "/wheat_crop.png",
     varietiesList: [
       {
         varietyId: "v4-1",
-        name: "Royal W-Gold",
-        type: "Wheat Seed",
-        cropName: "Wheat",
-        traits: "High protein, amber grain, rust resistant",
-        description: "An early-sown premium wheat offering amber grains highly valued by the baking and milling industry.",
+        name: "Jeetu",
+        type: "F1 Hybrid",
+        cropName: "Bottle Gourd",
+
         benefits: [
-          "Premium market price due to high gluten index.",
-          "Strong resistance to Yellow & Brown Rust.",
-          "Doesn't shatter easily during mechanical harvesting."
+          "Higher yield per acre.",
+          "Better tolerance to common diseases.",
+          "Higher demand in market → better price.",
+          "Faster growth and early harvest.",
+          "Performs well in various climates."
         ],
-        technicalSpecifications: [
-          { label: "Sowing Time", value: "Early to Normal (Nov)" },
-          { label: "Maturity", value: "130-135 Days" },
-          { label: "Protein Content", value: "12-13%" },
-          { label: "Plant Height", value: "95-100 cm" }
+        Parameters: [
+          { label: "First Harvest", value: "55-60 Days" },
+          { label: "Seed Quantity per acre", value: "1-2 kg" },
+          { label: "Sowing distance between plants ", value: "40-60 cm" },
         ],
-        physicalFeatures: [
-          "Bold, hard, amber, and lustrous grains.",
-          "Erect dark green leaves.",
-          "Dense earheads with a high grain count."
+        ObservableTraits: [
+          { label: "Fruit Color", value: " Shining Green Color" },
+          { label: "Fruit Length", value: "40-45cm" },
+          { label: "Fruit Weight", value: "600-700 gm" },
+          { label: "Fruit Shape", value: "Cylindrical Long Shape" },
         ]
       },
       {
         varietyId: "v4-2",
-        name: "Royal W-Plus",
-        type: "Wheat Seed",
-        cropName: "Wheat",
-        traits: "Late sown variety, heat tolerant during grain filling",
-        description: "Perfect for farmers rotating from late-harvest crops like sugarcane or potato, specifically tolerating terminal heat stress in March.",
+        name: "Jeven",
+        type: "F1 Hybrid",
+        cropName: "Bottle Gourd",
         benefits: [
-          "Maintains grain weight despite soaring late-season temperatures.",
-          "Rapid early growth to catch up on lost time.",
-          "Excellent response to late fertilization."
+          "Higher yield per acre.",
+          "Better tolerance to common diseases.",
+          "Higher demand in market → better price.",
+          "Faster growth and early harvest.",
+          "Performs well in various climates."
         ],
-        technicalSpecifications: [
-          { label: "Sowing Time", value: "Late (Dec - Jan)" },
-          { label: "Maturity", value: "115-120 Days" },
-          { label: "Terminal Heat Tolerance", value: "High" },
-          { label: "Plant Height", value: "85-90 cm" }
+        Parameters: [
+          { label: "First Harvest", value: "55-60 Days" },
+          { label: "Seed Quantity per acre", value: "1-2 kg" },
+          { label: "Sowing distance between plants ", value: "40-60 cm" },
         ],
-        physicalFeatures: [
-          "Slightly smaller, but intensely dense grains.",
-          "Stiff straw preventing lodging during spring winds.",
-          "Quick canopy coverage."
+        ObservableTraits: [
+          { label: "Fruit Color", value: "Green Color" },
+          { label: "Fruit Weight", value: "1100-1300 gm" },
+          { label: "Fruit Shape", value: "Oval round Shape" },
+        ]
+      },
+      {
+        varietyId: "v4-3",
+        name: "Jugnu",
+        type: "F1 Hybrid",
+        cropName: "Bottle Gourd",
+        benefits: [
+          "Higher yield per acre.",
+          "Better tolerance to common diseases.",
+          "Higher demand in market → better price.",
+          "Faster growth and early harvest.",
+          "Performs well in various climates."
+        ],
+        Parameters: [
+          { label: "First Harvest", value: "50-55 Days" },
+          { label: "Seed Quantity per acre", value: "1-2 kg" },
+          { label: "Sowing distance between plants ", value: "40-60 cm" },
+        ],
+        ObservableTraits: [
+          { label: "Fruit Color", value: "Light Green Color" },
+          { label: "Fruit Weight", value: "1100-1300 gm" },
+          { label: "Fruit Shape", value: "Oval round with slight neck Shape" },
+        ]
+      },
+      {
+        varietyId: "v4-4",
+        name: "Jyoti",
+        type: "F1 Hybrid",
+        cropName: "Bottle Gourd",
+        benefits: [
+          "Higher yield per acre.",
+          "Better tolerance to common diseases.",
+          "Higher demand in market → better price.",
+          "Faster growth and early harvest.",
+          "Performs well in various climates."
+        ],
+        Parameters: [
+          { label: "First Harvest", value: "50-55 Days" },
+          { label: "Seed Quantity per acre", value: "1-2 kg" },
+          { label: "Sowing distance between plants ", value: "40-60 cm" },
+        ],
+        ObservableTraits: [
+          { label: "Fruit Color", value: "Light Green Color" },
+          { label: "Fruit Weight", value: "600-700 gm" },
+          { label: "Fruit Shape", value: "Cylindrical Long Shape" },
+          { label: "Fruit Length", value: "45-50cm" },
         ]
       }
     ]
@@ -399,7 +321,7 @@ export const productsData = [
     id: 5,
     name: "GND Golden Mustard",
     varieties: "6 Varieties",
-    image: "/seed_bag.png",
+    image: "/mustard_crop.png",
     description: "A vigorous mustard variety that produces high oil-content seeds. It shows great resilience against common pests.",
     features: [
       "High Oil Content",
@@ -558,7 +480,7 @@ export const productsData = [
     id: 6,
     name: "GND Crunchy Cabbage",
     varieties: "3 Varieties",
-    image: "/seed_bag.png",
+    image: "/cabbage_crop.png",
     description: "Compact and uniform cabbage heads with outstanding field holding capacity and crisp texture.",
     features: [
       "Excellent Field Holding",
@@ -645,7 +567,7 @@ export const productsData = [
     id: 7,
     name: "GND Hearty Onion",
     varieties: "4 Varieties",
-    image: "/seed_bag.png",
+    image: "/onion_crop.png",
     description: "Known for its extended storage life and pungent flavor, this onion variety thrives in various climates.",
     features: [
       "Long Storage Life",
@@ -756,7 +678,7 @@ export const productsData = [
     id: 8,
     name: "GND Sweet Capsicum",
     varieties: "5 Varieties",
-    image: "/seed_bag.png",
+    image: "/capsicum_crop.png",
     description: "Blocky, thick-walled capsicums that mature to a vibrant color, offering sweet flavor and excellent export quality.",
     features: [
       "Thick Walled",

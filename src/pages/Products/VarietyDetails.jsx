@@ -31,9 +31,10 @@ function VarietyDetails() {
           </ul>
         );
       case 'technical':
+        const specs = variety.Parameters || variety.technicalSpecifications || [];
         return (
           <div className="tech-specs-grid">
-            {variety.technicalSpecifications.map((spec, idx) => (
+            {specs.map((spec, idx) => (
               <div key={idx} className="tech-spec-item">
                 <span className="spec-label">{spec.label}</span>
                 <span className="spec-value">{spec.value}</span>
@@ -42,10 +43,28 @@ function VarietyDetails() {
           </div>
         );
       case 'physical':
+        const features = variety.ObservableTraits || variety.Observabletraits || variety.physicalFeatures || [];
+        const isObjectFormat = features.length > 0 && typeof features[0] === 'object';
+
+        if (isObjectFormat) {
+          return (
+            <div className="tech-specs-grid">
+              {features.map((feature, idx) => (
+                <div key={idx} className="tech-spec-item">
+                  <span className="spec-label">{feature.label}</span>
+                  <span className="spec-value">{feature.value}</span>
+                </div>
+              ))}
+            </div>
+          );
+        }
+
         return (
           <ul className="tab-list">
-            {variety.physicalFeatures.map((feature, idx) => (
-              <li key={idx}><CheckCircle size={20} color="var(--primary-green)" className="tab-icon" /> {feature}</li>
+            {features.map((feature, idx) => (
+              <li key={idx}>
+                <CheckCircle size={20} color="var(--primary-green)" className="tab-icon" /> {feature}
+              </li>
             ))}
           </ul>
         );
@@ -67,37 +86,32 @@ function VarietyDetails() {
           </div>
           <div className="variety-intro">
             <h1>{variety.name}</h1>
-            <p className="variety-traits">{variety.traits}</p>
-            <p className="variety-desc">{variety.description}</p>
 
+            <div className="variety-table-box" style={{ marginTop: '2rem' }}>
+              <h3>Product Overview</h3>
+              <table className="overview-table">
+                <tbody>
+                  <tr>
+                    <td><strong>Variety Name</strong></td>
+                    <td>{variety.name}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Type of Product</strong></td>
+                    <td>{variety.type}</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Crop Name</strong></td>
+                    <td>{variety.cropName}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Section */}
+        {/* Bottom Section (Tabs only) */}
         <div className="variety-bottom">
-          {/* Left Table */}
-          <div className="variety-table-box">
-            <h3>Product Overview</h3>
-            <table className="overview-table">
-              <tbody>
-                <tr>
-                  <td><strong>Variety Name</strong></td>
-                  <td>{variety.name}</td>
-                </tr>
-                <tr>
-                  <td><strong>Type of Product</strong></td>
-                  <td>{variety.type}</td>
-                </tr>
-                <tr>
-                  <td><strong>Crop Name</strong></td>
-                  <td>{variety.cropName}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-
-          {/* Right Tabs */}
+          {/* Tabs */}
           <div className="variety-tabs-box">
             <div className="tabs-header">
               <button
@@ -110,13 +124,13 @@ function VarietyDetails() {
                 className={`tab-btn ${activeTab === 'technical' ? 'active' : ''}`}
                 onClick={() => setActiveTab('technical')}
               >
-                Technical Specifications
+                {variety.Parameters ? 'Parameters' : 'Technical Specifications'}
               </button>
               <button
                 className={`tab-btn ${activeTab === 'physical' ? 'active' : ''}`}
                 onClick={() => setActiveTab('physical')}
               >
-                Physical Features
+                {(variety.ObservableTraits || variety.Observabletraits) ? 'Observable Traits' : 'Physical Features'}
               </button>
             </div>
 
@@ -135,8 +149,8 @@ function VarietyDetails() {
 
         {/* View More Button at Bottom */}
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2rem' }}>
-          <Link to={`/products/${id}`} className="btn btn-primary" style={{ fontWeight: '600', padding: '1rem 3rem' }}>
-            View More Varieties of {product.name}
+          <Link to={`/contact`} className="btn btn-primary" style={{ fontWeight: '600', padding: '1rem 3rem' }}>
+            Contact Us for More Information
           </Link>
         </div>
       </div>

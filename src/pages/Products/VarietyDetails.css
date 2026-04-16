@@ -33,7 +33,7 @@
   display: grid;
   grid-template-columns: 1fr 1.5fr;
   gap: 4rem;
-  align-items: center;
+  align-items: start;
 }
 
 .variety-image-box {
@@ -76,10 +76,8 @@
 
 /* Bottom Section */
 .variety-bottom {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 3rem;
-  align-items: start;
+  display: block;
+  margin-top: 2rem;
 }
 
 /* Left Table Box */

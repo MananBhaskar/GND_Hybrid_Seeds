@@ -21,7 +21,7 @@ function Navbar() {
           <li><Link to="/contact" className={currentPath === '/contact' ? 'active' : ''}>Contact Us</Link></li>
         </ul>
         <div className="nav-actions">
-          <button className="btn btn-outline text-black border-none" style={{ fontWeight: 600 }}>Seed Catalog</button>
+
           <button className="btn btn-primary" style={{ backgroundColor: '#0a5229' }}>Downlad Catalog <Download /></button>
           <Menu className="mobile-menu" size={24} />
         </div>
