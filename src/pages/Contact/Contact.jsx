@@ -6,6 +6,7 @@ import './Contact.css';
 function Contact() {
   const [openFaq, setOpenFaq] = useState(0);
   const [formData, setFormData] = useState({
+<<<<<<< HEAD
     name: '',
     phone: '',
     email: '',
@@ -39,6 +40,18 @@ function Contact() {
     setSubmitSuccess(true);
     setTimeout(() => setSubmitSuccess(false), 5000);
   };
+=======
+    fullName: '',
+    phone: '',
+    email: '',
+    state: '',
+    message: '',
+  });
+  const [submitStatus, setSubmitStatus] = useState({ type: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+>>>>>>> a1cbc8371e6ef1fc879409efc401e01de23c3f15
 
   const faqs = [
     {
@@ -54,6 +67,73 @@ function Contact() {
       answer: "The minimum order quantity depends on the seed variety. Please reach out to our sales team specifying the seeds you are interested in."
     }
   ];
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((currentData) => ({
+      ...currentData,
+      [name]: name === 'phone' ? value.replace(/\D/g, '').slice(0, 10) : value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitStatus({ type: '', message: '' });
+
+    if (!formData.fullName || !formData.phone || !formData.state || !formData.message) {
+      setSubmitStatus({
+        type: 'error',
+        message: 'Please fill in your name, phone number, state, and message.',
+      });
+      return;
+    }
+
+    if (formData.phone.length !== 10) {
+      setSubmitStatus({
+        type: 'error',
+        message: 'Please enter a valid 10 digit phone number.',
+      });
+      return;
+    }
+
+    try {
+      setIsSubmitting(true);
+
+      const response = await fetch(`${apiUrl}/inquiries`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Could not submit inquiry.');
+      }
+
+      setFormData({
+        fullName: '',
+        phone: '',
+        email: '',
+        state: '',
+        message: '',
+      });
+      setSubmitStatus({
+        type: 'success',
+        message: 'Thank you. Your inquiry has been submitted successfully.',
+      });
+    } catch (error) {
+      setSubmitStatus({
+        type: 'error',
+        message: error.message || 'Something went wrong. Please try again.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <div className="contact-page">
@@ -73,6 +153,7 @@ function Contact() {
           <div className="contact-form-side">
             <h2>Send us a Message</h2>
             <form className="contact-form" onSubmit={handleSubmit}>
+<<<<<<< HEAD
               {submitSuccess && (
                 <div style={{ padding: '1rem', backgroundColor: '#dcfce3', color: '#166534', borderRadius: '8px', marginBottom: '1rem', border: '1px solid #bbf7d0' }}>
                   Thank you! Your message has been sent successfully.
@@ -82,24 +163,69 @@ function Contact() {
                 <div className="form-group">
                   <label>Full Name</label>
                   <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="e.g. Rajesh Kumar" required />
+=======
+              <div className="form-row">
+                <div className="form-group">
+                  <label>Full Name</label>
+                  <input
+                    type="text"
+                    name="fullName"
+                    value={formData.fullName}
+                    onChange={handleChange}
+                    placeholder="e.g. Rajesh Kumar"
+                    required
+                  />
+>>>>>>> a1cbc8371e6ef1fc879409efc401e01de23c3f15
                 </div>
                 <div className="form-group">
                   <label>Phone Number</label>
                   <div className="phone-input">
                     <span className="country-code">+91</span>
+<<<<<<< HEAD
                     <input type="text" name="phone" value={formData.phone} onChange={handleChange} placeholder="98765 43210" />
+=======
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="98765 43210"
+                      inputMode="numeric"
+                      required
+                    />
+>>>>>>> a1cbc8371e6ef1fc879409efc401e01de23c3f15
                   </div>
                 </div>
               </div>
               <div className="form-row">
                 <div className="form-group">
                   <label>Email Address</label>
+<<<<<<< HEAD
                   <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="rajesh@example.com" required />
+=======
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="rajesh@example.com"
+                  />
+>>>>>>> a1cbc8371e6ef1fc879409efc401e01de23c3f15
                 </div>
                 <div className="form-group">
                   <label>State</label>
                   <div className="select-wrapper" style={{ position: 'relative' }}>
+<<<<<<< HEAD
                     <select name="state" value={formData.state} onChange={handleChange} style={{ appearance: 'none', WebkitAppearance: 'none', MozAppearance: 'none', width: '100%' }}>
+=======
+                    <select
+                      name="state"
+                      value={formData.state}
+                      onChange={handleChange}
+                      required
+                      style={{ appearance: 'none', WebkitAppearance: 'none', MozAppearance: 'none', width: '100%' }}
+                    >
+>>>>>>> a1cbc8371e6ef1fc879409efc401e01de23c3f15
                       <option value="" disabled hidden>Select state</option>
                       <option value="Uttar Pradesh">Uttar Pradesh</option>
                       <option value="Punjab">Punjab</option>
@@ -113,9 +239,27 @@ function Contact() {
               </div>
               <div className="form-group">
                 <label>Message</label>
+<<<<<<< HEAD
                 <textarea name="message" value={formData.message} onChange={handleChange} placeholder="How can we help you today?" rows="4" required></textarea>
+=======
+                <textarea
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="How can we help you today?"
+                  rows="4"
+                  required
+                ></textarea>
+>>>>>>> a1cbc8371e6ef1fc879409efc401e01de23c3f15
               </div>
-              <button type="submit" className="btn btn-danger form-submit">Submit Inquiry</button>
+              {submitStatus.message && (
+                <p className={`form-status ${submitStatus.type}`}>
+                  {submitStatus.message}
+                </p>
+              )}
+              <button type="submit" className="btn btn-danger form-submit" disabled={isSubmitting}>
+                {isSubmitting ? 'Submitting...' : 'Submit Inquiry'}
+              </button>
             </form>
           </div>
 
