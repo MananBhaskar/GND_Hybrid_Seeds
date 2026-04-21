@@ -5,6 +5,40 @@ import './Contact.css';
 
 function Contact() {
   const [openFaq, setOpenFaq] = useState(0);
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    state: '',
+    message: ''
+  });
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) return; // basic validation
+    
+    // Save to localStorage
+    const existingSubmissions = JSON.parse(localStorage.getItem('contact_submissions')) || [];
+    const newSubmission = {
+      ...formData,
+      id: Date.now(),
+      date: new Date().toISOString()
+    };
+    localStorage.setItem('contact_submissions', JSON.stringify([newSubmission, ...existingSubmissions]));
+    
+    // Reset and show success msg
+    setFormData({ name: '', phone: '', email: '', state: '', message: '' });
+    setSubmitSuccess(true);
+    setTimeout(() => setSubmitSuccess(false), 5000);
+  };
 
   const faqs = [
     {
@@ -38,29 +72,34 @@ function Contact() {
           {/* Form Side */}
           <div className="contact-form-side">
             <h2>Send us a Message</h2>
-            <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
+            <form className="contact-form" onSubmit={handleSubmit}>
+              {submitSuccess && (
+                <div style={{ padding: '1rem', backgroundColor: '#dcfce3', color: '#166534', borderRadius: '8px', marginBottom: '1rem', border: '1px solid #bbf7d0' }}>
+                  Thank you! Your message has been sent successfully.
+                </div>
+              )}
               <div className="form-row">
                 <div className="form-group">
                   <label>Full Name</label>
-                  <input type="text" placeholder="e.g. Rajesh Kumar" />
+                  <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="e.g. Rajesh Kumar" required />
                 </div>
                 <div className="form-group">
                   <label>Phone Number</label>
                   <div className="phone-input">
                     <span className="country-code">+91</span>
-                    <input type="text" placeholder="98765 43210" />
+                    <input type="text" name="phone" value={formData.phone} onChange={handleChange} placeholder="98765 43210" />
                   </div>
                 </div>
               </div>
               <div className="form-row">
                 <div className="form-group">
                   <label>Email Address</label>
-                  <input type="email" placeholder="rajesh@example.com" />
+                  <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="rajesh@example.com" required />
                 </div>
                 <div className="form-group">
                   <label>State</label>
                   <div className="select-wrapper" style={{ position: 'relative' }}>
-                    <select defaultValue="" style={{ appearance: 'none', WebkitAppearance: 'none', MozAppearance: 'none', width: '100%' }}>
+                    <select name="state" value={formData.state} onChange={handleChange} style={{ appearance: 'none', WebkitAppearance: 'none', MozAppearance: 'none', width: '100%' }}>
                       <option value="" disabled hidden>Select state</option>
                       <option value="Uttar Pradesh">Uttar Pradesh</option>
                       <option value="Punjab">Punjab</option>
@@ -74,7 +113,7 @@ function Contact() {
               </div>
               <div className="form-group">
                 <label>Message</label>
-                <textarea placeholder="How can we help you today?" rows="4"></textarea>
+                <textarea name="message" value={formData.message} onChange={handleChange} placeholder="How can we help you today?" rows="4" required></textarea>
               </div>
               <button type="submit" className="btn btn-danger form-submit">Submit Inquiry</button>
             </form>

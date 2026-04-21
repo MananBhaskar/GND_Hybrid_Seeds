@@ -1,16 +1,16 @@
-export const productsData = [
+const staticProductsData = [
   {
     id: 1,
     name: "Beet Root",
     varieties: "1 Variety",
-    image: "./product_pics/beetroot_main.jpg",
+    image: "/product_pics/beetroot_main.jpg",
     varietiesList: [
       {
         varietyId: "v1-1",
         name: "Latika",
         type: "O.P",
         cropName: "Beetroot",
-        image: "./Crops/Beetroot/Latika(1).png",
+        image: "/Crops/Beetroot/Latika/Latika(1).png",
         benefits: [
           "Higher yield per acre.",
           "Better disease resistance.",
@@ -37,7 +37,7 @@ export const productsData = [
     id: 2,
     name: "Bhindi",
     varieties: "3 Varieties",
-    image: "/maize_crop.png",
+    image: "/Crops/Bhindi/Saira/Saira(1).png",
     varietiesList: [
       {
         varietyId: "v2-1",
@@ -68,7 +68,7 @@ export const productsData = [
         name: "Saira",
         type: "Super Selection",
         cropName: "Bhindi",
-        image: "./Crops/Bhindi/Saira/Saira(1).png",
+        image: "/Crops/Bhindi/Saira/Saira(1).png",
         benefits: [
           "Higher yield per acre.",
           "Better disease resistance.",
@@ -118,7 +118,7 @@ export const productsData = [
     id: 3,
     name: "BitterGourd",
     varieties: "4 Varieties",
-    image: "/chili_crop.png",
+    image: "/Crops/Bitter Gourd/Amanat/Amanat(1).png",
     varietiesList: [
       {
         varietyId: "v3-1",
@@ -218,7 +218,7 @@ export const productsData = [
     id: 4,
     name: "Bottle Gourd",
     varieties: "4 Varieties",
-    image: "/wheat_crop.png",
+    image: "/Crops/Bottle Gourd/Jeetu/Jeetu(1).png",
     varietiesList: [
       {
         varietyId: "v4-1",
@@ -810,3 +810,16 @@ export const productsData = [
     ]
   }
 ];
+
+// Mock database merge: Combine static data with any newly added products from Admin Dashboard.
+// In a real app, this would be an API call to a backend database.
+let customProducts = [];
+try {
+  if (typeof window !== 'undefined') {
+    customProducts = JSON.parse(localStorage.getItem('admin_added_products')) || [];
+  }
+} catch (e) {
+  console.error("Could not load custom products", e);
+}
+
+export const productsData = [...staticProductsData, ...customProducts];

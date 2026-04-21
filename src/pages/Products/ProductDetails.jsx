@@ -19,9 +19,14 @@ function ProductDetails() {
 
   return (
     <div className="products-page">
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '2rem 1rem 0' }}>
+        <Link to="/products" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--primary-green)', textDecoration: 'none', fontWeight: '600', padding: '0.5rem 1rem', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+          <ArrowLeft size={20} /> Back to Products
+        </Link>
+      </div>
 
       {/* Varieties Grid */}
-      <section className="section flagship">
+      <section className="section flagship" style={{ paddingTop: '2rem' }}>
         <div className="section-header text-center">
           <h2>Available Varieties</h2>
           <p>Explore the specific varieties of {product.name} engineered for ultimate farming success.</p>

@@ -10,6 +10,9 @@ import Contact from './pages/Contact/Contact';
 import Products from './pages/Products/Products';
 import ProductDetails from './pages/Products/ProductDetails';
 import VarietyDetails from './pages/Products/VarietyDetails';
+import AdminLogin from './pages/Admin/AdminLogin';
+import AdminDashboard from './pages/Admin/AdminDashboard';
+import AdminAddProduct from './pages/Admin/AdminAddProduct';
 
 function App() {
   return (
@@ -24,6 +27,11 @@ function App() {
           <Route path="/products/:id" element={<ProductDetails />} />
           <Route path="/products/:id/variety/:varietyId" element={<VarietyDetails />} />
           <Route path="/contact" element={<Contact />} />
+          
+          {/* Admin Routes */}
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/add-product" element={<AdminAddProduct />} />
         </Routes>
         <Footer />
       </div>
