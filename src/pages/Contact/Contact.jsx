@@ -6,41 +6,6 @@ import './Contact.css';
 function Contact() {
   const [openFaq, setOpenFaq] = useState(0);
   const [formData, setFormData] = useState({
-<<<<<<< HEAD
-    name: '',
-    phone: '',
-    email: '',
-    state: '',
-    message: ''
-  });
-  const [submitSuccess, setSubmitSuccess] = useState(false);
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return; // basic validation
-    
-    // Save to localStorage
-    const existingSubmissions = JSON.parse(localStorage.getItem('contact_submissions')) || [];
-    const newSubmission = {
-      ...formData,
-      id: Date.now(),
-      date: new Date().toISOString()
-    };
-    localStorage.setItem('contact_submissions', JSON.stringify([newSubmission, ...existingSubmissions]));
-    
-    // Reset and show success msg
-    setFormData({ name: '', phone: '', email: '', state: '', message: '' });
-    setSubmitSuccess(true);
-    setTimeout(() => setSubmitSuccess(false), 5000);
-  };
-=======
     fullName: '',
     phone: '',
     email: '',
@@ -51,7 +16,6 @@ function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
->>>>>>> a1cbc8371e6ef1fc879409efc401e01de23c3f15
 
   const faqs = [
     {
@@ -99,20 +63,18 @@ function Contact() {
 
     try {
       setIsSubmitting(true);
+      
+      // Save to localStorage since backend is not yet integrated
+      const existingSubmissions = JSON.parse(localStorage.getItem('contact_submissions')) || [];
+      const newSubmission = {
+        ...formData,
+        id: Date.now(),
+        date: new Date().toISOString()
+      };
+      localStorage.setItem('contact_submissions', JSON.stringify([newSubmission, ...existingSubmissions]));
 
-      const response = await fetch(`${apiUrl}/inquiries`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || 'Could not submit inquiry.');
-      }
+      // Simulate a small network delay for UX
+      await new Promise(resolve => setTimeout(resolve, 600));
 
       setFormData({
         fullName: '',
@@ -125,10 +87,13 @@ function Contact() {
         type: 'success',
         message: 'Thank you. Your inquiry has been submitted successfully.',
       });
+      
+      // Clear success message after 5 seconds
+      setTimeout(() => setSubmitStatus({ type: '', message: '' }), 5000);
     } catch (error) {
       setSubmitStatus({
         type: 'error',
-        message: error.message || 'Something went wrong. Please try again.',
+        message: 'Something went wrong. Please try again.',
       });
     } finally {
       setIsSubmitting(false);
@@ -153,17 +118,6 @@ function Contact() {
           <div className="contact-form-side">
             <h2>Send us a Message</h2>
             <form className="contact-form" onSubmit={handleSubmit}>
-<<<<<<< HEAD
-              {submitSuccess && (
-                <div style={{ padding: '1rem', backgroundColor: '#dcfce3', color: '#166534', borderRadius: '8px', marginBottom: '1rem', border: '1px solid #bbf7d0' }}>
-                  Thank you! Your message has been sent successfully.
-                </div>
-              )}
-              <div className="form-row">
-                <div className="form-group">
-                  <label>Full Name</label>
-                  <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="e.g. Rajesh Kumar" required />
-=======
               <div className="form-row">
                 <div className="form-group">
                   <label>Full Name</label>
@@ -175,15 +129,11 @@ function Contact() {
                     placeholder="e.g. Rajesh Kumar"
                     required
                   />
->>>>>>> a1cbc8371e6ef1fc879409efc401e01de23c3f15
                 </div>
                 <div className="form-group">
                   <label>Phone Number</label>
                   <div className="phone-input">
                     <span className="country-code">+91</span>
-<<<<<<< HEAD
-                    <input type="text" name="phone" value={formData.phone} onChange={handleChange} placeholder="98765 43210" />
-=======
                     <input
                       type="tel"
                       name="phone"
@@ -193,16 +143,12 @@ function Contact() {
                       inputMode="numeric"
                       required
                     />
->>>>>>> a1cbc8371e6ef1fc879409efc401e01de23c3f15
                   </div>
                 </div>
               </div>
               <div className="form-row">
                 <div className="form-group">
                   <label>Email Address</label>
-<<<<<<< HEAD
-                  <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="rajesh@example.com" required />
-=======
                   <input
                     type="email"
                     name="email"
@@ -210,14 +156,10 @@ function Contact() {
                     onChange={handleChange}
                     placeholder="rajesh@example.com"
                   />
->>>>>>> a1cbc8371e6ef1fc879409efc401e01de23c3f15
                 </div>
                 <div className="form-group">
                   <label>State</label>
                   <div className="select-wrapper" style={{ position: 'relative' }}>
-<<<<<<< HEAD
-                    <select name="state" value={formData.state} onChange={handleChange} style={{ appearance: 'none', WebkitAppearance: 'none', MozAppearance: 'none', width: '100%' }}>
-=======
                     <select
                       name="state"
                       value={formData.state}
@@ -225,7 +167,6 @@ function Contact() {
                       required
                       style={{ appearance: 'none', WebkitAppearance: 'none', MozAppearance: 'none', width: '100%' }}
                     >
->>>>>>> a1cbc8371e6ef1fc879409efc401e01de23c3f15
                       <option value="" disabled hidden>Select state</option>
                       <option value="Uttar Pradesh">Uttar Pradesh</option>
                       <option value="Punjab">Punjab</option>
@@ -239,9 +180,6 @@ function Contact() {
               </div>
               <div className="form-group">
                 <label>Message</label>
-<<<<<<< HEAD
-                <textarea name="message" value={formData.message} onChange={handleChange} placeholder="How can we help you today?" rows="4" required></textarea>
-=======
                 <textarea
                   name="message"
                   value={formData.message}
@@ -250,7 +188,6 @@ function Contact() {
                   rows="4"
                   required
                 ></textarea>
->>>>>>> a1cbc8371e6ef1fc879409efc401e01de23c3f15
               </div>
               {submitStatus.message && (
                 <p className={`form-status ${submitStatus.type}`}>
