@@ -319,161 +319,463 @@ const staticProductsData = [
   },
   {
     id: 5,
-    name: "GND Golden Mustard",
+    name: "Cauliflower",
     varieties: "6 Varieties",
     image: "/mustard_crop.png",
-    description: "A vigorous mustard variety that produces high oil-content seeds. It shows great resilience against common pests.",
-    features: [
-      "High Oil Content",
-      "Pest Tolerant",
-      "Frost Resistant",
-      "Medium Duration"
-    ],
     varietiesList: [
       {
         varietyId: "v5-1",
-        name: "Golden M-1",
-        type: "Hybrid Seed",
-        cropName: "Mustard",
-        traits: "Early maturity, bold seeds",
-        description: "An early maturing hybrid suitable for multiple cropping systems, allowing for a swift transition to summer crops.",
+        name: "Aghani",
+        type: "O.P",
+        cropName: "Cauliflower",
         benefits: [
-          "Frees up the field 15 days earlier than standard varieties.",
-          "High pungency oil preferred by Northern markets.",
-          "Low incidence of White Rust."
+          "High yield production.",
+          "Better tolerance to common diseases.",
+          "Higher demand in market → better price.",
+          "Faster growth and early harvest."
         ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "105-110 Days" },
-          { label: "Oil Content", value: "40-41%" },
-          { label: "Seed Size", value: "Bold" },
-          { label: "Yield", value: "10-12 q/acre" }
+        Parameters: [
+          { label: "Maturity", value: "60-70 Days after Transplanting" },
+          { label: "Group", value: "Mid" },
+          { label: "Seed quantity Per Acre", value: "350-400gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
         ],
-        physicalFeatures: [
-          "Medium tall plant (140-150cm).",
-          "Dark brown, plump seeds.",
-          "High number of primary branches."
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Dome" },
+          { label: "Curd Weight", value: "700-800 gm" },
+          { label: "Curd Color", value: "White" },
         ]
       },
       {
         varietyId: "v5-2",
-        name: "Golden M-2",
-        type: "Hybrid Seed",
-        cropName: "Mustard",
-        traits: "High oil percentage (40%+)",
-        description: "The oil-mill favorite. Focuses energy into producing seeds with an exceptionally high lipid percentage.",
+        name: "Alisha",
+        type: "Super Selection",
+        cropName: "Cauliflower",
         benefits: [
-          "Commands a premium from oil extractors.",
-          "Vigorous tap root accesses deep soil moisture.",
-          "Holds pods tightly to prevent shattering."
+          "High yield production.",
+          "Better tolerance to common diseases.",
+          "Higher demand in market → better price.",
+          "Faster growth and early harvest."
         ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "120-125 Days" },
-          { label: "Oil Content", value: "42-43%" },
-          { label: "Seed Size", value: "Medium Bold" },
-          { label: "Yield", value: "12-14 q/acre" }
+        Parameters: [
+          { label: "Maturity", value: "65-75 Days after Transplanting" },
+          { label: "Group", value: "Mid" },
+          { label: "Seed quantity Per Acre", value: "350-400gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
         ],
-        physicalFeatures: [
-          "Tall structure (180-200cm).",
-          "Long siliquae (pods) clustered heavily.",
-          "Blackish-brown seeds."
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Dome" },
+          { label: "Curd Weight", value: "1100-1200 gm" },
+          { label: "Curd Color", value: "White" },
         ]
       },
       {
         varietyId: "v5-3",
-        name: "Golden M-3",
-        type: "Hybrid Seed",
-        cropName: "Mustard",
-        traits: "Frost tolerant, medium maturity",
-        description: "Bred for regions experiencing severe cold snaps in January. Defends its flowers and developing pods against frost damage.",
+        name: "Early Kunwari",
+        type: "O.P",
+        cropName: "Cauliflower",
         benefits: [
-          "Immune to yield drops following frost events.",
-          "Highly branched resulting in high pod volume.",
-          "Resistant to stem rot."
+          "High yield production.",
+          "Better tolerance to common diseases.",
+          "High market demand crop.",
+          "Excellent head size and weight.",
+          "Excellent Performance."
         ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "125-130 Days" },
-          { label: "Frost Tolerance", value: "Excellent" },
-          { label: "Oil Content", value: "40%" },
-          { label: "Plant Height", value: "160-180 cm" }
+        Parameters: [
+          { label: "Maturity", value: "55-60 Days after Transplanting" },
+          { label: "Group", value: "Early" },
+          { label: "Seed quantity Per Acre", value: "350-400gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
         ],
-        physicalFeatures: [
-          "Thick hairy stems protecting against frost.",
-          "Abundant yellow florets.",
-          "Medium brown seeds."
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Fairly Dome" },
+          { label: "Curd Weight", value: "400-500 gm" },
+          { label: "Curd Color", value: "White" },
         ]
       },
       {
         varietyId: "v5-4",
-        name: "Golden M-4",
-        type: "Hybrid Seed",
-        cropName: "Mustard",
-        traits: "Aphid tolerant, high branching",
-        description: "Features morphological traits that naturally deter aphid colonization, reducing the need for pesticide sprays.",
+        name: "GH-Moti",
+        type: "O.P",
+        cropName: "Cauliflower",
         benefits: [
-          "Reduces chemical application costs by up to 40%.",
-          "Environmentally friendly profile.",
-          "Massive branching creates a 'bush' effect."
+          "High yield production",
+          "Better tolerance to common diseases.",
+          "High market demand crop.",
+          "Excellent Performance.",
         ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "130-135 Days" },
-          { label: "Aphid Tolerance", value: "High" },
-          { label: "Oil Content", value: "41%" },
-          { label: "Yield", value: "13-15 q/acre" }
+        Parameters: [
+          { label: "Maturity", value: "60-70 Days after Transplanting" },
+          { label: "Group", value: "Early" },
+          { label: "Seed Quantity Per Acre", value: "350-400gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
         ],
-        physicalFeatures: [
-          "Waxy leaf surface deterring insects.",
-          "Extensive secondary and tertiary branching.",
-          "Dark foliage."
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Compact Semi Dome" },
+          { label: "Curd Weight", value: "700-800 gm" },
+          { label: "Curd Color", value: "Creamish White" },
         ]
       },
       {
         varietyId: "v5-5",
-        name: "Golden M-5",
-        type: "Hybrid Seed",
-        cropName: "Mustard",
-        traits: "Suitable for rainfed conditions",
-        description: "An incredibly hardy strain that performs admirably even when subject to minimal irrigation and rainfall.",
+        name: "GH-Special",
+        type: "Super Selection",
+        cropName: "Cauliflower",
         benefits: [
-          "Reliable harvest in drought-prone regions.",
-          "Deep penetrating root system.",
-          "Early vigor establishes the plant before moisture loss."
+          "High yield production",
+          "Better tolerance to common diseases.",
+          "High market demand crop.",
+          "Excellent Performance.",
         ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "115-120 Days" },
-          { label: "Water Requirement", value: "Low (1-2 Irrigations)" },
-          { label: "Oil Content", value: "39-40%" },
-          { label: "Yield (Rainfed)", value: "8-10 q/acre" }
+        Parameters: [
+          { label: "Maturity", value: "65-70 Days after Transplanting" },
+          { label: "Group", value: "Mid" },
+          { label: "Seed Quantity Per Acre", value: "350-400gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
         ],
-        physicalFeatures: [
-          "Narrow leaves to reduce transpiration.",
-          "Extremely deep taproot.",
-          "Quick pod filling mechanism."
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Semi Dome" },
+          { label: "Curd Weight", value: "100-1200 gm" },
+          { label: "Curd Color", value: "White" },
         ]
       },
       {
         varietyId: "v5-6",
-        name: "Golden Superb",
-        type: "Hybrid Seed",
-        cropName: "Mustard",
-        traits: "Premium oil quality, high yield stability",
-        description: "A double-zero (Canola quality) type mustard offering oil with low erucic acid and meal with low glucosinolates.",
+        name: "GND-Super Selection (IMP.)",
+        type: "Super Selection",
+        cropName: "Cauliflower",
         benefits: [
-          "Produces healthy, heart-friendly oil.",
-          "Seed meal is highly valued as premium animal feed.",
-          "Consistent yield across varying soil qualities."
+          "High yield production",
+          "Better tolerance to common diseases.",
+          "High market demand crop.",
+          "Excellent Performance.",
         ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "135-140 Days" },
-          { label: "Erucic Acid", value: "< 2%" },
-          { label: "Glucosinolates", value: "< 30 micromoles" },
-          { label: "Oil Content", value: "42%" }
+        Parameters: [
+          { label: "Maturity", value: "60-70 Days after Transplanting" },
+          { label: "Group", value: "Early" },
+          { label: "Seed Quantity Per Acre", value: "350-400gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
         ],
-        physicalFeatures: [
-          "Yellowish-brown seeds.",
-          "Tall stature with thick main stem.",
-          "High pod density per branch."
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Semi Dome" },
+          { label: "Curd Weight", value: "600-700 gm" },
+          { label: "Curd Color", value: "White" },
         ]
-      }
+      },
+      {
+        varietyId: "v5-7",
+        name: "Kartiki",
+        type: "O.P",
+        cropName: "Cauliflower",
+        benefits: [
+          "High yield production",
+          "Better tolerance to common diseases.",
+          "High market demand crop.",
+          "Excellent Performance.",
+        ],
+        Parameters: [
+          { label: "Maturity", value: "60-75 Days after Transplanting" },
+          { label: "Group", value: "Mid" },
+          { label: "Seed Quantity Per Acre", value: "350-400gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Dome" },
+          { label: "Curd Weight", value: "800-900 gm" },
+          { label: "Curd Color", value: "Pure White" },
+        ]
+      },
+      {
+        varietyId: "v5-8",
+        name: "Kiran",
+        type: "Super Selection",
+        cropName: "Cauliflower",
+        benefits: [
+          "High yield production",
+          "Better tolerance to common diseases.",
+          "High market demand crop.",
+          "Excellent Performance.",
+        ],
+        Parameters: [
+          { label: "Maturity", value: "60-70 Days after Transplanting" },
+          { label: "Group", value: "Early" },
+          { label: "Seed Quantity Per Acre", value: "350-400gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Compact Semi Dome" },
+          { label: "Curd Weight", value: "600-700 gm" },
+          { label: "Curd Color", value: "Creamish White" },
+        ]
+      },
+      {
+        varietyId: "v5-9",
+        name: "Kirti",
+        type: "Super Selection",
+        cropName: "Cauliflower",
+        benefits: [
+          "High yield production",
+          "Better tolerance to common diseases.",
+          "High market demand crop.",
+          "Excellent Performance.",
+        ],
+        Parameters: [
+          { label: "Maturity", value: "60-65 Days after Transplanting" },
+          { label: "Group", value: "Mid" },
+          { label: "Seed Quantity Per Acre", value: "350-400gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Compact Semi Dome" },
+          { label: "Curd Weight", value: "800-900 gm" },
+          { label: "Curd Color", value: "Very White" },
+        ]
+      },
+      {
+        varietyId: "v5-10",
+        name: "KT-60",
+        type: "F1 Hybrid",
+        cropName: "Cauliflower",
+        benefits: [
+          "High yield production",
+          "Better tolerance to common diseases.",
+          "High market demand crop.",
+          "Excellent Performance.",
+        ],
+        Parameters: [
+          { label: "Maturity", value: "60-65 Days after Transplanting" },
+          { label: "Group", value: "Mid" },
+          { label: "Seed Quantity Per Acre", value: "250-300 gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Dome" },
+          { label: "Curd Weight", value: "1000-1200 gm" },
+          { label: "Curd Color", value: "Very White" },
+        ]
+      },
+      {
+        varietyId: "v5-11",
+        name: "Poosi",
+        type: "O.P",
+        cropName: "Cauliflower",
+        benefits: [
+          "High yield production",
+          "Better tolerance to common diseases.",
+          "High market demand crop.",
+          "Excellent Performance.",
+        ],
+        Parameters: [
+          { label: "Maturity", value: "75-80 Days after Transplanting" },
+          { label: "Group", value: "Late" },
+          { label: "Seed Quantity Per Acre", value: "350-400gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Dome" },
+          { label: "Curd Weight", value: "800-900 gm" },
+          { label: "Curd Color", value: "White" },
+        ]
+      },
+      {
+        varietyId: "v5-12",
+        name: "Priya",
+        type: "Super Selection ",
+        cropName: "Cauliflower",
+        benefits: [
+          "High yield production",
+          "Better tolerance to common diseases.",
+          "High market demand crop.",
+          "Excellent Performance.",
+        ],
+        Parameters: [
+          { label: "Maturity", value: "70-80 Days after Transplanting" },
+          { label: "Group", value: "Late" },
+          { label: "Seed Quantity Per Acre", value: "350-400gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Dome" },
+          { label: "Curd Weight", value: "1000-1500 gm" },
+          { label: "Curd Color", value: "Very White" },
+        ]
+      },
+      {
+        varietyId: "v5-13",
+        name: "Sabita",
+        type: "Super Selection ",
+        cropName: "Cauliflower",
+        benefits: [
+          "High yield production",
+          "Better tolerance to common diseases.",
+          "High market demand crop.",
+          "Excellent Performance.",
+        ],
+        Parameters: [
+          { label: "Maturity", value: "70-80 Days after Transplanting" },
+          { label: "Group", value: "Late" },
+          { label: "Seed Quantity Per Acre", value: "350-400gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Dome" },
+          { label: "Curd Weight", value: "1500-2000 gm" },
+          { label: "Curd Color", value: "Very White" },
+        ]
+      },
+      {
+        varietyId: "v5-14",
+        name: "Summer Deep",
+        type: "F1 Hybrid ",
+        cropName: "Cauliflower",
+        benefits: [
+          "High yield production",
+          "Better tolerance to common diseases.",
+          "High market demand crop.",
+          "Excellent Performance.",
+          "Premium Quality Seeds.",
+        ],
+        Parameters: [
+          { label: "Maturity", value: "60-70 Days after Transplanting" },
+          { label: "Group", value: "Early" },
+          { label: "Seed Quantity Per Acre", value: "250-300 gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Semi Dome" },
+          { label: "Curd Weight", value: "800-900 gm" },
+          { label: "Curd Color", value: "Very White" },
+          { label: "Stem", value: "Small" },
+        ]
+      },
+      {
+        varietyId: "v5-15",
+        name: "Summer Jeet",
+        type: "F1 Hybrid ",
+        cropName: "Cauliflower",
+        benefits: [
+          "High yield production",
+          "Better tolerance to common diseases.",
+          "High market demand crop.",
+          "Excellent Performance.",
+          "Premium Quality Seeds.",
+        ],
+        Parameters: [
+          { label: "Maturity", value: "60-70 Days after Transplanting" },
+          { label: "Group", value: "Early" },
+          { label: "Seed Quantity Per Acre", value: "250-350 gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Semi Dome" },
+          { label: "Curd Weight", value: "700-900 gm" },
+          { label: "Curd Color", value: "Very White" },
+          { label: "Stem", value: "Long" },
+        ]
+      },
+      {
+        varietyId: "v5-16",
+        name: "Summer Star HD 303",
+        type: "F1 Hybrid ",
+        cropName: "Cauliflower",
+        benefits: [
+          "High yield production",
+          "Good shelf life after harvest",
+          "High market demand crop.",
+          "Excellent Performance.",
+          "Premium Quality Seeds.",
+        ],
+        Parameters: [
+          { label: "Maturity", value: "60-70 Days after Transplanting" },
+          { label: "Group", value: "Early" },
+          { label: "Seed Quantity Per Acre", value: "250-350 gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Semi Dome" },
+          { label: "Curd Weight", value: "900-1200 gm" },
+          { label: "Curd Color", value: "Attractive White" },
+
+        ]
+      },
+      {
+        varietyId: "v5-17",
+        name: "Super Queen",
+        type: "F1 Hybrid ",
+        cropName: "Cauliflower",
+        benefits: [
+          "High yield production",
+          "Good shelf life after harvest",
+          "High market demand crop.",
+          "Excellent Performance.",
+          "Premium Quality Seeds.",
+        ],
+        Parameters: [
+          { label: "Maturity", value: "80-85 Days after Transplanting" },
+          { label: "Group", value: "Late" },
+          { label: "Seed Quantity Per Acre", value: "250-350 gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Dome" },
+          { label: "Curd Weight", value: "1500-2000 gm" },
+          { label: "Curd Color", value: "Pure White" },
+
+        ]
+      },
+      {
+        varietyId: "v5-18",
+        name: "Vanita",
+        type: "F1 Hybrid ",
+        cropName: "Cauliflower",
+        benefits: [
+          "High yield production",
+          "Attractive Curd with green foliage",
+          "High market demand crop.",
+          "Excellent Performance.",
+          "Premium Quality Seeds.",
+        ],
+        Parameters: [
+          { label: "Maturity", value: "70-75 Days after Transplanting" },
+          { label: "Group", value: "Mid" },
+          { label: "Seed Quantity Per Acre", value: "250-350 gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Semi Dome" },
+          { label: "Curd Weight", value: "900-1000 gm" },
+          { label: "Curd Color", value: "White" },
+
+        ]
+      },
+      {
+        varietyId: "v5-19",
+        name: "White-75",
+        type: "F1 Hybrid ",
+        cropName: "Cauliflower",
+        benefits: [
+          "High yield production",
+          "Good Shelf Life after Harvest",
+          "High market demand crop.",
+          "Excellent Performance.",
+          "Premium Quality Seeds.",
+        ],
+        Parameters: [
+          { label: "Maturity", value: "70-75 Days after Transplanting" },
+          { label: "Group", value: "Late" },
+          { label: "Seed Quantity Per Acre", value: "250-350 gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Dome" },
+          { label: "Curd Weight", value: "1200-1500 gm" },
+          { label: "Curd Color", value: "White" },
+
+        ]
+      },
+
+
+
     ]
   },
   {
