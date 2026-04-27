@@ -6,15 +6,22 @@ import './Contact.css';
 function Contact() {
   const [openFaq, setOpenFaq] = useState(0);
   const [formData, setFormData] = useState({
+<<<<<<< HEAD
     fullName: '',
     phone: '',
     email: '',
     state: '',
     message: '',
+=======
+    name: '',
+    phone: '',
+    email: '',
+    state: '',
+    message: ''
+>>>>>>> dd13ff37c75d96f9c0f07262e268322ca610fe77
   });
   const [submitStatus, setSubmitStatus] = useState({ type: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
-
   const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
   const faqs = [
@@ -45,7 +52,7 @@ function Contact() {
     e.preventDefault();
     setSubmitStatus({ type: '', message: '' });
 
-    if (!formData.fullName || !formData.phone || !formData.state || !formData.message) {
+    if (!formData.name || !formData.phone || !formData.state || !formData.message) {
       setSubmitStatus({
         type: 'error',
         message: 'Please fill in your name, phone number, state, and message.',
@@ -73,11 +80,42 @@ function Contact() {
       };
       localStorage.setItem('contact_submissions', JSON.stringify([newSubmission, ...existingSubmissions]));
 
+<<<<<<< HEAD
       // Simulate a small network delay for UX
       await new Promise(resolve => setTimeout(resolve, 600));
+=======
+      const response = await fetch(`${apiUrl}/inquiries`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          fullName: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          state: formData.state,
+          message: formData.message,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Could not submit inquiry.');
+      }
+>>>>>>> dd13ff37c75d96f9c0f07262e268322ca610fe77
+
+      const existingSubmissions = JSON.parse(localStorage.getItem('contact_submissions')) || [];
+      const newSubmission = {
+        ...formData,
+        id: data.inquiry?._id || Date.now(),
+        date: data.inquiry?.createdAt || new Date().toISOString(),
+      };
+
+      localStorage.setItem('contact_submissions', JSON.stringify([newSubmission, ...existingSubmissions]));
 
       setFormData({
-        fullName: '',
+        name: '',
         phone: '',
         email: '',
         state: '',
@@ -123,8 +161,8 @@ function Contact() {
                   <label>Full Name</label>
                   <input
                     type="text"
-                    name="fullName"
-                    value={formData.fullName}
+                    name="name"
+                    value={formData.name}
                     onChange={handleChange}
                     placeholder="e.g. Rajesh Kumar"
                     required
