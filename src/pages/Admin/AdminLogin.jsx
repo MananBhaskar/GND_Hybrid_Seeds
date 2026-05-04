@@ -6,15 +6,38 @@ function AdminLogin() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
+  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    if (email === 'admin@gnd.com' && password === 'admin123') {
+    setError('');
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(`${apiUrl}/admin/login`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, password }),
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Invalid credentials.');
+      }
+
       localStorage.setItem('adminAuth', 'true');
+      localStorage.setItem('adminToken', result.token);
+      localStorage.removeItem('adminApiKey');
       navigate('/admin/dashboard');
-    } else {
-      setError('Invalid credentials. Hint: admin@gnd.com / admin123');
+    } catch (requestError) {
+      setError(requestError.message || 'Could not sign in. Please try again.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -47,7 +70,9 @@ function AdminLogin() {
               required 
             />
           </div>
-          <button type="submit" className="btn btn-primary full-width">Sign In</button>
+          <button type="submit" className="btn btn-primary full-width" disabled={isSubmitting}>
+            {isSubmitting ? 'Signing In...' : 'Sign In'}
+          </button>
         </form>
       </div>
     </div>

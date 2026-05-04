@@ -62,18 +62,26 @@ function Contact() {
 
     try {
       setIsSubmitting(true);
-      
-      // Save to localStorage since backend is not yet integrated
-      const existingSubmissions = JSON.parse(localStorage.getItem('contact_submissions')) || [];
-      const newSubmission = {
-        ...formData,
-        id: Date.now(),
-        date: new Date().toISOString()
-      };
-      localStorage.setItem('contact_submissions', JSON.stringify([newSubmission, ...existingSubmissions]));
 
-      // Simulate a small network delay for UX
-      await new Promise(resolve => setTimeout(resolve, 600));
+      const response = await fetch(`${apiUrl}/inquiries`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          fullName: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          state: formData.state,
+          message: formData.message,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Could not submit inquiry.');
+      }
 
       setFormData({
         name: '',
@@ -92,7 +100,7 @@ function Contact() {
     } catch (error) {
       setSubmitStatus({
         type: 'error',
-        message: 'Something went wrong. Please try again.',
+        message: error.message || 'Something went wrong. Please try again.',
       });
     } finally {
       setIsSubmitting(false);

@@ -1,15 +1,49 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { productsData } from '../../data/products';
+import { productsData as fallbackProductsData } from '../../data/products';
+import { fetchProducts } from '../../services/productService';
 import { ArrowLeft, CheckCircle } from 'lucide-react';
 import './VarietyDetails.css';
 
 function VarietyDetails() {
   const { id, varietyId } = useParams();
   const [activeTab, setActiveTab] = useState('benefits'); // 'benefits', 'technical', 'physical'
+  const [products, setProducts] = useState(fallbackProductsData);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const product = productsData.find(p => p.id === parseInt(id));
+  const product = products.find(p => String(p.id) === String(id));
   const variety = product?.varietiesList?.find(v => v.varietyId === varietyId);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    fetchProducts()
+      .then((loadedProducts) => {
+        if (isMounted) {
+          setProducts(loadedProducts);
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+      })
+      .finally(() => {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  if (!variety && isLoading) {
+    return (
+      <div className="product-not-found">
+        <h2>Loading Variety...</h2>
+      </div>
+    );
+  }
 
   if (!variety) {
     return (
@@ -25,7 +59,7 @@ function VarietyDetails() {
       case 'benefits':
         return (
           <ul className="tab-list">
-            {variety.benefits.map((benefit, idx) => (
+            {(variety.benefits || []).map((benefit, idx) => (
               <li key={idx}><CheckCircle size={20} color="var(--primary-green)" className="tab-icon" /> {benefit}</li>
             ))}
           </ul>

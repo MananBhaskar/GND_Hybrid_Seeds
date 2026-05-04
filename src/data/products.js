@@ -1,4 +1,4 @@
-const staticProductsData = [
+export const staticProductsData = [
   {
     id: 1,
     name: "Beet Root",

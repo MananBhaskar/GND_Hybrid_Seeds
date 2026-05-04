@@ -35,8 +35,8 @@ const inquirySchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ["new", "contacted", "closed"],
-      default: "new",
+      enum: ["pending", "ongoing", "resolved"],
+      default: "pending",
     },
   },
   { timestamps: true }

@@ -38,6 +38,20 @@
   font-size: 0.9rem;
 }
 
+.admin-success {
+  background: #dcfce7;
+  color: #166534;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  border: 1px solid #bbf7d0;
+}
+
+.admin-dashboard-error {
+  margin-bottom: 20px;
+}
+
 .admin-form {
   text-align: left;
 }
@@ -159,6 +173,53 @@
   margin: 0;
 }
 
+.status-filter-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.status-filter-btn {
+  min-width: 150px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.status-filter-btn strong {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.9rem;
+}
+
+.status-filter-btn:hover,
+.status-filter-btn.active {
+  border-color: var(--primary-green, #23522f);
+  color: var(--primary-green, #23522f);
+  background: #f4fbf6;
+}
+
+.status-filter-btn.active strong {
+  background: var(--primary-green, #23522f);
+  color: white;
+}
+
 /* Data Tables */
 .admin-table-container {
   background: white;
@@ -192,6 +253,31 @@
   background: #f8fafc;
 }
 
+.status-select {
+  width: 120px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.status-select.pending {
+  color: #b45309;
+  border-color: #f59e0b;
+}
+
+.status-select.ongoing {
+  color: #0369a1;
+  border-color: #38bdf8;
+}
+
+.status-select.resolved {
+  color: #15803d;
+  border-color: #22c55e;
+}
+
 .empty-state {
   padding: 60px 20px;
   text-align: center;
@@ -205,6 +291,42 @@
   border-radius: 12px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
   max-width: 800px;
+}
+
+.admin-mode-tabs {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.admin-mode-tabs button {
+  border: none;
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 6px;
+  color: #475569;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-mode-tabs button.active {
+  background: white;
+  color: var(--primary-green, #23522f);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.admin-image-preview {
+  display: block;
+  margin-top: 10px;
+  height: 80px;
+  max-width: 160px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #ddd;
 }
 
 /* --- Advanced Admin Form Styles --- */

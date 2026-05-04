@@ -5,9 +5,20 @@ import './Admin.css';
 
 function AdminSidebar() {
   const navigate = useNavigate();
+  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await fetch(`${apiUrl}/admin/logout`, {
+        method: 'POST',
+        credentials: 'include',
+      });
+    } catch (error) {
+      console.error(error);
+    }
+
     localStorage.removeItem('adminAuth');
+    localStorage.removeItem('adminToken');
     navigate('/admin/login');
   };
 

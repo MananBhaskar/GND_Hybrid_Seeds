@@ -1,9 +1,30 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { productsData } from '../../data/products';
+import { productsData as fallbackProductsData } from '../../data/products';
+import { fetchProducts } from '../../services/productService';
 import './Products.css';
 
 function Products() {
+  const [products, setProducts] = useState(fallbackProductsData);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    fetchProducts()
+      .then((loadedProducts) => {
+        if (isMounted) {
+          setProducts(loadedProducts);
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <div className="products-page">
       {/* Products Hero */}
@@ -17,7 +38,7 @@ function Products() {
         </div>
 
         <div className="product-grid">
-          {productsData.map(product => (
+          {products.map(product => (
             <Link key={product.id} to={`/products/${product.id}`} className="product-card" style={{ textDecoration: 'none', color: 'inherit' }}>
               <div className="product-image-wrap">
                 <img src={product.image} alt={product.name} className="product-img" />

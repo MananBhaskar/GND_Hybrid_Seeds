@@ -32,14 +32,20 @@ Public contact form route:
 
 ```txt
 POST /api/inquiries
+GET /api/products
 ```
 
 Protected admin routes. Send your admin key in the `x-admin-key` header:
 
 ```txt
+POST /api/admin/login
+POST /api/admin/logout
 GET /api/inquiries
 PATCH /api/inquiries/:id/status
 DELETE /api/inquiries/:id
+POST /api/products
+POST /api/products/:productId/varieties
+POST /api/uploads/image
 ```
 
 ## Inquiry Fields
@@ -52,4 +58,12 @@ DELETE /api/inquiries/:id
   "state": "Punjab",
   "message": "I want to become a distributor."
 }
+```
+
+Inquiry status values:
+
+```txt
+pending
+ongoing
+resolved
 ```

@@ -1,12 +1,46 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { productsData } from '../../data/products';
+import { productsData as fallbackProductsData } from '../../data/products';
+import { fetchProducts } from '../../services/productService';
 import { ArrowLeft } from 'lucide-react';
 import './ProductDetails.css';
 
 function ProductDetails() {
   const { id } = useParams();
-  const product = productsData.find(p => p.id === parseInt(id));
+  const [products, setProducts] = useState(fallbackProductsData);
+  const [isLoading, setIsLoading] = useState(true);
+  const product = products.find(p => String(p.id) === String(id));
+
+  useEffect(() => {
+    let isMounted = true;
+
+    fetchProducts()
+      .then((loadedProducts) => {
+        if (isMounted) {
+          setProducts(loadedProducts);
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+      })
+      .finally(() => {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  if (!product && isLoading) {
+    return (
+      <div className="product-not-found">
+        <h2>Loading Product...</h2>
+      </div>
+    );
+  }
 
   if (!product) {
     return (

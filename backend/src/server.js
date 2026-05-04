@@ -1,27 +1,44 @@
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
+const path = require("path");
 const connectDatabase = require("./config/database");
+const adminRoutes = require("./routes/admin");
 const inquiryRoutes = require("./routes/inquiries");
+const productRoutes = require("./routes/products");
+const uploadRoutes = require("./routes/uploads");
 
 dotenv.config();
 
 const app = express();
 const port = process.env.PORT || 5000;
-const allowedOrigin = process.env.CLIENT_URL || "http://localhost:5173";
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173,http://127.0.0.1:5173")
+  .split(",")
+  .map((origin) => origin.trim());
 
 app.use(
   cors({
-    origin: allowedOrigin,
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true,
   })
 );
-app.use(express.json({ limit: "20kb" }));
+app.use(express.json({ limit: "10mb" }));
+app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
 
 app.get("/api/health", (req, res) => {
   res.json({ success: true, message: "GND Seeds API is running" });
 });
 
+app.use("/api/admin", adminRoutes);
 app.use("/api/inquiries", inquiryRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/uploads", uploadRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ success: false, message: "Route not found" });
@@ -29,6 +46,13 @@ app.use((req, res) => {
 
 app.use((error, req, res, next) => {
   console.error(error);
+  if (error.name === "ValidationError") {
+    return res.status(400).json({
+      success: false,
+      message: Object.values(error.errors)[0].message,
+    });
+  }
+
   res.status(500).json({
     success: false,
     message: "Something went wrong on the server",

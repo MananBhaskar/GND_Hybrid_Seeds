@@ -3,6 +3,7 @@ const Inquiry = require("../models/Inquiry");
 const adminAuth = require("../middleware/adminAuth");
 
 const router = express.Router();
+const allowedStatuses = ["pending", "ongoing", "resolved"];
 
 const asyncHandler = (handler) => (req, res, next) => {
   Promise.resolve(handler(req, res, next)).catch(next);
@@ -48,6 +49,13 @@ router.get("/", adminAuth, asyncHandler(async (req, res) => {
 }));
 
 router.patch("/:id/status", adminAuth, asyncHandler(async (req, res) => {
+  if (!allowedStatuses.includes(req.body.status)) {
+    return res.status(400).json({
+      success: false,
+      message: "Status must be pending, ongoing, or resolved",
+    });
+  }
+
   const inquiry = await Inquiry.findByIdAndUpdate(
     req.params.id,
     { status: req.body.status },
