@@ -1,7 +1,74 @@
-import React from 'react';
-import { Quote, ShieldCheck, ThumbsUp, Sprout } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Quote, ShieldCheck, ThumbsUp, Sprout, Star } from 'lucide-react';
+
+const testimonials = [
+  {
+    id: 1,
+    name: "Rajesh Kumar",
+    location: "Punjab",
+    text: "The GND Pro-Yield Maize variety has transformed my farm. The yield was incredible and the plants were highly disease-resistant.",
+    avatar: "/placeholder-farmer.jpg"
+  },
+  {
+    id: 2,
+    name: "Amit Patel",
+    location: "Gujarat",
+    text: "I've been using GND Seeds for the past 3 years. The Super Gold Tomato gave us double the yield compared to local varieties.",
+    avatar: "/placeholder-farmer.jpg"
+  },
+  {
+    id: 3,
+    name: "Sunita Devi",
+    location: "Maharashtra",
+    text: "Excellent germination rates! The Emerald Chili seeds provided consistent growth and a fantastic harvest.",
+    avatar: "/placeholder-farmer.jpg"
+  }
+];
+
+const flagshipProducts = [
+  { id: 1, name: "GND Super Gold Tomato", image: "/seed_bag.png" },
+  { id: 2, name: "GND Pro-Yield Maize", image: "/seed_bag.png" },
+  { id: 3, name: "GND Emerald Chili", image: "/seed_bag.png" },
+  { id: 4, name: "GND Royal Rice", image: "/seed_bag.png" },
+  { id: 5, name: "GND Premium Cotton", image: "/seed_bag.png" },
+  { id: 6, name: "GND Green Cabbage", image: "/seed_bag.png" }
+];
 
 function Home() {
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [fade, setFade] = useState(true);
+  const [carouselIndex, setCarouselIndex] = useState(0);
+
+  const itemsPerPage = 3;
+  const maxIndex = Math.max(0, flagshipProducts.length - itemsPerPage);
+
+  const nextSlide = () => {
+    setCarouselIndex(prev => (prev < maxIndex ? prev + 1 : 0));
+  };
+
+  const prevSlide = () => {
+    setCarouselIndex(prev => (prev > 0 ? prev - 1 : maxIndex));
+  };
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setFade(false);
+      setTimeout(() => {
+        setActiveTestimonial(prev => (prev + 1) % testimonials.length);
+        setFade(true);
+      }, 400);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const goToTestimonial = (idx) => {
+    setFade(false);
+    setTimeout(() => {
+      setActiveTestimonial(idx);
+      setFade(true);
+    }, 400);
+  };
+
   return (
     <div className="home-content">
       {/* Hero Section */}
@@ -23,45 +90,49 @@ function Home() {
       {/* Scientifically Optimized Varieties */}
       <section className="section optimized-varieties">
         <div className="section-header text-center">
-          <h2>Our Flagship Varieties</h2>
-          <p>Explore top-rated seeds that push the boundaries of yield and <br />resistance. Perfect for your conventional or modern farm setup.</p>
+          <h2>Our Premium Seed Varieties</h2>
+          <p>Discover high-performance seeds designed for superior yield, strong resistance, and healthy crop growth — ideal for both traditional and modern farming practices.</p>
         </div>
 
         <div className="product-carousel">
-          <div className="carousel-btn left">‹</div>
+          <div className="carousel-btn left" onClick={prevSlide}>‹</div>
 
-          <div className="product-grid">
-            <div className="product-card">
-              <div className="product-image-wrap">
-                <img src="/seed_bag.png" alt="Super Gold Tomato" className="product-img" />
-              </div>
-              <h4>GND Super Gold Tomato</h4>
-              <p className="request-price">Request for Price</p>
-              <button className="btn btn-primary full-width">View More </button>
-            </div>
-            <div className="product-card">
-              <div className="product-image-wrap">
-                <img src="/seed_bag.png" alt="Pro-Yield Maize" className="product-img" />
-              </div>
-              <h4>GND Pro-Yield Maize</h4>
-              <p className="request-price">Request for Price</p>
-              <button className="btn btn-primary full-width">View More </button>
-            </div>
-            <div className="product-card">
-              <div className="product-image-wrap">
-                <img src="/seed_bag.png" alt="Emerald Chili" className="product-img" />
-              </div>
-              <h4>GND Emerald Chili</h4>
-              <p className="request-price">Request for Price</p>
-              <button className="btn btn-primary full-width">View More </button>
+          <div style={{ flex: 1, overflow: 'hidden' }}>
+            <div
+              style={{
+                display: 'flex',
+                gap: '2.5rem',
+                transition: 'transform 0.4s ease-in-out',
+                transform: `translateX(calc(-${carouselIndex} * (100% / 3 + 2.5rem / 3)))`
+              }}
+            >
+              {flagshipProducts.map((product) => (
+                <div
+                  key={product.id}
+                  className="product-card"
+                  style={{ flex: '0 0 calc((100% - 5rem) / 3)' }}
+                >
+                  <div className="product-image-wrap">
+                    <img src={product.image} alt={product.name} className="product-img" />
+                  </div>
+                  <h4>{product.name}</h4>
+                  <p className="request-price">Request for Price</p>
+                  <button className="btn btn-primary full-width">View More </button>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div className="carousel-btn right">›</div>
+          <div className="carousel-btn right" onClick={nextSlide}>›</div>
         </div>
         <div className="carousel-dots">
-          <span className="dot active"></span>
-          <span className="dot"></span>
+          {[...Array(maxIndex + 1)].map((_, idx) => (
+            <span
+              key={idx}
+              className={`dot ${idx === carouselIndex ? 'active' : ''}`}
+              onClick={() => setCarouselIndex(idx)}
+            ></span>
+          ))}
         </div>
       </section>
 
@@ -104,76 +175,46 @@ function Home() {
         </div>
       </section>
 
-      {/* Testimonial */}
+      {/* Testimonials Carousel */}
       <section className="section testimonial">
         <Quote className="quote-icon" size={48} color="#e5e7eb" fill="#e5e7eb" />
-        <p className="quote-text">
-          "GND Seeds helped me double my vegetable harvest this<br />
-          year! The resistance to heat and pests was remarkable. My<br />
-          family's income has truly transformed."
-        </p>
-        <div className="author">
-          <img className="author-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" alt="Ravi Varma" />
-          <div className="author-info">
-            <strong>Ravi Varma</strong>
-            <span>Maharashtra, India</span>
+        <div className={`testimonial-slide ${fade ? 'testimonial-visible' : 'testimonial-hidden'}`}>
+          <div className="testimonial-stars">
+            {[...Array(5)].map((_, i) => (
+              <Star key={i} size={20} fill="#f59e0b" color="#f59e0b" />
+            ))}
+          </div>
+          <p className="quote-text">"{testimonials[activeTestimonial].text}"</p>
+          <div className="author">
+            <img
+              className="author-img"
+              src={testimonials[activeTestimonial].avatar}
+              alt={testimonials[activeTestimonial].name}
+            />
+            <div className="author-info">
+              <strong>{testimonials[activeTestimonial].name}</strong>
+              <span>{testimonials[activeTestimonial].location}</span>
+            </div>
           </div>
         </div>
-      </section>
-
-      {/* Flagship Varieties */}
-      <section className="section flagship">
-        <div className="section-header text-center">
-          <h2>Our Flagship Varieties</h2>
-          <p>Explore top-rated seeds that push the boundaries of yield and <br />resistance. Perfect for your conventional or modern farm setup.</p>
-        </div>
-
-        <div className="product-carousel">
-          <div className="carousel-btn left">‹</div>
-
-          <div className="product-grid">
-            <div className="product-card">
-              <div className="product-image-wrap">
-                <img src="/seed_bag.png" alt="Super Gold Tomato" className="product-img" />
-              </div>
-              <h4>GND Super Gold Tomato</h4>
-              <p className="request-price">Request for Price</p>
-              <button className="btn btn-primary full-width">View More </button>
-            </div>
-            <div className="product-card">
-              <div className="product-image-wrap">
-                <img src="/seed_bag.png" alt="Pro-Yield Maize" className="product-img" />
-              </div>
-              <h4>GND Pro-Yield Maize</h4>
-              <p className="request-price">Request for Price</p>
-              <button className="btn btn-primary full-width">View More </button>
-            </div>
-            <div className="product-card">
-              <div className="product-image-wrap">
-                <img src="/seed_bag.png" alt="Emerald Chili" className="product-img" />
-              </div>
-              <h4>GND Emerald Chili</h4>
-              <p className="request-price">Request for Price</p>
-              <button className="btn btn-primary full-width">View More </button>
-            </div>
-          </div>
-
-          <div className="carousel-btn right">›</div>
-        </div>
-        <div className="carousel-dots">
-          <span className="dot active"></span>
-          <span className="dot"></span>
+        <div className="testimonial-dots">
+          {testimonials.map((_, idx) => (
+            <span
+              key={idx}
+              className={`dot ${idx === activeTestimonial ? 'active' : ''}`}
+              onClick={() => goToTestimonial(idx)}
+            />
+          ))}
         </div>
       </section>
 
       {/* CTA Banner */}
       <section className="cta-banner">
-        <h2>Ready to Transform Your Yield?</h2>
-        <p>Join thousands of successful Indian farmers who trust GND Seeds to increase their harvest.</p>
-        <p className="contact-email" style={{ color: "var(--light-green)", marginTop: "0.5rem", marginBottom: "2rem" }}>Contact us at info@gndseeds.com</p>
+        <h2>Boost Your Harvest with GND Seeds</h2>
+        <p>Trusted by thousands of Indian farmers for better growth, higher yield, and reliable performance.</p>
+        <p className="contact-email" style={{ color: "var(--light-green)", marginTop: "0.5rem", marginBottom: "2rem" }}>Contact us at <a href="mailto:[gnd.hybrid.seeds@gmail.com]">gnd.hybrid.seeds@gmail.com</a></p>
         <div className="cta-actions">
           <button className="btn btn-danger lg">Contact Us Now ›</button>
-          <button className="btn btn-outline-white lg">Locate a Store near you</button>
         </div>
       </section>
     </div>

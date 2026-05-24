@@ -19,10 +19,7 @@ function About() {
           <p className="hero-desc">
             Empowering Indian Farmers with Quality and Innovation to cultivate a greener, more prosperous future.
           </p>
-          <div className="hero-actions">
-            <button className="btn btn-red" style={{ padding: '0.8rem 2rem', fontWeight: 600, borderRadius: '8px' }}>Our Story</button>
-            <button className="btn btn-white" style={{ padding: '0.8rem 2rem', fontWeight: 600, borderRadius: '8px' }}>Our Impact</button>
-          </div>
+
         </div>
       </section>
 
@@ -34,10 +31,6 @@ function About() {
             alt="Farmer inspecting crop"
             className="farmer-img"
           />
-          <div className="years-box">
-            <h2>30+</h2>
-            <p>Years of Excellence<br />in Agri-research</p>
-          </div>
         </div>
         <div className="commitment-text">
           <h2>Rooted in Commitment,<br />Cultivating Prosperity</h2>
