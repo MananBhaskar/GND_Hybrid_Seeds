@@ -232,10 +232,10 @@
 .impact-section {
   padding: 6rem 5%;
   background-color: #fafbfc;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5rem;
-  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6rem;
 }
 
 .impact-text h2 {
@@ -251,7 +251,8 @@
 .stats-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem 1rem;
+  gap: 3rem 3rem;
+  min-width: 400px;
 }
 
 .stat-item h3 {

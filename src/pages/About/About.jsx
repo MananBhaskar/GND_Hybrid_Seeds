@@ -14,7 +14,7 @@ function About() {
       {/* 1. HERO SECTION */}
       <section className="about-hero">
         <div className="hero-content">
-          <span className="welcome-badge">Welcome to GND</span>
+
           <h1>Our Journey:<br /><span>From Soil to Success</span></h1>
           <p className="hero-desc">
             Empowering Indian Farmers with Quality and Innovation to cultivate a greener, more prosperous future.
@@ -93,58 +93,34 @@ function About() {
       <section className="impact-section">
         <div className="impact-text">
           <h2>Cultivating Change Across India</h2>
-          <p>From the fertile plains of Punjab to the tropical fields of Tamil Nadu, GND Hybrid Seeds is a trusted partner for over 2 million farmers. We are reshaping the landscape of domestic agriculture by delivering reliable, highly adaptable seed varieties across the nation.</p>
 
-          <div className="stats-grid">
-            <div className="stat-item">
-              <h3>22+</h3>
-              <p>States Reached</p>
-            </div>
-            <div className="stat-item">
-              <h3>500+</h3>
-              <p>Distributor Network</p>
-            </div>
-            <div className="stat-item">
-              <h3>15M</h3>
-              <p>Hectares Planted</p>
-            </div>
-            <div className="stat-item">
-              <h3>98%</h3>
-              <p>Satisfaction Rate</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="impact-map">
-          <div className="map-card">
-            <h4>North / West</h4>
-            <p>Resilience</p>
-          </div>
-          <div className="map-card">
-            <h4>Central India</h4>
-            <p>Productivity</p>
-          </div>
-          <div className="map-card">
-            <h4>South India</h4>
-            <p>Vitality</p>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. VISION SECTION */}
-      <section className="vision-section">
-        <div className="vision-content">
-          <h2>The Future of Farming is<br /><span>Smarter, Greener, Faster.</span></h2>
-          <p className="vision-quote">
-            "Our vision is to redefine the Indian agricultural landscape by integrating cutting-edge biotechnology with ground-level wisdom, ensuring that every farmer has the tools to feed a growing nation with dignity and success."
+          <p>
+            From the fertile plains of Punjab to the tropical fields of Tamil Nadu,
+            GND Hybrid Seeds is a trusted partner for over 2 million farmers.
+            We are reshaping the landscape of domestic agriculture by delivering
+            reliable, highly adaptable seed varieties across the nation.
           </p>
+        </div>
 
-          <div className="founder-profile">
-            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&auto=format&fit=crop" alt="Dr R.K. Shivanand" />
-            <div className="founder-info">
-              <h4>Dr. R.K. Shivanand</h4>
-              <p>Founder & Lead Scientist</p>
-            </div>
+        <div className="stats-grid">
+          <div className="stat-item">
+            <h3>22+</h3>
+            <p>States Reached</p>
+          </div>
+
+          <div className="stat-item">
+            <h3>500+</h3>
+            <p>Distributor Network</p>
+          </div>
+
+          <div className="stat-item">
+            <h3>15M</h3>
+            <p>Hectares Planted</p>
+          </div>
+
+          <div className="stat-item">
+            <h3>98%</h3>
+            <p>Satisfaction Rate</p>
           </div>
         </div>
       </section>

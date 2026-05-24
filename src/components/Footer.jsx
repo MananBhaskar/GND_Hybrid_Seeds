@@ -38,10 +38,34 @@ function Footer() {
 
 
       </div>
+      <div className="footer-content">
+
+        {/* existing footer-brand */}
+        {/* existing quick links */}
+        {/* existing legal */}
+
+        <div className="footer-map">
+          <iframe
+            title="GND Hybrid Seeds Location"
+            src="https://www.google.com/maps?q=Booth%20No.%2012,%20Basant%20City%20EX-2,%20Village%20Threeke,%20Ludhiana,%20Punjab&output=embed"
+            width="100%"
+            height="220"
+            style={{
+              border: 0,
+              borderRadius: "16px"
+            }}
+            allowFullScreen=""
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+      </div>
       <div className="footer-bottom" style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", fontSize: "0.8rem", color: "var(--text-gray)", borderTop: "1px solid var(--border-color)", paddingTop: "1.5rem", marginTop: "1rem" }}>
         <p>© 2026 GND Hybrid Seeds India. All rights reserved.</p>
         <p>ISO 9001:2015 Certified &nbsp;&nbsp;|&nbsp;&nbsp; Made in India</p>
       </div>
+
     </footer>
   );
 }
