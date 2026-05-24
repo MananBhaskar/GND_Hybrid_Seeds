@@ -1,4 +1,5 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const Product = require("../models/Product");
 const adminAuth = require("../middleware/adminAuth");
 
@@ -78,6 +79,9 @@ router.post("/:productId/varieties", adminAuth, asyncHandler(async (req, res) =>
         image: productImage || "/seed_bag.png",
         category: "Existing Product",
       },
+      $set: {
+        isDeleted: false,
+      },
       $push: {
         varietiesList: makeVariety(variety, productName || variety.cropName, productImage),
       },
@@ -89,6 +93,77 @@ router.post("/:productId/varieties", adminAuth, asyncHandler(async (req, res) =>
     success: true,
     message: "Variety added successfully",
     product: extension,
+  });
+}));
+
+router.delete("/:productId", adminAuth, asyncHandler(async (req, res) => {
+  const { productId } = req.params;
+
+  const deletedProduct = mongoose.Types.ObjectId.isValid(productId)
+    ? await Product.findByIdAndDelete(productId)
+    : null;
+
+  if (!deletedProduct) {
+    await Product.findOneAndUpdate(
+      { baseProductId: String(productId) },
+      {
+        $setOnInsert: {
+          baseProductId: String(productId),
+          name: "Deleted Product",
+          image: "/seed_bag.png",
+          category: "Existing Product",
+        },
+        $set: {
+          isDeleted: true,
+        },
+      },
+      { new: true, upsert: true, runValidators: true }
+    );
+  }
+
+  res.json({
+    success: true,
+    message: "Product deleted successfully",
+  });
+}));
+
+router.delete("/:productId/varieties/:varietyId", adminAuth, asyncHandler(async (req, res) => {
+  const { productId, varietyId } = req.params;
+  const product = mongoose.Types.ObjectId.isValid(productId)
+    ? await Product.findById(productId)
+    : null;
+
+  if (product) {
+    const nextVarieties = product.varietiesList.filter((variety) => variety.varietyId !== varietyId);
+
+    if (nextVarieties.length !== product.varietiesList.length) {
+      product.varietiesList = nextVarieties;
+      await product.save();
+    }
+  }
+
+  await Product.findOneAndUpdate(
+    { baseProductId: String(productId) },
+    {
+      $setOnInsert: {
+        baseProductId: String(productId),
+        name: "Existing Product",
+        image: "/seed_bag.png",
+        category: "Existing Product",
+      },
+      $pull: {
+        varietiesList: { varietyId },
+      },
+      $addToSet: {
+        deletedVarietyIds: String(varietyId),
+      },
+    },
+    { new: true, upsert: true, runValidators: true }
+  );
+
+  res.json({
+    success: true,
+    message: "Variety deleted successfully",
   });
 }));
 

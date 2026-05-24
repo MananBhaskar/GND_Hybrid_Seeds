@@ -44,11 +44,7 @@ function Products() {
                 <img src={product.image} alt={product.name} className="product-img" />
               </div>
               <h4>{product.name}</h4>
-              <p style={{ minHeight: 'auto', marginBottom: '1.5rem', fontWeight: '600', color: 'var(--primary-green)' }}>
-                {product.varietiesList?.length === 1 
-                  ? '1 Variety available' 
-                  : `${product.varietiesList?.length || 0} Varieties available`}
-              </p>
+              <p className="request-price">Request for Price</p>
               <div className="btn btn-primary full-width">View More</div>
             </Link>
           ))}

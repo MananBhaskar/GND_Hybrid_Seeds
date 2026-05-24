@@ -536,47 +536,79 @@ p {
 
 .product-card {
   background: white;
-  padding: 2.5rem;
-  border-radius: 24px;
-  border: 1px solid var(--border-color);
+  padding: 1.2rem;
+  border-radius: 18px;
+  border: 1px solid #e8eaed;
   text-align: center;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
 }
 
 .product-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-  border-color: transparent;
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.10);
+  border-color: #d0d5dd;
 }
 
 .product-image-wrap {
-  height: 220px;
-  margin-bottom: 2rem;
+  height: 260px;
+  margin-bottom: 1.2rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--light-green);
-  border-radius: 16px;
-  padding: 1.5rem;
+  background-color: #b5bd5c;
+  border-radius: 12px;
+  padding: 1.2rem;
+  overflow: hidden;
 }
 
 .product-img {
   max-height: 100%;
+  max-width: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.1));
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
 }
 
 .product-card h4 {
+  margin-bottom: 0.3rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+.product-card .request-price {
+  font-size: 0.95rem;
+  color: #8a8a8a;
   margin-bottom: 1rem;
-  font-size: 1.3rem;
+  min-height: auto;
+  text-align: center;
+  font-weight: 400;
 }
 
 .product-card p {
   font-size: 0.95rem;
-  margin-bottom: 2rem;
-  min-height: 80px;
+  margin-bottom: 1rem;
   color: var(--text-gray);
+  text-align: center;
+}
+
+.product-card .btn-primary.full-width {
+  background-color: #0D6A35;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.85rem 1.2rem;
+  margin-top: auto;
+  letter-spacing: 0.01em;
+}
+
+.product-card .btn-primary.full-width:hover {
+  background-color: #0a5229;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(13, 106, 53, 0.35);
 }
 
 .carousel-btn {

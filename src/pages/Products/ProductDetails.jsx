@@ -72,7 +72,8 @@ function ProductDetails() {
               <div className="product-image-wrap">
                 <img src={variety.image || product.image} alt={variety.name} className="product-img" />
               </div>
-              <h4 style={{ marginBottom: '1rem' }}>{variety.name}</h4>
+              <h4>{variety.name}</h4>
+              <p className="request-price">Request for Price</p>
               <Link to={`/products/${product.id}/variety/${variety.varietyId}`} className="btn btn-primary full-width">View More</Link>
             </div>
           ))}

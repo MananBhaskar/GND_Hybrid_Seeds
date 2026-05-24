@@ -36,7 +36,7 @@ function Home() {
                 <img src="/seed_bag.png" alt="Super Gold Tomato" className="product-img" />
               </div>
               <h4>GND Super Gold Tomato</h4>
-              <p>High yielding tomatoes characterized by vibrant colors and remarkable disease resistance, making them perfect for markets.</p>
+              <p className="request-price">Request for Price</p>
               <button className="btn btn-primary full-width">View More </button>
             </div>
             <div className="product-card">
@@ -44,7 +44,7 @@ function Home() {
                 <img src="/seed_bag.png" alt="Pro-Yield Maize" className="product-img" />
               </div>
               <h4>GND Pro-Yield Maize</h4>
-              <p>Drought-tolerant maize variety with strong stalks and heavy ears, providing steady output for challenging environments.</p>
+              <p className="request-price">Request for Price</p>
               <button className="btn btn-primary full-width">View More </button>
             </div>
             <div className="product-card">
@@ -52,7 +52,7 @@ function Home() {
                 <img src="/seed_bag.png" alt="Emerald Chili" className="product-img" />
               </div>
               <h4>GND Emerald Chili</h4>
-              <p>Produces an abundance of spicy, green chilies with excellent shelf life. Highly sought after by both local grids and export markets.</p>
+              <p className="request-price">Request for Price</p>
               <button className="btn btn-primary full-width">View More </button>
             </div>
           </div>
@@ -137,7 +137,7 @@ function Home() {
                 <img src="/seed_bag.png" alt="Super Gold Tomato" className="product-img" />
               </div>
               <h4>GND Super Gold Tomato</h4>
-              <p>High yielding tomatoes characterized by vibrant colors and remarkable disease resistance, making them perfect for markets.</p>
+              <p className="request-price">Request for Price</p>
               <button className="btn btn-primary full-width">View More </button>
             </div>
             <div className="product-card">
@@ -145,7 +145,7 @@ function Home() {
                 <img src="/seed_bag.png" alt="Pro-Yield Maize" className="product-img" />
               </div>
               <h4>GND Pro-Yield Maize</h4>
-              <p>Drought-tolerant maize variety with strong stalks and heavy ears, providing steady output for challenging environments.</p>
+              <p className="request-price">Request for Price</p>
               <button className="btn btn-primary full-width">View More </button>
             </div>
             <div className="product-card">
@@ -153,7 +153,7 @@ function Home() {
                 <img src="/seed_bag.png" alt="Emerald Chili" className="product-img" />
               </div>
               <h4>GND Emerald Chili</h4>
-              <p>Produces an abundance of spicy, green chilies with excellent shelf life. Highly sought after by both local grids and export markets.</p>
+              <p className="request-price">Request for Price</p>
               <button className="btn btn-primary full-width">View More </button>
             </div>
           </div>

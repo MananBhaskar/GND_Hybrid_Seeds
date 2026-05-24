@@ -41,6 +41,10 @@ export const mergeProducts = (customProducts = []) => {
   const extensionProducts = normalizedProducts.filter((product) => product.baseProductId);
 
   standaloneProducts.forEach((product) => {
+    if (product.isDeleted) {
+      return;
+    }
+
     productsById.set(String(product.id), {
       ...product,
       varieties: product.varietiesList?.length === 1
@@ -55,9 +59,21 @@ export const mergeProducts = (customProducts = []) => {
       return;
     }
 
+    if (product.isDeleted) {
+      productsById.delete(String(product.baseProductId));
+      return;
+    }
+
+    const deletedVarietyIds = new Set((product.deletedVarietyIds || []).map(String));
+    baseProduct.varietiesList = (baseProduct.varietiesList || []).filter(
+      (variety) => !deletedVarietyIds.has(String(variety.varietyId))
+    );
+
     baseProduct.varietiesList = [
       ...(baseProduct.varietiesList || []),
-      ...(product.varietiesList || []),
+      ...(product.varietiesList || []).filter(
+        (variety) => !deletedVarietyIds.has(String(variety.varietyId))
+      ),
     ];
     baseProduct.varieties = baseProduct.varietiesList.length === 1
         ? '1 Variety'
@@ -149,4 +165,36 @@ export const addVarietyToProduct = async (productId, payload) => {
 
   productsRequest = null;
   return result.product;
+};
+
+export const deleteProduct = async (productId) => {
+  const response = await fetch(`${apiUrl}/products/${productId}`, {
+    method: 'DELETE',
+    credentials: 'include',
+    headers: getAdminHeaders(),
+  });
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || 'Could not delete product.');
+  }
+
+  productsRequest = null;
+  return result;
+};
+
+export const deleteVarietyFromProduct = async (productId, varietyId) => {
+  const response = await fetch(`${apiUrl}/products/${productId}/varieties/${varietyId}`, {
+    method: 'DELETE',
+    credentials: 'include',
+    headers: getAdminHeaders(),
+  });
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || 'Could not delete variety.');
+  }
+
+  productsRequest = null;
+  return result;
 };

@@ -86,6 +86,14 @@ const productSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    isDeleted: {
+      type: Boolean,
+      default: false,
+    },
+    deletedVarietyIds: {
+      type: [String],
+      default: [],
+    },
     varietiesList: {
       type: [varietySchema],
       default: [],
