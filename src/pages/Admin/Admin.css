@@ -6,7 +6,6 @@
   align-items: center;
   background-color: var(--light-bg, #f4f7f6);
   padding: 40px 40px;
-  margin-top: 10rem;
 }
 
 .admin-login-box {
@@ -121,7 +120,7 @@
   display: flex;
   min-height: 80vh;
   background-color: #f8fafc;
-  margin-top: 8rem;
+  margin-top: 1rem;
 }
 
 .admin-sidebar {
@@ -558,6 +557,65 @@
   margin-top: 0.5rem;
 }
 
+.catalog-current {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.catalog-current h3 {
+  margin: 0 0 4px;
+  color: #334155;
+  font-size: 1.1rem;
+}
+
+.catalog-current p {
+  margin: 0;
+  color: #475569;
+}
+
+.catalog-current span {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.catalog-file-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  background: #e6f3eb;
+  color: var(--primary-green, #23522f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.catalog-download-link {
+  margin-left: auto;
+  gap: 8px;
+}
+
+.catalog-form {
+  margin-top: 24px;
+}
+
+.selected-catalog-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
 .btn-large {
   padding: 1rem;
   font-size: 1.1rem;
@@ -579,9 +637,14 @@
 
   .form-row,
   .dynamic-row,
+  .catalog-current,
   .manage-product-header,
   .variety-delete-row {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .catalog-download-link {
+    margin-left: 0;
   }
 }

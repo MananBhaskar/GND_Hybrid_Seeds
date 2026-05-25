@@ -1,5 +1,5 @@
 import React from 'react';
-import { Instagram, Facebook, Mail, ArrowRight } from 'lucide-react';
+import { Instagram, Facebook, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 function Footer() {
@@ -22,8 +22,8 @@ function Footer() {
           <h4>Quick Links</h4>
           <ul>
             <li><Link to="/">Home</Link></li>
-            <li><Link to="#">About Us</Link></li>
-            <li><Link to="#">Products</Link></li>
+            <li><Link to="/about">About Us</Link></li>
+            <li><Link to="/products">Products</Link></li>
           </ul>
         </div>
 
@@ -36,36 +36,20 @@ function Footer() {
           </ul>
         </div>
 
-
-      </div>
-      <div className="footer-content">
-
-        {/* existing footer-brand */}
-        {/* existing quick links */}
-        {/* existing legal */}
-
         <div className="footer-map">
           <iframe
-            title="GND Hybrid Seeds Location"
-            src="https://www.google.com/maps?q=Booth%20No.%2012,%20Basant%20City%20EX-2,%20Village%20Threeke,%20Ludhiana,%20Punjab&output=embed"
-            width="100%"
-            height="220"
-            style={{
-              border: 0,
-              borderRadius: "16px"
-            }}
-            allowFullScreen=""
+            title="GND Hybrid Seeds location"
+            src="https://www.google.com/maps?q=GND%20Hybrid%20Seeds%20Basant%20City%20Ludhiana%20Punjab&output=embed"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
+          />
         </div>
-
       </div>
-      <div className="footer-bottom" style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", fontSize: "0.8rem", color: "var(--text-gray)", borderTop: "1px solid var(--border-color)", paddingTop: "1.5rem", marginTop: "1rem" }}>
-        <p>© 2026 GND Hybrid Seeds India. All rights reserved.</p>
+
+      <div className="footer-bottom">
+        <p>&copy; 2026 GND Hybrid Seeds India. All rights reserved.</p>
         <p>ISO 9001:2015 Certified &nbsp;&nbsp;|&nbsp;&nbsp; Made in India</p>
       </div>
-
     </footer>
   );
 }

@@ -3,9 +3,9 @@
 .products-hero {
   background-size: cover;
   background-position: center;
-  padding: 8rem 2rem 5rem;
+  padding: 5rem 2rem 4rem;
   color: white;
-  margin-top: 80px;
+  margin-top: 0;
 }
 
 .products-hero-content {
@@ -27,6 +27,10 @@
 
 @media (max-width: 768px) {
   .products-hero {
-    padding: 6rem 1rem 3rem;
+    padding: 4rem 1rem 3rem;
   }
+}
+
+.products-page .section {
+  padding-top: 3rem;
 }

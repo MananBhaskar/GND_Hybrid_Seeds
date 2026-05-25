@@ -9,10 +9,10 @@
 /* SECTION: HERO */
 .about-hero {
   position: relative;
-  min-height: 85vh;
+  min-height: 75vh;
   display: flex;
   align-items: center;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.7) 40%, rgba(255, 255, 255, 0.1) 100%), url('/public/AboutUs_hero.png');
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.7) 40%, rgba(255, 255, 255, 0.1) 100%), url('/AboutUs_hero.png');
   background-size: cover;
   background-position: center;
   padding: 0 5%;

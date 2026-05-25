@@ -7,6 +7,7 @@ const adminRoutes = require("./routes/admin");
 const inquiryRoutes = require("./routes/inquiries");
 const productRoutes = require("./routes/products");
 const uploadRoutes = require("./routes/uploads");
+const catalogRoutes = require("./routes/catalog");
 
 dotenv.config();
 
@@ -28,7 +29,7 @@ app.use(
     credentials: true,
   })
 );
-app.use(express.json({ limit: "10mb" }));
+app.use(express.json({ limit: "110mb" }));
 app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
 
 app.get("/api/health", (req, res) => {
@@ -39,6 +40,7 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/inquiries", inquiryRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/uploads", uploadRoutes);
+app.use("/api/catalog", catalogRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ success: false, message: "Route not found" });
@@ -46,6 +48,14 @@ app.use((req, res) => {
 
 app.use((error, req, res, next) => {
   console.error(error);
+
+  if (error.type === "entity.too.large") {
+    return res.status(413).json({
+      success: false,
+      message: "Uploaded file is too large. Catalog PDFs must be 75MB or smaller.",
+    });
+  }
+
   if (error.name === "ValidationError") {
     return res.status(400).json({
       success: false,

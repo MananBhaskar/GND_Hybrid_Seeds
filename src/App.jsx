@@ -13,6 +13,7 @@ import VarietyDetails from './pages/Products/VarietyDetails';
 import AdminLogin from './pages/Admin/AdminLogin';
 import AdminDashboard from './pages/Admin/AdminDashboard';
 import AdminAddProduct from './pages/Admin/AdminAddProduct';
+import AdminCatalog from './pages/Admin/AdminCatalog';
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/add-product" element={<AdminAddProduct />} />
+          <Route path="/admin/catalog" element={<AdminCatalog />} />
         </Routes>
         <Footer />
       </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import { getCatalog, getCatalogDownloadUrl } from '../services/catalogService';
 
 function Navbar() {
   const location = useLocation();
@@ -13,6 +14,21 @@ function Navbar() {
 
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
+  };
+
+  const handleCatalogDownload = async () => {
+    try {
+      const catalog = await getCatalog();
+
+      if (!catalog) {
+        window.alert('Catalog is not available yet.');
+        return;
+      }
+
+      window.location.href = getCatalogDownloadUrl();
+    } catch (error) {
+      window.alert(error.message || 'Could not download catalog.');
+    }
   };
 
   return (
@@ -30,7 +46,9 @@ function Navbar() {
           <li><Link to="/contact" className={currentPath === '/contact' ? 'active' : ''} onClick={closeMobileMenu}>Contact Us</Link></li>
         </ul>
         <div className="nav-actions">
-          <button className="btn btn-primary" style={{ backgroundColor: '#0a5229' }}>Download Catalog <Download /></button>
+          <button type="button" className="btn btn-primary" style={{ backgroundColor: '#0a5229' }} onClick={handleCatalogDownload}>
+            Download Catalog <Download />
+          </button>
           <div className="mobile-menu" onClick={toggleMobileMenu}>
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </div>
