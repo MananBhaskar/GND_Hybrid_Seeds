@@ -25,6 +25,33 @@
 }
 
 
+/* src/pages/Products/Products.css */
+
+.products-hero {
+  background-size: cover;
+  background-position: center;
+  padding: 5rem 2rem 4rem;
+  color: white;
+  margin-top: 0;
+}
+
+.products-hero-content {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.products-hero h1 {
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.products-hero p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+  max-width: 600px;
+}
+
+
 @media (max-width: 768px) {
   .products-hero {
     padding: 4rem 1rem 3rem;

@@ -26,7 +26,7 @@ function Products() {
   }, []);
 
   return (
-    <div className="products-page">
+    <div className="products-page main-products-page">
       {/* Products Hero */}
 
 

@@ -68,9 +68,9 @@ function ProductDetails() {
 
         <div className="product-grid">
           {product.varietiesList && product.varietiesList.map((variety, idx) => (
-            <div key={idx} className="product-card">
-              <div className="product-image-wrap">
-                <img src={variety.image || product.image} alt={variety.name} className="product-img" />
+            <div key={idx} className="sub-product-card">
+              <div className="sub-product-image-wrap">
+                <img src={variety.image || product.image} alt={variety.name} className="sub-product-img" />
               </div>
               <h4 style={{ marginBottom: '1rem' }}>{variety.name}</h4>
               <Link to={`/products/${product.id}/variety/${variety.varietyId}`} className="btn btn-primary full-width">View More</Link>
