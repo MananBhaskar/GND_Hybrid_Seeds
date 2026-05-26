@@ -3,14 +3,19 @@ export const staticProductsData = [
     id: 1,
     name: "Beet Root",
     varieties: "1 Variety",
-    image: "/product_pics/beetroot_main.jpg",
+    image: "/beetroot.jpg",
     varietiesList: [
       {
         varietyId: "v1-1",
         name: "Latika",
         type: "O.P",
         cropName: "Beetroot",
-        image: "/Crops/Beetroot/Latika/Latika(1).png",
+        image: "/Crops/Beetroot/Latika/Latika1.png",
+        images: [
+          "/Crops/Beetroot/Latika/Latika1.png",
+          "/Crops/Beetroot/Latika/Latika2.png",
+
+        ],
         benefits: [
           "Higher yield per acre.",
           "Better disease resistance.",
@@ -37,15 +42,18 @@ export const staticProductsData = [
     id: 2,
     name: "Bhindi",
     varieties: "3 Varieties",
-    image: "/Crops/Bhindi/Saira/Saira(1).png",
+    image: "/bhindi",
     varietiesList: [
       {
         varietyId: "v2-1",
         name: "Green Star",
         type: "Hybrid Corn",
         cropName: "Maize",
-        traits: "Yellow grain, 100-110 days maturity",
-        description: "A fast-growing yellow maize hybrid tailored for areas requiring an early harvest window before dry spells.",
+        image: "/Crops/Bhindi/GreenStar/GreenStar1.png",
+        images: [
+          "/Crops/Bhindi/GreenStar/GreenStar1.png",
+          "/Crops/Bhindi/GreenStar/GreenStar2.png",
+        ],
         benefits: [
           "Escapes late-season droughts due to early maturity.",
           "Good tolerance to stalk rot.",
@@ -68,7 +76,12 @@ export const staticProductsData = [
         name: "Saira",
         type: "Super Selection",
         cropName: "Bhindi",
-        image: "/Crops/Bhindi/Saira/Saira(1).png",
+        image: "/Crops/Bhindi/Saira/Saira1.png",
+        images: [
+          "/Crops/Bhindi/Saira/Saira1.png",
+          "/Crops/Bhindi/Saira/Saira2.png",
+          "/Crops/Bhindi/Saira/Saira3.jpg"
+        ],
         benefits: [
           "Higher yield per acre.",
           "Better disease resistance.",
@@ -93,6 +106,12 @@ export const staticProductsData = [
         name: "Super Pari",
         type: "F1 Hybrid",
         cropName: "Bhindi",
+        image: "/Crops/Bhindi/SuperPari/SuperPari1.png",
+        images: [
+          "/Crops/Bhindi/SuperPari/SuperPari1.png",
+          "/Crops/Bhindi/SuperPari/SuperPari2.png",
+          "/Crops/Bhindi/SuperPari/SuperPari3.png"
+        ],
         benefits: [
           "Higher yield per acre.",
           "Better disease resistance.",
@@ -118,13 +137,18 @@ export const staticProductsData = [
     id: 3,
     name: "BitterGourd",
     varieties: "4 Varieties",
-    image: "/Crops/Bitter Gourd/Amanat/Amanat(1).png",
+    image: "/BitterGourd.jpg",
     varietiesList: [
       {
         varietyId: "v3-1",
         name: "Amanat",
         type: "F1 Hybrid",
         cropName: "BitterGourd",
+        image: "/Crops/BitterGourd/Amanat/Amanat1.png",
+        images: [
+          "/Crops/BitterGourd/Amanat/Amanat1.png",
+          "/Crops/BitterGourd/Amanat/Amanat2.png",
+        ],
         benefits: [
           "Higher yield per acre.",
           "Higher demand in market → better price.",
@@ -147,6 +171,11 @@ export const staticProductsData = [
         name: "Areet",
         type: "F1 Hybrid",
         cropName: "BitterGourd",
+        image: "/Crops/BitterGourd/Areet/Areet1.png",
+        images: [
+          "/Crops/BitterGourd/Areet/Areet1.png",
+          "/Crops/BitterGourd/Areet/Areet2.png",
+        ],
 
         benefits: [
           "Higher yield per acre.",
@@ -171,6 +200,12 @@ export const staticProductsData = [
         name: "Kareli",
         type: "F1 Hybrid",
         cropName: "BitterGourd",
+        image: "/Crops/BitterGourd/Kareli/Kareli1.png",
+        images: [
+          "/Crops/BitterGourd/Kareli/Kareli1.png",
+          "/Crops/BitterGourd/Kareli/Kareli2.png",
+          "/Crops/BitterGourd/Kareli/Kareli3.jpg",
+        ],
         benefits: [
           "Higher yield per acre.",
           "Better tolerance to common diseases.",
@@ -194,6 +229,12 @@ export const staticProductsData = [
         name: "White King",
         type: "F1 Hybrid",
         cropName: "Bitter Gourd",
+        image: "/Crops/BitterGourd/WhiteKing/WhiteKing1.png",
+        images: [
+          "/Crops/BitterGourd/WhiteKing/WhiteKing1.png",
+          "/Crops/BitterGourd/WhiteKing/WhiteKing2.png",
+          "/Crops/BitterGourd/WhiteKing/WhiteKing3.jpg",
+        ],
         benefits: [
           "Higher yield per acre.",
           "Better tolerance to common diseases.",
@@ -218,7 +259,7 @@ export const staticProductsData = [
     id: 4,
     name: "Bottle Gourd",
     varieties: "4 Varieties",
-    image: "/Crops/Bottle Gourd/Jeetu/Jeetu(1).png",
+    image: "/BottleGourd",
     varietiesList: [
       {
         varietyId: "v4-1",
@@ -317,17 +358,24 @@ export const staticProductsData = [
       }
     ]
   },
+
   {
     id: 5,
     name: "Cauliflower",
     varieties: "6 Varieties",
-    image: "/mustard_crop.png",
+    image: "/Cauliflower.jpg",
     varietiesList: [
       {
         varietyId: "v5-1",
         name: "Aghani",
         type: "O.P",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/Aghani/Aghani1.png",
+        images: [
+          "/Crops/Cauliflower/Aghani/Aghani1.png",
+          "/Crops/Cauliflower/Aghani/Aghani2.png",
+
+        ],
         benefits: [
           "High yield production.",
           "Better tolerance to common diseases.",
@@ -351,6 +399,12 @@ export const staticProductsData = [
         name: "Alisha",
         type: "Super Selection",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/Alisha/Alisha1.png",
+        images: [
+          "/Crops/Cauliflower/Alisha/Alisha1.png",
+          "/Crops/Cauliflower/Alisha/Alisha2.png",
+          "/Crops/Cauliflower/Alisha/Alisha3.png",
+        ],
         benefits: [
           "High yield production.",
           "Better tolerance to common diseases.",
@@ -374,6 +428,12 @@ export const staticProductsData = [
         name: "Early Kunwari",
         type: "O.P",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/EarlyKunwari/EarlyKunwari1.png",
+        images: [
+          "/Crops/Cauliflower/EarlyKunwari/EarlyKunwari1.png",
+          "/Crops/Cauliflower/EarlyKunwari/EarlyKunwari2.png",
+
+        ],
         benefits: [
           "High yield production.",
           "Better tolerance to common diseases.",
@@ -398,6 +458,11 @@ export const staticProductsData = [
         name: "GH-Moti",
         type: "O.P",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/GH-Moti/GH-Moti1.png",
+        images: [
+          "/Crops/Cauliflower/GH-Moti/GH-Moti1.png",
+          "/Crops/Cauliflower/GH-Moti/GH-Moti2.png",
+        ],
         benefits: [
           "High yield production",
           "Better tolerance to common diseases.",
@@ -421,6 +486,11 @@ export const staticProductsData = [
         name: "GH-Special",
         type: "Super Selection",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/GH-SPL/GH-SPL1.png",
+        images: [
+          "/Crops/Cauliflower/GH-SPL/GH-SPL1.png",
+          "/Crops/Cauliflower/GH-SPL/GH-SPL2.png",
+        ],
         benefits: [
           "High yield production",
           "Better tolerance to common diseases.",
@@ -444,6 +514,12 @@ export const staticProductsData = [
         name: "GND-Super Selection (IMP.)",
         type: "Super Selection",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/GND-SuperSelection/GND-SuperSelection1.png",
+        images: [
+          "/Crops/Cauliflower/GND-SuperSelection/GND-SuperSelection1.png",
+          "/Crops/Cauliflower/GND-SuperSelection/GND-SuperSelection2.png",
+
+        ],
         benefits: [
           "High yield production",
           "Better tolerance to common diseases.",
@@ -467,6 +543,11 @@ export const staticProductsData = [
         name: "Kartiki",
         type: "O.P",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/Kartiki/Kartiki1.png",
+        images: [
+          "/Crops/Cauliflower/Kartiki/Kartiki1.png",
+          "/Crops/Cauliflower/Kartiki/Kartiki2.png",
+        ],
         benefits: [
           "High yield production",
           "Better tolerance to common diseases.",
@@ -490,6 +571,11 @@ export const staticProductsData = [
         name: "Kiran",
         type: "Super Selection",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/Kiran/Kiran1.png",
+        images: [
+          "/Crops/Cauliflower/Kiran/Kiran1.png",
+          "/Crops/Cauliflower/Kiran/Kiran2.png",
+        ],
         benefits: [
           "High yield production",
           "Better tolerance to common diseases.",
@@ -513,6 +599,11 @@ export const staticProductsData = [
         name: "Kirti",
         type: "Super Selection",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/Kirti/Kirti1.png",
+        images: [
+          "/Crops/Cauliflower/Kirti/Kirti1.png",
+          "/Crops/Cauliflower/Kirti/Kirti2.png",
+        ],
         benefits: [
           "High yield production",
           "Better tolerance to common diseases.",
@@ -536,6 +627,11 @@ export const staticProductsData = [
         name: "KT-60",
         type: "F1 Hybrid",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/KT-60/KT-60-1.png",
+        images: [
+          "/Crops/Cauliflower/KT-60/KT-60-1.png",
+          "/Crops/Cauliflower/KT-60/KT-60-2.png",
+        ],
         benefits: [
           "High yield production",
           "Better tolerance to common diseases.",
@@ -559,6 +655,11 @@ export const staticProductsData = [
         name: "Poosi",
         type: "O.P",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/Poosi/Poosi1.png",
+        images: [
+          "/Crops/Cauliflower/Poosi/Poosi1.png",
+          "/Crops/Cauliflower/Poosi/Poosi2.png",
+        ],
         benefits: [
           "High yield production",
           "Better tolerance to common diseases.",
@@ -582,6 +683,11 @@ export const staticProductsData = [
         name: "Priya",
         type: "Super Selection ",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/Priya/Priya1.png",
+        images: [
+          "/Crops/Cauliflower/Priya/Priya1.png",
+          "/Crops/Cauliflower/Priya/Priya2.png",
+        ],
         benefits: [
           "High yield production",
           "Better tolerance to common diseases.",
@@ -605,6 +711,11 @@ export const staticProductsData = [
         name: "Sabita",
         type: "Super Selection ",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/Sabita/Sabita1.png",
+        images: [
+          "/Crops/Cauliflower/Sabita/Sabita1.png",
+          "/Crops/Cauliflower/Sabita/Sabita2.png",
+        ],
         benefits: [
           "High yield production",
           "Better tolerance to common diseases.",
@@ -628,6 +739,11 @@ export const staticProductsData = [
         name: "Summer Deep",
         type: "F1 Hybrid ",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/Summer-Deep/Summer-Deep1.png",
+        images: [
+          "/Crops/Cauliflower/Summer-Deep/Summer-Deep1.png",
+          "/Crops/Cauliflower/Summer-Deep/Summer-Deep2.png",
+        ],
         benefits: [
           "High yield production",
           "Better tolerance to common diseases.",
@@ -653,6 +769,11 @@ export const staticProductsData = [
         name: "Summer Jeet",
         type: "F1 Hybrid ",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/SummerJeet/SummerJeet1.png",
+        images: [
+          "/Crops/Cauliflower/SummerJeet/SummerJeet1.png",
+          "/Crops/Cauliflower/SummerJeet/SummerJeet2.png",
+        ],
         benefits: [
           "High yield production",
           "Better tolerance to common diseases.",
@@ -678,6 +799,11 @@ export const staticProductsData = [
         name: "Summer Star HD 303",
         type: "F1 Hybrid ",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/SummerStar/SummerStar1.png",
+        images: [
+          "/Crops/Cauliflower/SummerStar/SummerStar1.png",
+          "/Crops/Cauliflower/SummerStar/SummerStar2.png",
+        ],
         benefits: [
           "High yield production",
           "Good shelf life after harvest",
@@ -703,6 +829,11 @@ export const staticProductsData = [
         name: "Super Queen",
         type: "F1 Hybrid ",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/Super-Queen/Super-Queen1.png",
+        images: [
+          "/Crops/Cauliflower/Super-Queen/Super-Queen1.png",
+          "/Crops/Cauliflower/Super-Queen/Super-Queen2.png",
+        ],
         benefits: [
           "High yield production",
           "Good shelf life after harvest",
@@ -728,6 +859,11 @@ export const staticProductsData = [
         name: "Vanita",
         type: "F1 Hybrid ",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/Vanita/Vanita1.png",
+        images: [
+          "/Crops/Cauliflower/Vanita/Vanita1.png",
+          "/Crops/Cauliflower/Vanita/Vanita2.png",
+        ],
         benefits: [
           "High yield production",
           "Attractive Curd with green foliage",
@@ -753,6 +889,11 @@ export const staticProductsData = [
         name: "White-75",
         type: "F1 Hybrid ",
         cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/White-75/White-75-1.png",
+        images: [
+          "/Crops/Cauliflower/White-75/White-75-1.png",
+          "/Crops/Cauliflower/White-75/White-75-2.png",
+        ],
         benefits: [
           "High yield production",
           "Good Shelf Life after Harvest",
@@ -772,346 +913,202 @@ export const staticProductsData = [
           { label: "Curd Color", value: "White" },
 
         ]
-      },
-
-
-
+      }
     ]
   },
   {
     id: 6,
-    name: "GND Crunchy Cabbage",
+    name: "Brinjal",
     varieties: "3 Varieties",
-    image: "/cabbage_crop.png",
-    description: "Compact and uniform cabbage heads with outstanding field holding capacity and crisp texture.",
-    features: [
-      "Excellent Field Holding",
-      "Compact Heads",
-      "Black Rot Tolerant",
-      "Uniform Maturity"
-    ],
+    image: "/Brinjal.jpg",
     varietiesList: [
       {
         varietyId: "v6-1",
-        name: "Crunchy C-1",
-        type: "Hybrid Seed",
-        cropName: "Cabbage",
-        traits: "Round head, 1.5-2.0 kg, 65-70 days",
-        description: "A fast-growing round cabbage displaying excellent internal leaf arrangement and a sweet, crisp eating quality.",
+        name: "Prime-74",
+        type: "F1 Hybrid",
+        cropName: "Brinjal",
+        image: "/Crops/Brinjal/Prime-74/Prime74-1.png",
+        images: [
+          "/Crops/Brinjal/Prime-74/Prime74-1.png",
+          "/Crops/Brinjal/Prime-74/Prime74-2.png",
+        ],
+
         benefits: [
-          "65-day harvest allows for fast market entry.",
-          "Extremely uniform head sizes simplify boxing.",
-          "Tolerant to tipburn and black rot."
+          "Higher yield per acre.",
+          "Better tolerance to common diseases.",
+          "Higher demand in market → better price.",
+          "Faster growth and early harvest.",
+          "Performs well in various climates."
         ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "65-70 Days" },
-          { label: "Head Shape", value: "Perfectly Round" },
-          { label: "Head Weight", value: "1.5 - 2.0 Kg" },
-          { label: "Field Holding", value: "10-15 Days" }
+        Parameters: [
+          { label: "First Harvest", value: "60-65 Days" },
+          { label: "Seed Quantity per acre", value: "200-300 gm" },
+          { label: "Sowing distance between plants ", value: "50-60 cm" },
         ],
-        physicalFeatures: [
-          "Bluish-green outer foliage.",
-          "Very dense interior, short core.",
-          "Upright wrapper leaves."
+        ObservableTraits: [
+          { label: "Fruit Color", value: " Pinkish color" },
+          { label: "Fruit Weight", value: "100-125 gm" },
+          { label: "Fruit Shape", value: "Medium Long Shape" },
         ]
       },
       {
         varietyId: "v6-2",
-        name: "Crunchy C-2",
-        type: "Hybrid Seed",
-        cropName: "Cabbage",
-        traits: "Flat-round head, excellent transportability",
-        description: "Designed for ruggedness. This flat-round cabbage can withstand rough handling and hours of truck transit without splitting.",
+        name: "Round Kiran",
+        type: "F1 Hybrid",
+        cropName: "Brinjal",
+        image: "/Crops/Brinjal/RoundKiran/RoundKiran1.png",
+        images: [
+          "/Crops/Brinjal/RoundKiran/RoundKiran1.png",
+          "/Crops/Brinjal/RoundKiran/RoundKiran2.png",
+          "/Crops/Brinjal/RoundKiran/RoundKiran3.png",
+        ],
         benefits: [
-          "Zero splitting during long distance transport.",
-          "Flattened shape is preferred in specific regional markets.",
-          "Holds in the field for up to 25 days post-maturity."
+          "Higher yield per acre.",
+          "Better tolerance to common diseases.",
+          "Higher demand in market → better price.",
+          "Faster growth and early harvest.",
+          "Performs well in various climates."
         ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "75-80 Days" },
-          { label: "Head Shape", value: "Flat-Round" },
-          { label: "Head Weight", value: "2.0 - 2.5 Kg" },
-          { label: "Field Holding", value: "20-25 Days" }
+        Parameters: [
+          { label: "First Harvest", value: "55-60 Days" },
+          { label: "Seed Quantity per acre", value: "200-300 kg per acre" },
+          { label: "Sowing distance between plants ", value: "50-60 cm" },
         ],
-        physicalFeatures: [
-          "Dark green waxy leaves.",
-          "Very compact overlapping layers.",
-          "Broad, sturdy base."
+        ObservableTraits: [
+          { label: "Fruit Color", value: "Deep Purple Color" },
+          { label: "Fruit Weight", value: "300-350 gm" },
+          { label: "Fruit Shape", value: "Big Round Shape" },
         ]
       },
       {
         varietyId: "v6-3",
-        name: "Crunchy Winter",
-        type: "Hybrid Seed",
-        cropName: "Cabbage",
-        traits: "High cold tolerance, large head size",
-        description: "A heavier, massive winter cabbage variety capable of thriving in deep cold while producing heads upwards of 3kg.",
+        name: "Smart Chu-Chu",
+        type: "F1 Hybrid",
+        cropName: "Brinjal",
+        image: "/Crops/Brinjal/SmartChu-Chu/SmartChuChu1.png",
+        images: [
+          "/Crops/Brinjal/SmartChu-Chu/SmartChuChu1.png",
+          "/Crops/Brinjal/SmartChu-Chu/SmartChuChu2.png",
+
+        ],
         benefits: [
-          "Massive ton-per-acre yield.",
-          "Frost resistant outer wrapper leaves.",
-          "Sweetest flavor profile after a mild frost."
+          "Higher yield per acre.",
+          "Better tolerance to common diseases.",
+          "Higher demand in market → better price.",
+          "Faster growth and early harvest.",
         ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "85-95 Days" },
-          { label: "Head Shape", value: "Round to Semi-Dome" },
-          { label: "Head Weight", value: "2.5 - 3.5 Kg" },
-          { label: "Season", value: "Deep Winter" }
+        Parameters: [
+          { label: "First Harvest", value: "45-50 Days" },
+          { label: "Seed Quantity per acre", value: "250-300 gm per acre" },
+          { label: "Sowing distance between plants ", value: "50-60 cm" },
         ],
-        physicalFeatures: [
-          "Large vigorous plant frame.",
-          "Thick, heavily waxed blue-green leaves.",
-          "Solid inner core."
+        ObservableTraits: [
+          { label: "Fruit Color", value: "Deep Purple Color" },
+          { label: "Fruit Weight", value: "40-50 gm" },
+          { label: "Fruit Shape", value: "Small Round Egg Shape" },
         ]
       }
     ]
   },
   {
     id: 7,
-    name: "GND Hearty Onion",
-    varieties: "4 Varieties",
-    image: "/onion_crop.png",
-    description: "Known for its extended storage life and pungent flavor, this onion variety thrives in various climates.",
-    features: [
-      "Long Storage Life",
-      "Strong Pungency",
-      "Uniform Bulb Size",
-      "Pink Root Resistant"
-    ],
+    name: "Carrot",
+    varieties: "3 Varieties",
+    image: "/Carrot.webp",
     varietiesList: [
       {
         varietyId: "v7-1",
-        name: "Hearty O-Red",
-        type: "Hybrid Seed",
-        cropName: "Onion",
-        traits: "Deep red color, excellent storage (5-6 months)",
-        description: "The gold standard for Rabi season red onions. Features tight skins that prevent moisture loss over half a year in storage.",
+        name: "GH Desi 501",
+        type: "F1 Hybrid",
+        cropName: "Carrot",
+        image: "/Crops/Carrot/GHDesi/GHDesi1.png",
+        images: [
+          "/Crops/Carrot/GHDesi/GHDesi1.png",
+          "/Crops/Carrot/GHDesi/GHDesi2.png",
+        ],
+
         benefits: [
-          "Allows farmers to hold stock for months to wait for higher prices.",
-          "Striking dark red color commands a premium.",
-          "Highly tolerant to purple blotch."
+          "Good shelf life after harvest",
+          "Sweet taste with excellent quality",
+          "Early maturity for quicker harvest",
+          "Higher yield per acre"
         ],
-        technicalSpecifications: [
-          { label: "Sowing Season", value: "Rabi (Winter)" },
-          { label: "Maturity", value: "110-120 Days post-transplant" },
-          { label: "Storage Life", value: "5-6 Months" },
-          { label: "Bulb Shape", value: "Round to Globe" }
+        Parameters: [
+          { label: "First Harvest", value: "90-100 Days after sowing" },
+          { label: "Seed Quantity per acre", value: "5-6 kg per acre" },
+          { label: "Sowing distance between plants ", value: "8-10 cm" },
         ],
-        physicalFeatures: [
-          "Deep blood-red outer scales.",
-          "Thin neck allows tight curing.",
-          "High pungency and medium bulb size."
+        ObservableTraits: [
+          { label: "Fruit Color", value: " Red" },
+          { label: "Root Length", value: " 28-30 cm" },
+          { label: "Fruit Weight", value: "200-250 gm" },
+
         ]
       },
       {
         varietyId: "v7-2",
-        name: "Hearty O-Pink",
-        type: "Hybrid Seed",
-        cropName: "Onion",
-        traits: "Light pink bulbs, early maturity",
-        description: "A fast-maturing pink onion favored by specific culinary markets seeking milder flavor profiles and quick turnarounds.",
+        name: "GH Lali",
+        type: "F1 Hybrid",
+        cropName: "Carrot",
+        image: "/Crops/Carrot/GHLali/GHLali1.png",
+        images: [
+          "/Crops/Carrot/GHLali/GHLali1.png",
+          "/Crops/Carrot/GHLali/GHLali2.png",
+
+        ],
         benefits: [
-          "Ready to harvest 15-20 days earlier than red types.",
-          "Milder pungency preferred for salads.",
-          "Excellent uniform globe shapes."
+          "Higher yield per acre.",
+          "Better tolerance to common diseases.",
+          "Higher demand in market → better price.",
+          "Trusted hybrid performance for consistent results.",
+          "Better color retention after harvest"
         ],
-        technicalSpecifications: [
-          { label: "Sowing Season", value: "Late Kharif / Rabi" },
-          { label: "Maturity", value: "95-105 Days" },
-          { label: "Storage Life", value: "2-3 Months" },
-          { label: "Bulb Shape", value: "Perfectly Round" }
+        Parameters: [
+          { label: "First Harvest", value: "80-90 Days after Sowing" },
+          { label: "Seed Quantity per acre", value: "5-6 kg per acre" },
+          { label: "Sowing distance between plants ", value: "8-10 cm" },
         ],
-        physicalFeatures: [
-          "Beautiful light pink/rose skins.",
-          "Fleshy, thick inner rings.",
-          "Vigorous early green tops."
+        ObservableTraits: [
+          { label: "Fruit Color", value: "Rosy Red" },
+          { label: "Fruit Weight", value: "200-250 gm" },
+          { label: "Root Length", value: "30-35 cm" },
         ]
       },
       {
         varietyId: "v7-3",
-        name: "Hearty O-White",
-        type: "Hybrid Seed",
-        cropName: "Onion",
-        traits: "White bulbs, suitable for processing/dehydration",
-        description: "Developed strictly for the dehydration and processing industry. Its high Total Soluble Solids (TSS) makes it the most profitable white onion.",
+        name: "Sweet Red",
+        type: "F1 Hybrid",
+        cropName: "Carrot",
+        image: "/Crops/Carrot/SweetRed/SweetRed1.png",
+        images: [
+          "/Crops/Carrot/SweetRed/SweetRed1.png",
+          "/Crops/Carrot/SweetRed/SweetRed2.png",
+
+        ],
         benefits: [
-          "Direct buy-back contracts easily secured with processing plants.",
-          "Extremely high dry matter content reduces dehydration costs.",
-          "Resistant to pink root disease."
+          "Higher yield per acre.",
+          "Better tolerance to common diseases.",
+          "Performs well under proper irrigation conditions",
+          "Faster growth and early harvest",
+          "Ideal for both fresh consumption and processing.",
         ],
-        technicalSpecifications: [
-          { label: "Sowing Season", value: "Rabi" },
-          { label: "Maturity", value: "120-130 Days" },
-          { label: "TSS", value: "14-16%" },
-          { label: "Usage", value: "Dehydration (Flakes/Powder)" }
+        Parameters: [
+          { label: "First Harvest", value: "90-100 Days after Sowing" },
+          { label: "Seed Quantity per acre", value: "5-6 kg per acre" },
+          { label: "Sowing distance between plants ", value: "8-10 cm" },
         ],
-        physicalFeatures: [
-          "Pure silvery-white scales.",
-          "Very firm bulb density.",
-          "Large uniform sizes (80-100mm)."
-        ]
-      },
-      {
-        varietyId: "v7-4",
-        name: "Hearty O-Kharif",
-        type: "Hybrid Seed",
-        cropName: "Onion",
-        traits: "Specifically developed for Kharif season",
-        description: "A rugged variety engineered to withstand heavy monsoon rains and high humidity without bolting or rotting in the field.",
-        benefits: [
-          "Survives and thrives in waterlogged monsoon conditions.",
-          "Extremely low bolting percentage.",
-          "Capitalizes on high off-season market prices."
-        ],
-        technicalSpecifications: [
-          { label: "Sowing Season", value: "Kharif (Monsoon)" },
-          { label: "Maturity", value: "100-110 Days" },
-          { label: "Storage Life", value: "1-2 Months (To be sold fresh)" },
-          { label: "Bolting Tolerance", value: "Excellent" }
-        ],
-        physicalFeatures: [
-          "Dark red to purple skin.",
-          "Slightly flatter globe shape.",
-          "Extremely thick foliage acts as rain umbrella."
-        ]
-      }
-    ]
-  },
-  {
-    id: 8,
-    name: "GND Sweet Capsicum",
-    varieties: "5 Varieties",
-    image: "/capsicum_crop.png",
-    description: "Blocky, thick-walled capsicums that mature to a vibrant color, offering sweet flavor and excellent export quality.",
-    features: [
-      "Thick Walled",
-      "Blocky Shape",
-      "Export Quality",
-      "High Setting Rate"
-    ],
-    varietiesList: [
-      {
-        varietyId: "v8-1",
-        name: "Sweet C-Green",
-        type: "Hybrid Seed",
-        cropName: "Capsicum",
-        traits: "Dark green blocky, continuous fruiting",
-        description: "The standard workhorse green bell pepper. Produces high yields of heavy, thick-walled fruit over an extended harvest period in open fields.",
-        benefits: [
-          "High average fruit weight increases tonnage.",
-          "Stays crisp and dark green for days in the market.",
-          "Tolerant to extreme heat drops during flowering."
-        ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "65-70 Days" },
-          { label: "Fruit Weight", value: "150-180g" },
-          { label: "Wall Thickness", value: "6-8 mm" },
-          { label: "Growth Type", value: "Open Field" }
-        ],
-        physicalFeatures: [
-          "4-lobed blocky shape.",
-          "Deep emerald green color.",
-          "Strong, bushy plant architecture protecting fruit from sun scald."
-        ]
-      },
-      {
-        varietyId: "v8-2",
-        name: "Sweet C-Red",
-        type: "Hybrid Seed",
-        cropName: "Capsicum",
-        traits: "Turns bright red on maturity, high sugar content",
-        description: "A premium net-house variety that starts green but ripens to a brilliant glossy red, loaded with Vitamin C and sugars.",
-        benefits: [
-          "Commands double the price of standard green capsicums.",
-          "Excellent keeping quality for long-distance luxury markets.",
-          "Highly resistant to internal rot."
-        ],
-        technicalSpecifications: [
-          { label: "Maturity (Red)", value: "85-95 Days" },
-          { label: "Fruit Weight", value: "160-200g" },
-          { label: "Sugar (Brix)", value: "High" },
-          { label: "Cultivation", value: "Net House / Polyhouse" }
-        ],
-        physicalFeatures: [
-          "Thick walls.",
-          "Intense scarlet red at full maturity.",
-          "Tall indeterminate growth needing trellising."
-        ]
-      },
-      {
-        varietyId: "v8-3",
-        name: "Sweet C-Yellow",
-        type: "Hybrid Seed",
-        cropName: "Capsicum",
-        traits: "Turns bright yellow, premium market value",
-        description: "Produces stunning canary-yellow fruits. Partnered with the red variety, it completely corners the luxury salad and hotel industry markets.",
-        benefits: [
-          "Highest market demand for visual culinary presentations.",
-          "Delicate, exceptionally sweet and crisp flavor.",
-          "High proportion of 4-lobed 'Class-A' fruits."
-        ],
-        technicalSpecifications: [
-          { label: "Maturity (Yellow)", value: "85-95 Days" },
-          { label: "Fruit Weight", value: "160-190g" },
-          { label: "Shape", value: "Blocky (9x9 cm)" },
-          { label: "Cultivation", value: "Net House / Polyhouse" }
-        ],
-        physicalFeatures: [
-          "Bright, luminous yellow coloring.",
-          "Smooth, unblemished skin.",
-          "Open plant habit for easy harvesting."
-        ]
-      },
-      {
-        varietyId: "v8-4",
-        name: "Sweet C-Nethouse",
-        type: "Hybrid Seed",
-        cropName: "Capsicum",
-        traits: "Optimized for polyhouse/nethouse cultivation",
-        description: "Specifically engineered for vertical trellising in controlled environments. Offers continuous yield spanning up to 9 months.",
-        benefits: [
-          "Massive cumulative yields reaching 30-40 tons per acre.",
-          "Very short internodes allow for extreme high density.",
-          "Resilient against powdery mildew in humid polyhouses."
-        ],
-        technicalSpecifications: [
-          { label: "First Harvest", value: "75 Days" },
-          { label: "Total Span", value: "8-9 Months" },
-          { label: "Fruit Weight", value: "170-190g" },
-          { label: "Color", value: "Dark Green" }
-        ],
-        physicalFeatures: [
-          "Continuous indeterminate vertical growth.",
-          "Extremely uniform fruit sizing across the entire season.",
-          "Pendant bearing."
-        ]
-      },
-      {
-        varietyId: "v8-5",
-        name: "Sweet C-Mini",
-        type: "Hybrid Seed",
-        cropName: "Capsicum",
-        traits: "Snacking type, small size, very sweet",
-        description: "A trendy 'snacking' capsicum. Produces hundreds of tiny, ultra-sweet bell peppers per plant, popular in modern supermarkets.",
-        benefits: [
-          "Niche market product with high profit margins.",
-          "No seed cavity cleaning required by consumers.",
-          "Prolific fruiting mechanism."
-        ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "60-65 Days" },
-          { label: "Fruit Weight", value: "30-50g" },
-          { label: "Flavor Profile", value: "Ultra Sweet (High Brix)" },
-          { label: "Color Mix", value: "Red/Orange/Yellow genetics" }
-        ],
-        physicalFeatures: [
-          "Miniature conical shape.",
-          "Virtually seedless interior.",
-          "Bushy sprawling growth."
+        ObservableTraits: [
+          { label: "Fruit Color", value: "Red" },
+          { label: "Root Length", value: " 25-30 cm" },
+          { label: "Fruit Weight", value: "200-250 gm" },
+
         ]
       }
     ]
   }
 ];
+
+
 
 // Mock database merge: Combine static data with any newly added products from Admin Dashboard.
 // In a real app, this would be an API call to a backend database.

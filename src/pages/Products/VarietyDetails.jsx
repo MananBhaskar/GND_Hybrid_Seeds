@@ -14,6 +14,21 @@ function VarietyDetails() {
   const product = products.find(p => String(p.id) === String(id));
   const variety = product?.varietiesList?.find(v => v.varietyId === varietyId);
 
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const mainImg = variety?.image || product?.image || "/seed_bag.png";
+  // Create an array of images. If variety.images exists, use it. Otherwise, generate a 3-image mock array for the carousel display.
+  const images = variety?.images || [mainImg, mainImg, mainImg];
+
+  useEffect(() => {
+    if (images.length > 1) {
+      const interval = setInterval(() => {
+        setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
+      }, 3000);
+      return () => clearInterval(interval);
+    }
+  }, [images.length]);
+
   useEffect(() => {
     let isMounted = true;
 
@@ -115,8 +130,21 @@ function VarietyDetails() {
         </Link>
         {/* Top Section */}
         <div className="variety-top">
-          <div className="variety-image-box">
-            <img src={variety.image || product.image || "/seed_bag.png"} alt={variety.name} />
+          <div className="variety-image-gallery">
+            <div className="variety-thumbnails">
+              {images.map((img, idx) => (
+                <div 
+                  key={idx} 
+                  className={`thumbnail ${idx === currentImageIndex ? 'active' : ''}`}
+                  onClick={() => setCurrentImageIndex(idx)}
+                >
+                  <img src={img} alt={`${variety.name} thumbnail ${idx + 1}`} />
+                </div>
+              ))}
+            </div>
+            <div className="variety-main-image">
+              <img src={images[currentImageIndex]} alt={variety.name} />
+            </div>
           </div>
           <div className="variety-intro">
             <h1>{variety.name}</h1>
@@ -193,3 +221,4 @@ function VarietyDetails() {
 }
 
 export default VarietyDetails;
+
