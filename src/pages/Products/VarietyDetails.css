@@ -39,19 +39,74 @@
 .variety-image-box {
   background-color: var(--bg-pinkish);
   border-radius: 24px;
-  padding: 4rem 2rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(80px, 100px) 1fr;
+  gap: 1rem;
+  align-items: start;
   border: 1px solid var(--border-color);
   box-shadow: 0 10px 30px rgba(0,0,0,0.03);
 }
 
-.variety-image-box img {
-  max-width: 100%;
+.variety-thumbnail-panel {
+  display: grid;
+  gap: 0.75rem;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.thumb-button {
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.thumb-button:hover {
+  transform: translateY(-1px);
+}
+
+.thumb-button.active {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.35);
+}
+
+.thumb-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.variety-main-image {
+  width: 100%;
+  min-height: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.variety-main-image img {
+  width: 100%;
   height: auto;
-  max-height: 350px;
+  max-height: 520px;
+  object-fit: contain;
+  border-radius: 24px;
   filter: drop-shadow(0 15px 25px rgba(0,0,0,0.1));
+}
+
+@media (max-width: 1024px) {
+  .variety-image-box {
+    grid-template-columns: 1fr;
+  }
+
+  .variety-thumbnail-panel {
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+    max-height: none;
+  }
 }
 
 .variety-intro h1 {

@@ -70,8 +70,23 @@ function ProductDetails() {
           {product.varietiesList && product.varietiesList.map((variety, idx) => (
             <div key={idx} className="product-card">
               <div className="product-image-wrap">
-                <img src={variety.image || product.image} alt={variety.name} className="product-img" />
+                <img src={variety.images?.[0] || variety.image || product.image} alt={variety.name} className="product-img" />
               </div>
+              {variety.images?.length > 1 && (
+                <div className="product-card-thumbnails">
+                  {variety.images.slice(0, 3).map((thumb, thumbIndex) => (
+                    <img
+                      key={thumbIndex}
+                      src={thumb}
+                      alt={`${variety.name} thumbnail ${thumbIndex + 1}`}
+                      className="product-card-thumb"
+                    />
+                  ))}
+                  {variety.images.length > 3 && (
+                    <span className="thumb-count">+{variety.images.length - 3}</span>
+                  )}
+                </div>
+              )}
               <h4 style={{ marginBottom: '1rem' }}>{variety.name}</h4>
               <Link to={`/products/${product.id}/variety/${variety.varietyId}`} className="btn btn-primary full-width">View More</Link>
             </div>

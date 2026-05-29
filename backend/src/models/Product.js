@@ -44,6 +44,10 @@ const varietySchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
+    images: {
+      type: [String],
+      default: [],
+    },
     benefits: {
       type: [String],
       default: [],

@@ -10,9 +10,13 @@ import {
   fetchProducts,
   refreshProducts,
   uploadImage,
+  updateVariety,
+  updateProduct,
 } from '../../services/productService';
 import { productsData as fallbackProductsData } from '../../data/products';
 import './Admin.css';
+
+const maxVarietyImages = 10;
 
 const emptyProduct = {
   name: '',
@@ -27,6 +31,7 @@ const makeEmptyVariety = (cropName = '', image = '') => ({
   type: '',
   cropName,
   image,
+  images: image ? [image] : [],
   benefits: [''],
   Parameters: [{ label: '', value: '' }],
   ObservableTraits: [{ label: '', value: '' }],
@@ -113,11 +118,29 @@ function VarietyEditor({
       </div>
 
       <div className="form-group">
-        <label>Variety Image</label>
-        <input type="file" accept="image/*" onChange={onImageChange} style={{ border: 'none', padding: 0 }} />
-        {variety.image && (
-          <img src={variety.image} alt="Variety preview" className="admin-image-preview" />
+        <label>
+          Variety Images <span className="form-note">({(variety.images || []).length}/{maxVarietyImages})</span>
+        </label>
+        <input
+          type="file"
+          accept="image/*"
+          onChange={onImageChange}
+          disabled={(variety.images || []).length >= maxVarietyImages}
+          style={{ border: 'none', padding: 0 }}
+        />
+        {(variety.images || []).length >= maxVarietyImages && (
+          <p className="helper-text">Maximum {maxVarietyImages} images can be attached to a variety.</p>
         )}
+        <div className="admin-multi-image-list">
+          {(variety.images || []).map((img, idx) => (
+            <div key={idx} className="admin-image-item">
+              <img src={img} alt={`preview-${idx}`} className="admin-image-preview" />
+              <button type="button" className="icon-btn sm danger" onClick={() => onChange({ ...variety, images: variety.images.filter((_, i) => i !== idx) })} aria-label="Remove image">
+                <Trash2 size={14} />
+              </button>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="dynamic-array-section">
@@ -206,6 +229,8 @@ function AdminAddProduct() {
   const [selectedManageProductId, setSelectedManageProductId] = useState('');
   const [product, setProduct] = useState(emptyProduct);
   const [singleVariety, setSingleVariety] = useState(makeEmptyVariety());
+  const [editingVariety, setEditingVariety] = useState(null);
+  const [editingProduct, setEditingProduct] = useState(null);
   const [successMsg, setSuccessMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [isSaving, setIsSaving] = useState(false);
@@ -221,6 +246,18 @@ function AdminAddProduct() {
     () => products.find((item) => String(item.id) === String(selectedManageProductId)),
     [products, selectedManageProductId]
   );
+
+  useEffect(() => {
+    if (selectedManageProduct) {
+      setEditingProduct({ ...selectedManageProduct });
+    } else {
+      setEditingProduct(null);
+    }
+  }, [selectedManageProduct]);
+
+  useEffect(() => {
+    setEditingVariety(null);
+  }, [selectedManageProductId]);
 
   useEffect(() => {
     const auth = localStorage.getItem('adminAuth');
@@ -294,7 +331,8 @@ function AdminAddProduct() {
   const normalizeVariety = (variety, fallbackCropName, fallbackImage) => ({
     ...variety,
     cropName: variety.cropName || fallbackCropName,
-    image: variety.image || fallbackImage || '/seed_bag.png',
+    images: Array.isArray(variety.images) && variety.images.length ? variety.images : (variety.image ? [variety.image] : (fallbackImage ? [fallbackImage] : [])),
+    image: Array.isArray(variety.images) && variety.images.length ? variety.images[0] : (variety.image || fallbackImage || '/seed_bag.png'),
     benefits: cleanStringArray(variety.benefits),
     Parameters: cleanDetailArray(variety.Parameters),
     ObservableTraits: cleanDetailArray(variety.ObservableTraits),
@@ -303,9 +341,17 @@ function AdminAddProduct() {
   const prepareVarietyForSave = async (variety, fallbackCropName, fallbackImage) => {
     const normalizedVariety = normalizeVariety(variety, fallbackCropName, fallbackImage);
 
+    // upload all images (data: URLs) and resolve to URLs
+    const images = [];
+    for (const img of (normalizedVariety.images || []).slice(0, maxVarietyImages)) {
+      const url = await uploadImage(img);
+      images.push(url);
+    }
+
     return {
       ...normalizedVariety,
-      image: await uploadImage(normalizedVariety.image),
+      images: images.slice(0, maxVarietyImages),
+      image: images[0] || normalizedVariety.image,
     };
   };
 
@@ -426,6 +472,74 @@ function AdminAddProduct() {
     }
   };
 
+  const handleStartEditVariety = (variety) => {
+    setEditingVariety({ ...variety });
+  };
+
+  const handleCancelEdit = () => {
+    setEditingVariety(null);
+  };
+
+  const handleSaveEditVariety = async () => {
+    if (!editingVariety || !selectedManageProduct) return;
+    setErrorMsg('');
+    setSuccessMsg('');
+    setIsSaving(true);
+
+    try {
+      const prepared = await prepareVarietyForSave(editingVariety, selectedManageProduct.name, selectedManageProduct.image);
+      await updateVariety(selectedManageProduct.id, prepared.varietyId || editingVariety.varietyId, {
+        variety: prepared,
+        productName: selectedManageProduct.name,
+        productImage: selectedManageProduct.image,
+      });
+
+      const refreshed = await refreshProducts();
+      setProducts(refreshed);
+      setEditingVariety(null);
+      setSuccessMsg('Variety updated successfully.');
+    } catch (error) {
+      setErrorMsg(error.message || 'Could not update variety.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleStartEditProduct = () => {
+    if (!selectedManageProduct) return;
+    setEditingVariety(null);
+    setEditingProduct({ ...selectedManageProduct });
+  };
+
+  const handleCancelEditProduct = () => setEditingProduct(null);
+
+  const handleSaveEditProduct = async () => {
+    if (!editingProduct) return;
+    setErrorMsg('');
+    setSuccessMsg('');
+    setIsSaving(true);
+
+    try {
+      const image = editingProduct.image;
+      const uploadedImage = image && image.startsWith && image.startsWith('data:') ? await uploadImage(image) : image;
+
+      await updateProduct(selectedManageProduct.id, {
+        name: editingProduct.name,
+        category: editingProduct.category,
+        image: uploadedImage,
+      });
+
+      const refreshed = await refreshProducts();
+      setProducts(refreshed);
+      setEditingProduct(null);
+      setSuccessMsg('Product updated successfully.');
+    } catch (error) {
+      setErrorMsg(error.message || 'Could not update product.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   return (
     <div className="admin-dashboard-layout">
       <AdminSidebar />
@@ -531,7 +645,7 @@ function AdminAddProduct() {
                   onChange={setSingleVariety}
                   onRemove={() => setSingleVariety(makeEmptyVariety(selectedProduct.name, selectedProduct.image))}
                   onImageChange={(event) =>
-                    handleImageUpload(event, (image) => setSingleVariety({ ...singleVariety, image }))
+                    handleImageUpload(event, (image) => setSingleVariety({ ...singleVariety, images: [...(singleVariety.images || []), image] }))
                   }
                   canRemove={false}
                 />
@@ -547,7 +661,7 @@ function AdminAddProduct() {
 
           <div className="admin-add-product-box form-wide">
             <div className="admin-form">
-              <h3 className="section-title">Delete Products & Varieties</h3>
+              <h3 className="section-title">Manage Products & Varieties</h3>
               <div className="form-group">
                 <label>Product</label>
                 <select
@@ -568,9 +682,14 @@ function AdminAddProduct() {
                       <strong>{selectedManageProduct.name}</strong>
                       <span>{selectedManageProduct.varietiesList?.length || 0} varieties</span>
                     </div>
-                    <button type="button" className="btn btn-danger btn-sm" onClick={handleDeleteProduct} disabled={isSaving}>
-                      Delete Product
-                    </button>
+                    <div>
+                      <button type="button" className="btn btn-danger btn-sm" onClick={handleDeleteProduct} disabled={isSaving}>
+                        Delete Product
+                      </button>
+                      <button type="button" className="btn btn-secondary btn-sm" onClick={handleStartEditProduct} disabled={isSaving} style={{ marginLeft: 8 }}>
+                        Edit Product
+                      </button>
+                    </div>
                   </div>
 
                   {selectedManageProduct.varietiesList?.length ? (
@@ -590,11 +709,63 @@ function AdminAddProduct() {
                           >
                             <Trash2 size={18} />
                           </button>
+                          <button type="button" className="btn btn-secondary btn-sm" onClick={() => handleStartEditVariety(variety)} style={{ marginLeft: 8 }}>
+                            Edit
+                          </button>
                         </div>
                       ))}
                     </div>
                   ) : (
                     <p className="no-varieties-text">No varieties available for this product.</p>
+                  )}
+                  {editingProduct && (
+                    <div className="edit-product-panel">
+                      <h4>Edit Product</h4>
+                      <div className="form-group">
+                        <label>Product Name <span className="req">*</span></label>
+                        <input type="text" value={editingProduct.name || ''} onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })} required />
+                      </div>
+
+                      <div className="form-group">
+                        <label>Category</label>
+                        <select value={editingProduct.category || ''} onChange={(e) => setEditingProduct({ ...editingProduct, category: e.target.value })}>
+                          <option value="" disabled hidden>Select Category</option>
+                          <option value="Vegetables">Vegetables</option>
+                          <option value="Cereals">Cereals</option>
+                          <option value="Pulses">Pulses</option>
+                          <option value="Oilseeds">Oilseeds</option>
+                          <option value="Other">Other</option>
+                        </select>
+                      </div>
+
+                      <div className="form-group">
+                        <label>Main Image</label>
+                        <input type="file" accept="image/*" onChange={(event) => handleImageUpload(event, (image) => setEditingProduct({ ...editingProduct, image }))} style={{ border: 'none', padding: 0 }} />
+                        {editingProduct.image && <img src={editingProduct.image} alt="Product preview" className="admin-image-preview" />}
+                      </div>
+
+                      <div className="form-actions">
+                        <button type="button" className="btn btn-primary" onClick={handleSaveEditProduct} disabled={isSaving}>Save</button>
+                        <button type="button" className="btn btn-outline" onClick={handleCancelEditProduct} disabled={isSaving} style={{ marginLeft: 8 }}>Cancel</button>
+                      </div>
+                    </div>
+                  )}
+
+                  {editingVariety && (
+                    <div className="edit-variety-panel">
+                      <h4>Edit Variety</h4>
+                      <VarietyEditor
+                        title={`Edit ${editingVariety.name || ''}`}
+                        variety={editingVariety}
+                        onChange={setEditingVariety}
+                        onRemove={() => setEditingVariety(null)}
+                        onImageChange={(event) => handleImageUpload(event, (image) => setEditingVariety({ ...editingVariety, images: [...(editingVariety.images || []), image] }))}
+                      />
+                      <div className="form-actions">
+                        <button type="button" className="btn btn-primary" onClick={handleSaveEditVariety} disabled={isSaving}>Save</button>
+                        <button type="button" className="btn btn-outline" onClick={handleCancelEdit} disabled={isSaving} style={{ marginLeft: 8 }}>Cancel</button>
+                      </div>
+                    </div>
                   )}
                 </>
               )}

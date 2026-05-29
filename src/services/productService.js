@@ -198,3 +198,37 @@ export const deleteVarietyFromProduct = async (productId, varietyId) => {
   productsRequest = null;
   return result;
 };
+
+export const updateProduct = async (productId, payload) => {
+  const response = await fetch(`${apiUrl}/products/${productId}`, {
+    method: 'PUT',
+    credentials: 'include',
+    headers: getAdminHeaders(),
+    body: JSON.stringify(payload),
+  });
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || 'Could not update product.');
+  }
+
+  productsRequest = null;
+  return result.product;
+};
+
+export const updateVariety = async (productId, varietyId, payload) => {
+  const response = await fetch(`${apiUrl}/products/${productId}/varieties/${varietyId}`, {
+    method: 'PUT',
+    credentials: 'include',
+    headers: getAdminHeaders(),
+    body: JSON.stringify(payload),
+  });
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || 'Could not update variety.');
+  }
+
+  productsRequest = null;
+  return result;
+};

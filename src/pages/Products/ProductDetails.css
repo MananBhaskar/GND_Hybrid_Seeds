@@ -87,6 +87,35 @@
   padding: 0;
 }
 
+.product-card-thumbnails {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0.9rem 0 0.6rem;
+}
+
+.product-card-thumb {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.thumb-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--primary-green);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0 0.5rem;
+}
+
 .product-features li {
   display: flex;
   align-items: center;

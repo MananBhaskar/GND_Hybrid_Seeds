@@ -9,10 +9,20 @@ function VarietyDetails() {
   const { id, varietyId } = useParams();
   const [activeTab, setActiveTab] = useState('benefits'); // 'benefits', 'technical', 'physical'
   const [products, setProducts] = useState(fallbackProductsData);
+  const [selectedImage, setSelectedImage] = useState('');
   const [isLoading, setIsLoading] = useState(true);
 
   const product = products.find(p => String(p.id) === String(id));
   const variety = product?.varietiesList?.find(v => v.varietyId === varietyId);
+  const galleryImages = variety
+    ? (Array.isArray(variety.images) && variety.images.length ? variety.images : [variety.image || product?.image || '/seed_bag.png'])
+    : [];
+
+  useEffect(() => {
+    if (galleryImages.length > 0) {
+      setSelectedImage(galleryImages[0]);
+    }
+  }, [galleryImages.length, galleryImages[0]]);
 
   useEffect(() => {
     let isMounted = true;
@@ -116,8 +126,24 @@ function VarietyDetails() {
         {/* Top Section */}
         <div className="variety-top">
           <div className="variety-image-box">
-            <img src={variety.image || product.image || "/seed_bag.png"} alt={variety.name} />
+          <div className="variety-thumbnail-panel">
+            {galleryImages.map((src, idx) => (
+              <button
+                key={idx}
+                type="button"
+                className={`thumb-button ${src === selectedImage ? 'active' : ''}`}
+                onClick={() => setSelectedImage(src)}
+                aria-label={`Show image ${idx + 1}`}
+              >
+                <img src={src} alt={`${variety.name} thumbnail ${idx + 1}`} />
+              </button>
+            ))}
           </div>
+
+          <div className="variety-main-image">
+            <img src={selectedImage || galleryImages[0] || '/seed_bag.png'} alt={variety.name} />
+          </div>
+        </div>
           <div className="variety-intro">
             <h1>{variety.name}</h1>
 

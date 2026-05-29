@@ -20,16 +20,119 @@ const cleanDetailItems = (items = []) =>
     }))
     .filter((item) => item.label || item.value);
 
-const makeVariety = (variety, fallbackCropName, fallbackImage) => ({
-  varietyId: variety.varietyId || `v_custom_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
-  name: variety.name,
-  type: variety.type || "",
-  cropName: variety.cropName || fallbackCropName,
-  image: variety.image || fallbackImage || "/seed_bag.png",
-  benefits: cleanStringArray(variety.benefits),
-  Parameters: cleanDetailItems(variety.Parameters),
-  ObservableTraits: cleanDetailItems(variety.ObservableTraits),
-});
+const makeVariety = (variety, fallbackCropName, fallbackImage) => {
+  const images = Array.isArray(variety.images) && variety.images.length
+    ? variety.images
+    : (variety.image ? [variety.image] : (fallbackImage ? [fallbackImage] : []));
+
+  const normalizedImages = images.slice(0, 10);
+
+  return {
+    varietyId: variety.varietyId || `v_custom_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
+    name: variety.name,
+    type: variety.type || "",
+    cropName: variety.cropName || fallbackCropName,
+    // legacy single `image` kept for compatibility; `images` is primary
+    images: normalizedImages,
+    image: normalizedImages[0] || variety.image || fallbackImage || "/seed_bag.png",
+    benefits: cleanStringArray(variety.benefits),
+    Parameters: cleanDetailItems(variety.Parameters),
+    ObservableTraits: cleanDetailItems(variety.ObservableTraits),
+  };
+};
+
+// Update product details
+router.put("/:productId", adminAuth, asyncHandler(async (req, res) => {
+  const { productId } = req.params;
+  const { name, category, image, features } = req.body;
+
+  if (mongoose.Types.ObjectId.isValid(productId)) {
+    const updated = await Product.findByIdAndUpdate(productId, {
+      ...(name ? { name } : {}),
+      ...(category ? { category } : {}),
+      ...(image ? { image } : {}),
+      ...(features ? { features: cleanStringArray(features) } : {}),
+    }, { new: true, runValidators: true });
+
+    return res.json({ success: true, message: 'Product updated', product: updated });
+  }
+
+  // update extension product (baseProductId)
+  const updatedExt = await Product.findOneAndUpdate(
+    { baseProductId: String(productId) },
+    {
+      $setOnInsert: {
+        baseProductId: String(productId),
+        name: name || 'Existing Product',
+        image: image || '/seed_bag.png',
+        category: category || 'Existing Product',
+      },
+      $set: {
+        isDeleted: false,
+      },
+      ...(features ? { $set: { features: cleanStringArray(features) } } : {}),
+    },
+    { new: true, upsert: true, runValidators: true }
+  );
+
+  res.json({ success: true, message: 'Product extension updated', product: updatedExt });
+}));
+
+// Update a specific variety
+router.put('/:productId/varieties/:varietyId', adminAuth, asyncHandler(async (req, res) => {
+  const { productId, varietyId } = req.params;
+  const { variety, productName, productImage } = req.body;
+
+  if (!variety) {
+    return res.status(400).json({ success: false, message: 'Variety payload is required' });
+  }
+
+  const prepared = makeVariety(variety, productName || variety.cropName || productImage || '', productImage || undefined);
+
+  // If productId references an actual product document
+  if (mongoose.Types.ObjectId.isValid(productId)) {
+    const product = await Product.findById(productId);
+    if (product) {
+      const idx = (product.varietiesList || []).findIndex((v) => v.varietyId === varietyId);
+      if (idx !== -1) {
+        product.varietiesList[idx] = prepared;
+      } else {
+        product.varietiesList.push(prepared);
+      }
+      await product.save();
+    }
+  }
+
+  // Also update or upsert extension document for baseProductId
+  const ext = await Product.findOne({ baseProductId: String(productId) });
+  if (ext) {
+    const idx = (ext.varietiesList || []).findIndex((v) => v.varietyId === varietyId);
+    if (idx !== -1) {
+      ext.varietiesList[idx] = prepared;
+    } else {
+      ext.varietiesList.push(prepared);
+    }
+    await ext.save();
+  } else {
+    // create extension with this variety
+    await Product.findOneAndUpdate(
+      { baseProductId: String(productId) },
+      {
+        $setOnInsert: {
+          baseProductId: String(productId),
+          name: productName || variety.cropName || 'Existing Product',
+          image: productImage || '/seed_bag.png',
+          category: 'Existing Product',
+        },
+        $set: { isDeleted: false },
+        $push: { varietiesList: prepared },
+      },
+      { new: true, upsert: true, runValidators: true }
+    );
+  }
+
+  res.json({ success: true, message: 'Variety updated' });
+}));
 
 router.get("/", asyncHandler(async (req, res) => {
   const products = await Product.find().sort({ createdAt: -1 });
