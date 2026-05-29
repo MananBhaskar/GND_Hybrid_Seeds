@@ -9,20 +9,23 @@ function VarietyDetails() {
   const { id, varietyId } = useParams();
   const [activeTab, setActiveTab] = useState('benefits'); // 'benefits', 'technical', 'physical'
   const [products, setProducts] = useState(fallbackProductsData);
-  const [selectedImage, setSelectedImage] = useState('');
   const [isLoading, setIsLoading] = useState(true);
 
   const product = products.find(p => String(p.id) === String(id));
   const variety = product?.varietiesList?.find(v => v.varietyId === varietyId);
-  const galleryImages = variety
-    ? (Array.isArray(variety.images) && variety.images.length ? variety.images : [variety.image || product?.image || '/seed_bag.png'])
-    : [];
+  const mainImg = variety?.image || product?.image || '/seed_bag.png';
+  const images = Array.isArray(variety?.images) && variety.images.length ? variety.images : [mainImg];
+
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
-    if (galleryImages.length > 0) {
-      setSelectedImage(galleryImages[0]);
+    if (images.length > 1) {
+      const interval = setInterval(() => {
+        setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
+      }, 3000);
+      return () => clearInterval(interval);
     }
-  }, [galleryImages.length, galleryImages[0]]);
+  }, [images.length]);
 
   useEffect(() => {
     let isMounted = true;
@@ -125,25 +128,22 @@ function VarietyDetails() {
         </Link>
         {/* Top Section */}
         <div className="variety-top">
-          <div className="variety-image-box">
-          <div className="variety-thumbnail-panel">
-            {galleryImages.map((src, idx) => (
-              <button
-                key={idx}
-                type="button"
-                className={`thumb-button ${src === selectedImage ? 'active' : ''}`}
-                onClick={() => setSelectedImage(src)}
-                aria-label={`Show image ${idx + 1}`}
-              >
-                <img src={src} alt={`${variety.name} thumbnail ${idx + 1}`} />
-              </button>
-            ))}
+          <div className="variety-image-gallery">
+            <div className="variety-thumbnails">
+              {images.map((img, idx) => (
+                <div
+                  key={idx}
+                  className={`thumbnail ${idx === currentImageIndex ? 'active' : ''}`}
+                  onClick={() => setCurrentImageIndex(idx)}
+                >
+                  <img src={img} alt={`${variety.name} thumbnail ${idx + 1}`} />
+                </div>
+              ))}
+            </div>
+            <div className="variety-main-image">
+              <img src={images[currentImageIndex]} alt={variety.name} />
+            </div>
           </div>
-
-          <div className="variety-main-image">
-            <img src={selectedImage || galleryImages[0] || '/seed_bag.png'} alt={variety.name} />
-          </div>
-        </div>
           <div className="variety-intro">
             <h1>{variety.name}</h1>
 
@@ -219,3 +219,4 @@ function VarietyDetails() {
 }
 
 export default VarietyDetails;
+
