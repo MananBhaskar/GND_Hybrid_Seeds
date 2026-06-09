@@ -148,7 +148,7 @@ function VarietyDetails() {
             <h1>{variety.name}</h1>
 
             <div className="variety-table-box" style={{ marginTop: '2rem' }}>
-              <h3>Product Overview</h3>
+              <h3>GND Hybrid Seeds</h3>
               <table className="overview-table">
                 <tbody>
                   <tr>

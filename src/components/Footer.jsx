@@ -12,9 +12,8 @@ function Footer() {
           </div>
           <p>Revolutionizing Indian agriculture<br />through world-class hybrid seed<br />technology and farmer-first solutions.</p>
           <div className="social-links">
-            <a href="#"><Instagram size={20} /></a>
-            <a href="#"><Facebook size={20} /></a>
-            <a href="#"><Mail size={20} /></a>
+            <a href="https://www.instagram.com/_gndhybridseeds_?igsh=MTRkbGRmZTZ5Mm96dA=="><Instagram size={20} /></a>
+            <a href="mailto:[gnd.hybrid.seeds@gmail.com]"><Mail size={20} /></a>
           </div>
         </div>
 
@@ -24,6 +23,7 @@ function Footer() {
             <li><Link to="/">Home</Link></li>
             <li><Link to="/about">About Us</Link></li>
             <li><Link to="/products">Products</Link></li>
+            <li><Link to="/contact">Contact Us</Link></li>
           </ul>
         </div>
 
@@ -32,7 +32,7 @@ function Footer() {
           <ul>
             <li><Link to="#">Privacy Policy</Link></li>
             <li><Link to="#">Terms of Service</Link></li>
-            <li><Link to="/contact">Contact Us</Link></li>
+
           </ul>
         </div>
 

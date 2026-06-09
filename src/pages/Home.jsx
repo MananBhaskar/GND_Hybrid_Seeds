@@ -4,24 +4,24 @@ import { Quote, ShieldCheck, ThumbsUp, Sprout, Star } from 'lucide-react';
 const testimonials = [
   {
     id: 1,
-    name: "Rajesh Kumar",
+    name: "Kulwinder Singh",
     location: "Punjab",
     text: "The GND Pro-Yield Maize variety has transformed my farm. The yield was incredible and the plants were highly disease-resistant.",
-    avatar: "/placeholder-farmer.jpg"
+    avatar: "/default-avatar.svg"
   },
   {
     id: 2,
-    name: "Amit Patel",
-    location: "Gujarat",
+    name: "Sukhbir Singh",
+    location: "Punjab",
     text: "I've been using GND Seeds for the past 3 years. The Super Gold Tomato gave us double the yield compared to local varieties.",
-    avatar: "/placeholder-farmer.jpg"
+    avatar: "/default-avatar.svg"
   },
   {
     id: 3,
-    name: "Sunita Devi",
+    name: "Amrit Rathor",
     location: "Maharashtra",
     text: "Excellent germination rates! The Emerald Chili seeds provided consistent growth and a fantastic harvest.",
-    avatar: "/placeholder-farmer.jpg"
+    avatar: "/default-avatar.svg"
   }
 ];
 

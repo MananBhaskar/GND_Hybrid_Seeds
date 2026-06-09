@@ -94,7 +94,7 @@ function Contact() {
         type: 'success',
         message: 'Thank you. Your inquiry has been submitted successfully.',
       });
-      
+
       // Clear success message after 5 seconds
       setTimeout(() => setSubmitStatus({ type: '', message: '' }), 5000);
     } catch (error) {
@@ -236,9 +236,9 @@ function Contact() {
             <div className="connect-with-us">
               <h5>CONNECT WITH US</h5>
               <div className="social-icons-green">
-                <a href="#" className="green-circle"><Instagram size={20} /></a>
-                <a href="#" className="green-circle"><Facebook size={20} /></a>
-                <a href="#" className="green-circle"><Mail size={20} /></a>
+                <a href="https://www.instagram.com/_gndhybridseeds_?igsh=MTRkbGRmZTZ5Mm96dA==" className="green-circle"><Instagram size={20} /></a>
+
+                <a href="mailto:gnd.hybrid.seeds@gmail.com" className="green-circle">  <Mail size={20} /></a>
               </div>
             </div>
           </div>

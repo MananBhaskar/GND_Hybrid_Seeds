@@ -7,7 +7,7 @@ export const staticProductsData = [
     varietiesList: [
       {
         varietyId: "v1-1",
-        name: "Latika",
+        name: "Latika (IMP.) (O.P)",
         type: "O.P",
         cropName: "Beetroot",
         image: "/Crops/Beetroot/Latika/Latika1.png",
@@ -46,7 +46,7 @@ export const staticProductsData = [
     varietiesList: [
       {
         varietyId: "v2-1",
-        name: "Green Star",
+        name: "Green Star (O.P)",
         type: "Hybrid Corn",
         cropName: "Maize",
         image: "/Crops/Bhindi/GreenStar/GreenStar1.png",
@@ -73,8 +73,8 @@ export const staticProductsData = [
       },
       {
         varietyId: "v2-2",
-        name: "Saira",
-        type: "Super Selection",
+        name: "Saira (S.S)",
+        type: "Super Selection ",
         cropName: "Bhindi",
         image: "/Crops/Bhindi/Saira/Saira1.png",
         images: [
@@ -103,7 +103,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v2-3",
-        name: "Super Pari",
+        name: "Super Pari (F1)",
         type: "F1 Hybrid",
         cropName: "Bhindi",
         image: "/Crops/Bhindi/SuperPari/SuperPari1.png",
@@ -141,7 +141,7 @@ export const staticProductsData = [
     varietiesList: [
       {
         varietyId: "v3-1",
-        name: "Amanat",
+        name: "Amanat (F1)",
         type: "F1 Hybrid",
         cropName: "BitterGourd",
         image: "/Crops/BitterGourd/Amanat/Amanat1.png",
@@ -168,7 +168,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v3-2",
-        name: "Areet",
+        name: "Areet (F1)",
         type: "F1 Hybrid",
         cropName: "BitterGourd",
         image: "/Crops/BitterGourd/Areet/Areet1.png",
@@ -197,7 +197,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v3-3",
-        name: "Kareli",
+        name: "Kareli (F1)",
         type: "F1 Hybrid",
         cropName: "BitterGourd",
         image: "/Crops/BitterGourd/Kareli/Kareli1.png",
@@ -226,7 +226,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v3-4",
-        name: "White King",
+        name: "White King (F1)",
         type: "F1 Hybrid",
         cropName: "Bitter Gourd",
         image: "/Crops/BitterGourd/WhiteKing/WhiteKing1.png",
@@ -263,10 +263,15 @@ export const staticProductsData = [
     varietiesList: [
       {
         varietyId: "v4-1",
-        name: "Jeetu",
+        name: "Jeetu (F1)",
         type: "F1 Hybrid",
         cropName: "Bottle Gourd",
+        image: "/Crops/BottleGourd/Jeetu/Jeetu1.png",
+        images: [
+          "/Crops/BottleGourd/Jeetu/Jeetu1.png",
+          "/Crops/BottleGourd/Jeetu/Jeetu2.png",
 
+        ],
         benefits: [
           "Higher yield per acre.",
           "Better tolerance to common diseases.",
@@ -288,9 +293,15 @@ export const staticProductsData = [
       },
       {
         varietyId: "v4-2",
-        name: "Jeven",
+        name: "Jeven (F1)",
         type: "F1 Hybrid",
         cropName: "Bottle Gourd",
+        image: "/Crops/BottleGourd/Jeven/Jeven1.png",
+        images: [
+          "/Crops/BottleGourd/Jeven/Jeven1.png",
+          "/Crops/BottleGourd/Jeven/Jeven2.png",
+          "/Crops/BottleGourd/Jeven/Jeven3.jpg",
+        ],
         benefits: [
           "Higher yield per acre.",
           "Better tolerance to common diseases.",
@@ -311,9 +322,15 @@ export const staticProductsData = [
       },
       {
         varietyId: "v4-3",
-        name: "Jugnu",
+        name: "Jugnu (F1)",
         type: "F1 Hybrid",
         cropName: "Bottle Gourd",
+        image: "/Crops/BottleGourd/Jugnu/Jugnu1.png",
+        images: [
+          "/Crops/BottleGourd/Jugnu/Jugnu1.png",
+          "/Crops/BottleGourd/Jugnu/Jugnu2.png",
+
+        ],
         benefits: [
           "Higher yield per acre.",
           "Better tolerance to common diseases.",
@@ -334,9 +351,15 @@ export const staticProductsData = [
       },
       {
         varietyId: "v4-4",
-        name: "Jyoti",
+        name: "Jyoti (F1)",
         type: "F1 Hybrid",
         cropName: "Bottle Gourd",
+        image: "/Crops/BottleGourd/Jyoti/Jyoti1.png",
+        images: [
+          "/Crops/BottleGourd/Jyoti/Jyoti1.png",
+          "/Crops/BottleGourd/Jyoti/Jyoti2.png",
+
+        ],
         benefits: [
           "Higher yield per acre.",
           "Better tolerance to common diseases.",
@@ -367,7 +390,7 @@ export const staticProductsData = [
     varietiesList: [
       {
         varietyId: "v5-1",
-        name: "Aghani",
+        name: "Aghani (O.P)",
         type: "O.P",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/Aghani/Aghani1.png",
@@ -396,7 +419,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-2",
-        name: "Alisha",
+        name: "Alisha (S.S)",
         type: "Super Selection",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/Alisha/Alisha1.png",
@@ -425,7 +448,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-3",
-        name: "Early Kunwari",
+        name: "Early Kunwari (O.P)",
         type: "O.P",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/EarlyKunwari/EarlyKunwari1.png",
@@ -455,7 +478,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-4",
-        name: "GH-Moti",
+        name: "GH-Moti (O.P)",
         type: "O.P",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/GH-Moti/GH-Moti1.png",
@@ -483,7 +506,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-5",
-        name: "GH-Special",
+        name: "GH-Special (S.S)",
         type: "Super Selection",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/GH-SPL/GH-SPL1.png",
@@ -511,7 +534,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-6",
-        name: "GND-Super Selection (IMP.)",
+        name: "GND-Super Selection (IMP.)(S.S)",
         type: "Super Selection",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/GND-SuperSelection/GND-SuperSelection1.png",
@@ -540,7 +563,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-7",
-        name: "Kartiki",
+        name: "Kartiki (O.P)",
         type: "O.P",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/Kartiki/Kartiki1.png",
@@ -568,7 +591,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-8",
-        name: "Kiran",
+        name: "Kiran (IMP.)(S.S)",
         type: "Super Selection",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/Kiran/Kiran1.png",
@@ -596,7 +619,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-9",
-        name: "Kirti",
+        name: "Kirti (S.S)",
         type: "Super Selection",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/Kirti/Kirti1.png",
@@ -624,7 +647,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-10",
-        name: "KT-60",
+        name: "KT-60 (F1)",
         type: "F1 Hybrid",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/KT-60/KT-60-1.png",
@@ -652,7 +675,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-11",
-        name: "Poosi",
+        name: "Poosi (O.P)",
         type: "O.P",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/Poosi/Poosi1.png",
@@ -680,7 +703,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-12",
-        name: "Priya",
+        name: "Priya (S.S)",
         type: "Super Selection ",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/Priya/Priya1.png",
@@ -708,7 +731,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-13",
-        name: "Sabita",
+        name: "Sabita (S.S)",
         type: "Super Selection ",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/Sabita/Sabita1.png",
@@ -736,7 +759,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-14",
-        name: "Summer Deep",
+        name: "Summer Deep (F1)",
         type: "F1 Hybrid ",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/Summer-Deep/Summer-Deep1.png",
@@ -766,7 +789,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-15",
-        name: "Summer Jeet",
+        name: "Summer Jeet (F1)",
         type: "F1 Hybrid ",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/SummerJeet/SummerJeet1.png",
@@ -796,7 +819,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-16",
-        name: "Summer Star HD 303",
+        name: "Summer Star HD 303 (F1)",
         type: "F1 Hybrid ",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/SummerStar/SummerStar1.png",
@@ -826,7 +849,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-17",
-        name: "Super Queen",
+        name: "Super Queen (F1)",
         type: "F1 Hybrid ",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/Super-Queen/Super-Queen1.png",
@@ -856,7 +879,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-18",
-        name: "Vanita",
+        name: "Vanita (F1)",
         type: "F1 Hybrid ",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/Vanita/Vanita1.png",
@@ -886,7 +909,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v5-19",
-        name: "White-75",
+        name: "White-75 (F1)",
         type: "F1 Hybrid ",
         cropName: "Cauliflower",
         image: "/Crops/Cauliflower/White-75/White-75-1.png",
@@ -924,7 +947,7 @@ export const staticProductsData = [
     varietiesList: [
       {
         varietyId: "v6-1",
-        name: "Prime-74",
+        name: "Prime-74 (F1)",
         type: "F1 Hybrid",
         cropName: "Brinjal",
         image: "/Crops/Brinjal/Prime-74/Prime74-1.png",
@@ -953,7 +976,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v6-2",
-        name: "Round Kiran",
+        name: "Round Kiran (F1)",
         type: "F1 Hybrid",
         cropName: "Brinjal",
         image: "/Crops/Brinjal/RoundKiran/RoundKiran1.png",
@@ -982,7 +1005,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v6-3",
-        name: "Smart Chu-Chu",
+        name: "Smart Chu-Chu (F1)",
         type: "F1 Hybrid",
         cropName: "Brinjal",
         image: "/Crops/Brinjal/SmartChu-Chu/SmartChuChu1.png",
@@ -1018,8 +1041,8 @@ export const staticProductsData = [
     varietiesList: [
       {
         varietyId: "v7-1",
-        name: "GH Desi 501",
-        type: "F1 Hybrid",
+        name: "GH Desi 501 (O.P)",
+        type: "O.P",
         cropName: "Carrot",
         image: "/Crops/Carrot/GHDesi/GHDesi1.png",
         images: [
@@ -1047,7 +1070,7 @@ export const staticProductsData = [
       },
       {
         varietyId: "v7-2",
-        name: "GH Lali",
+        name: "GH Lali (F1)",
         type: "F1 Hybrid",
         cropName: "Carrot",
         image: "/Crops/Carrot/GHLali/GHLali1.png",
@@ -1076,8 +1099,8 @@ export const staticProductsData = [
       },
       {
         varietyId: "v7-3",
-        name: "Sweet Red",
-        type: "F1 Hybrid",
+        name: "Sweet Red (S.S)",
+        type: "Super Selection",
         cropName: "Carrot",
         image: "/Crops/Carrot/SweetRed/SweetRed1.png",
         images: [
