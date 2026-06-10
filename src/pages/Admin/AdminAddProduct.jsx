@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AdminSidebar from './AdminSidebar';
-import { Trash2 } from 'lucide-react';
+import { Edit3, Trash2 } from 'lucide-react';
 import {
   addVarietyToProduct,
   createProduct,
@@ -248,14 +248,7 @@ function AdminAddProduct() {
   );
 
   useEffect(() => {
-    if (selectedManageProduct) {
-      setEditingProduct({ ...selectedManageProduct });
-    } else {
-      setEditingProduct(null);
-    }
-  }, [selectedManageProduct]);
-
-  useEffect(() => {
+    setEditingProduct(null);
     setEditingVariety(null);
   }, [selectedManageProductId]);
 
@@ -473,6 +466,7 @@ function AdminAddProduct() {
   };
 
   const handleStartEditVariety = (variety) => {
+    setEditingProduct(null);
     setEditingVariety({ ...variety });
   };
 
@@ -675,49 +669,39 @@ function AdminAddProduct() {
                 </select>
               </div>
 
+              {!selectedManageProduct && (
+                <div className="manage-empty-state">
+                  <strong>Select a product to manage</strong>
+                  <span>Update product details, edit varieties, or remove outdated entries from one clean workspace.</span>
+                </div>
+              )}
+
               {selectedManageProduct && (
                 <>
                   <div className="manage-product-header">
-                    <div>
-                      <strong>{selectedManageProduct.name}</strong>
-                      <span>{selectedManageProduct.varietiesList?.length || 0} varieties</span>
+                    <div className="manage-product-summary">
+                      <img
+                        src={selectedManageProduct.image || '/seed_bag.png'}
+                        alt={selectedManageProduct.name}
+                        className="manage-product-thumb"
+                      />
+                      <div>
+                        <strong>{selectedManageProduct.name}</strong>
+                        <span>
+                          {selectedManageProduct.category || 'Uncategorized'} - {selectedManageProduct.varietiesList?.length || 0} varieties
+                        </span>
+                      </div>
                     </div>
-                    <div>
-                      <button type="button" className="btn btn-danger btn-sm" onClick={handleDeleteProduct} disabled={isSaving}>
-                        Delete Product
+                    <div className="manage-actions">
+                      <button type="button" className="btn btn-secondary btn-sm" onClick={handleStartEditProduct} disabled={isSaving}>
+                        <Edit3 size={15} /> Edit Product
                       </button>
-                      <button type="button" className="btn btn-secondary btn-sm" onClick={handleStartEditProduct} disabled={isSaving} style={{ marginLeft: 8 }}>
-                        Edit Product
+                      <button type="button" className="btn btn-danger btn-sm" onClick={handleDeleteProduct} disabled={isSaving}>
+                        <Trash2 size={15} /> Delete
                       </button>
                     </div>
                   </div>
 
-                  {selectedManageProduct.varietiesList?.length ? (
-                    <div className="variety-delete-list">
-                      {selectedManageProduct.varietiesList.map((variety) => (
-                        <div key={variety.varietyId} className="variety-delete-row">
-                          <div>
-                            <strong>{variety.name}</strong>
-                            <span>{variety.type || variety.cropName}</span>
-                          </div>
-                          <button
-                            type="button"
-                            className="icon-btn danger"
-                            onClick={() => handleDeleteVariety(variety)}
-                            disabled={isSaving}
-                            aria-label={`Delete ${variety.name}`}
-                          >
-                            <Trash2 size={18} />
-                          </button>
-                          <button type="button" className="btn btn-secondary btn-sm" onClick={() => handleStartEditVariety(variety)} style={{ marginLeft: 8 }}>
-                            Edit
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="no-varieties-text">No varieties available for this product.</p>
-                  )}
                   {editingProduct && (
                     <div className="edit-product-panel">
                       <h4>Edit Product</h4>
@@ -746,26 +730,57 @@ function AdminAddProduct() {
 
                       <div className="form-actions">
                         <button type="button" className="btn btn-primary" onClick={handleSaveEditProduct} disabled={isSaving}>Save</button>
-                        <button type="button" className="btn btn-outline" onClick={handleCancelEditProduct} disabled={isSaving} style={{ marginLeft: 8 }}>Cancel</button>
+                        <button type="button" className="btn btn-outline" onClick={handleCancelEditProduct} disabled={isSaving}>Cancel</button>
                       </div>
                     </div>
                   )}
 
-                  {editingVariety && (
-                    <div className="edit-variety-panel">
-                      <h4>Edit Variety</h4>
-                      <VarietyEditor
-                        title={`Edit ${editingVariety.name || ''}`}
-                        variety={editingVariety}
-                        onChange={setEditingVariety}
-                        onRemove={() => setEditingVariety(null)}
-                        onImageChange={(event) => handleImageUpload(event, (image) => setEditingVariety({ ...editingVariety, images: [...(editingVariety.images || []), image] }))}
-                      />
-                      <div className="form-actions">
-                        <button type="button" className="btn btn-primary" onClick={handleSaveEditVariety} disabled={isSaving}>Save</button>
-                        <button type="button" className="btn btn-outline" onClick={handleCancelEdit} disabled={isSaving} style={{ marginLeft: 8 }}>Cancel</button>
-                      </div>
+                  {selectedManageProduct.varietiesList?.length ? (
+                    <div className="variety-delete-list">
+                      {selectedManageProduct.varietiesList.map((variety) => (
+                        <React.Fragment key={variety.varietyId}>
+                          <div className="variety-delete-row">
+                            <div className="variety-row-copy">
+                              <strong>{variety.name}</strong>
+                              <span>{variety.type || variety.cropName}</span>
+                            </div>
+                            <div className="manage-row-actions">
+                              <button type="button" className="btn btn-secondary btn-sm" onClick={() => handleStartEditVariety(variety)} disabled={isSaving}>
+                                <Edit3 size={15} /> Edit
+                              </button>
+                              <button
+                                type="button"
+                                className="icon-btn danger"
+                                onClick={() => handleDeleteVariety(variety)}
+                                disabled={isSaving}
+                                aria-label={`Delete ${variety.name}`}
+                              >
+                                <Trash2 size={18} />
+                              </button>
+                            </div>
+                          </div>
+
+                          {String(editingVariety?.varietyId) === String(variety.varietyId) && (
+                            <div className="edit-variety-panel">
+                              <h4>Edit Variety</h4>
+                              <VarietyEditor
+                                title={`Edit ${editingVariety.name || ''}`}
+                                variety={editingVariety}
+                                onChange={setEditingVariety}
+                                onRemove={() => setEditingVariety(null)}
+                                onImageChange={(event) => handleImageUpload(event, (image) => setEditingVariety({ ...editingVariety, images: [...(editingVariety.images || []), image] }))}
+                              />
+                              <div className="form-actions">
+                                <button type="button" className="btn btn-primary" onClick={handleSaveEditVariety} disabled={isSaving}>Save</button>
+                                <button type="button" className="btn btn-outline" onClick={handleCancelEdit} disabled={isSaving}>Cancel</button>
+                              </div>
+                            </div>
+                          )}
+                        </React.Fragment>
+                      ))}
                     </div>
+                  ) : (
+                    <p className="no-varieties-text">No varieties available for this product.</p>
                   )}
                 </>
               )}

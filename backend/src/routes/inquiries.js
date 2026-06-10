@@ -4,6 +4,7 @@ const adminAuth = require("../middleware/adminAuth");
 
 const router = express.Router();
 const allowedStatuses = ["pending", "ongoing", "resolved"];
+const inquiryRetentionMs = 30 * 24 * 60 * 60 * 1000;
 
 const asyncHandler = (handler) => (req, res, next) => {
   Promise.resolve(handler(req, res, next)).catch(next);
@@ -40,6 +41,9 @@ router.post("/", async (req, res) => {
 });
 
 router.get("/", adminAuth, asyncHandler(async (req, res) => {
+  const retentionCutoff = new Date(Date.now() - inquiryRetentionMs);
+  await Inquiry.deleteMany({ createdAt: { $lt: retentionCutoff } });
+
   const inquiries = await Inquiry.find().sort({ createdAt: -1 });
 
   res.json({
