@@ -26,6 +26,8 @@ npm run dev
 
 The API runs at `http://localhost:5000` by default.
 
+For deployed frontend builds, set `VITE_API_URL` to the deployed API URL. `http://localhost:5000/api` only works from the same machine that is running the backend.
+
 ## Routes
 
 API status routes:

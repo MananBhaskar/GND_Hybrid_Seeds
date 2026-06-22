@@ -19,15 +19,24 @@ const defaultAllowedOrigins = [
   "https://localhost:5173",
   "https://127.0.0.1:5173",
 ];
-const allowedOrigins = (process.env.CLIENT_URL || defaultAllowedOrigins.join(","))
+const configuredAllowedOrigins = (process.env.CLIENT_URL || "")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
+const allowedOrigins = new Set([...defaultAllowedOrigins, ...configuredAllowedOrigins]);
+const allowedOriginPatterns = [
+  /^https:\/\/gnd-hybrid-seeds(?:-[a-z0-9-]+)?\.vercel\.app$/i,
+];
+
+const isAllowedOrigin = (origin) =>
+  !origin ||
+  allowedOrigins.has(origin) ||
+  allowedOriginPatterns.some((pattern) => pattern.test(origin));
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (isAllowedOrigin(origin)) {
         return callback(null, true);
       }
 
