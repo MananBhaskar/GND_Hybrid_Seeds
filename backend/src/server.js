@@ -67,6 +67,15 @@ app.get("/api/health", (req, res) => {
   res.json({ success: true, message: "GND Seeds API is running" });
 });
 
+app.use(async (req, res, next) => {
+  try {
+    await connectDatabase();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.use("/api/admin", adminRoutes);
 app.use("/api/inquiries", inquiryRoutes);
 app.use("/api/products", productRoutes);
@@ -100,13 +109,17 @@ app.use((error, req, res, next) => {
   });
 });
 
-connectDatabase()
-  .then(() => {
-    app.listen(port, () => {
-      console.log(`GND Seeds API running on port ${port}`);
+if (require.main === module) {
+  connectDatabase()
+    .then(() => {
+      app.listen(port, () => {
+        console.log(`GND Seeds API running on port ${port}`);
+      });
+    })
+    .catch((error) => {
+      console.error("Database connection failed:", error.message);
+      process.exit(1);
     });
-  })
-  .catch((error) => {
-    console.error("Database connection failed:", error.message);
-    process.exit(1);
-  });
+}
+
+module.exports = app;
