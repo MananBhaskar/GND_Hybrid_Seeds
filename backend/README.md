@@ -28,11 +28,20 @@ The API runs at `http://localhost:5000` by default.
 
 ## Routes
 
+API status routes:
+
+```txt
+GET /api
+GET /api/health
+```
+
 Public contact form route:
 
 ```txt
 POST /api/inquiries
 GET /api/products
+GET /api/catalog
+GET /api/catalog/download
 ```
 
 Protected admin routes. Send your admin key in the `x-admin-key` header:
@@ -46,6 +55,7 @@ DELETE /api/inquiries/:id
 POST /api/products
 POST /api/products/:productId/varieties
 POST /api/uploads/image
+POST /api/catalog
 ```
 
 ## Inquiry Fields

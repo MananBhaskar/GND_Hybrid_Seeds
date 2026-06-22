@@ -39,6 +39,21 @@ app.use(
 app.use(express.json({ limit: "110mb" }));
 app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
 
+app.get("/api", (req, res) => {
+  res.json({
+    success: true,
+    message: "GND Seeds API is running",
+    endpoints: {
+      health: "/api/health",
+      products: "/api/products",
+      catalog: "/api/catalog",
+      inquiries: "/api/inquiries",
+      admin: "/api/admin",
+      uploads: "/api/uploads",
+    },
+  });
+});
+
 app.get("/api/health", (req, res) => {
   res.json({ success: true, message: "GND Seeds API is running" });
 });
