@@ -6,6 +6,7 @@ const adminAuth = require("../middleware/adminAuth");
 
 const router = express.Router();
 const maxCatalogSize = 75 * 1024 * 1024;
+const staticCatalogPath = path.join(__dirname, "..", "..", "..", "public", "catalog.pdf");
 
 const asyncHandler = (handler) => (req, res, next) => {
   Promise.resolve(handler(req, res, next)).catch(next);
@@ -37,10 +38,15 @@ router.get("/download", asyncHandler(async (req, res) => {
   try {
     await fs.access(filePath);
   } catch {
-    return res.status(404).json({
-      success: false,
-      message: "Catalog file is missing on the server. Please upload the catalog again.",
-    });
+    try {
+      await fs.access(staticCatalogPath);
+      return res.download(staticCatalogPath, catalog.originalName || "GND-Hybrid-Seeds-Catalog.pdf");
+    } catch {
+      return res.status(404).json({
+        success: false,
+        message: "Catalog file is missing on the server. Please upload the catalog again.",
+      });
+    }
   }
 
   res.download(filePath, catalog.originalName);

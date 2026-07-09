@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { downloadCatalog, getCatalog } from '../services/catalogService';
+import { downloadCatalog } from '../services/catalogService';
 
 function Navbar() {
   const location = useLocation();
@@ -18,13 +18,6 @@ function Navbar() {
 
   const handleCatalogDownload = async () => {
     try {
-      const catalog = await getCatalog();
-
-      if (!catalog) {
-        window.alert('Catalog is not available yet.');
-        return;
-      }
-
       await downloadCatalog();
     } catch (error) {
       window.alert(error.message || 'Could not download catalog.');

@@ -19,6 +19,7 @@ export const getCatalog = async () => {
 };
 
 export const getCatalogDownloadUrl = () => `${apiUrl}/catalog/download`;
+const staticCatalogUrl = '/catalog.pdf';
 
 const getFilenameFromHeader = (header) => {
   const match = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(header || '');
@@ -26,12 +27,20 @@ const getFilenameFromHeader = (header) => {
 };
 
 export const downloadCatalog = async () => {
-  const response = await fetch(getCatalogDownloadUrl(), {
+  let response = await fetch(getCatalogDownloadUrl(), {
     credentials: 'include',
   });
 
   if (!response.ok) {
-    let message = 'Could not download catalog.';
+    const fallbackResponse = await fetch(staticCatalogUrl);
+
+    if (fallbackResponse.ok) {
+      response = fallbackResponse;
+    }
+  }
+
+  if (!response.ok) {
+    let message = `Could not download catalog. Server returned ${response.status}.`;
 
     try {
       const result = await response.json();
