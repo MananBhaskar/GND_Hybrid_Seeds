@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Download, FileText, Upload } from 'lucide-react';
 import AdminSidebar from './AdminSidebar';
-import { getCatalog, getCatalogDownloadUrl, uploadCatalog } from '../../services/catalogService';
+import { downloadCatalog, getCatalog, uploadCatalog } from '../../services/catalogService';
 import './Admin.css';
 
 const maxCatalogSize = 75 * 1024 * 1024;
@@ -127,6 +127,14 @@ function AdminCatalog() {
     }
   };
 
+  const handleDownload = async () => {
+    try {
+      await downloadCatalog();
+    } catch (error) {
+      setErrorMsg(error.message || 'Could not download catalog.');
+    }
+  };
+
   return (
     <div className="admin-dashboard-layout">
       <AdminSidebar />
@@ -162,9 +170,9 @@ function AdminCatalog() {
                 )}
               </div>
               {catalog && (
-                <a href={getCatalogDownloadUrl()} className="btn btn-outline catalog-download-link">
+                <button type="button" onClick={handleDownload} className="btn btn-outline catalog-download-link">
                   <Download size={18} /> Download
-                </a>
+                </button>
               )}
             </div>
 

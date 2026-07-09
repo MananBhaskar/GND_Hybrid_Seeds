@@ -1,11 +1,11 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { FileText, LayoutDashboard, PackagePlus, LogOut } from 'lucide-react';
+import { apiUrl } from '../../config/api';
 import './Admin.css';
 
 function AdminSidebar() {
   const navigate = useNavigate();
-  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
   const handleLogout = async () => {
     try {

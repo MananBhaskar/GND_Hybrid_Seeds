@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { getCatalog, getCatalogDownloadUrl } from '../services/catalogService';
+import { downloadCatalog, getCatalog } from '../services/catalogService';
 
 function Navbar() {
   const location = useLocation();
@@ -25,7 +25,7 @@ function Navbar() {
         return;
       }
 
-      window.location.href = getCatalogDownloadUrl();
+      await downloadCatalog();
     } catch (error) {
       window.alert(error.message || 'Could not download catalog.');
     }

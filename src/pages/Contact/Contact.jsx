@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
 import { Instagram, Facebook, Mail, ArrowRight, MapPin, Phone, Globe, Share2, Users, Tractor, ChevronDown, ChevronUp } from 'lucide-react';
+import { apiUrl } from '../../config/api';
 import './Contact.css';
 
 function Contact() {
@@ -14,7 +15,6 @@ function Contact() {
   });
   const [submitStatus, setSubmitStatus] = useState({ type: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
   const faqs = [
     {

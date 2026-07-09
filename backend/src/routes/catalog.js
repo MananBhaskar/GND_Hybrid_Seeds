@@ -34,6 +34,15 @@ router.get("/download", asyncHandler(async (req, res) => {
 
   const filePath = path.join(__dirname, "..", "..", "uploads", "catalog", catalog.filename);
 
+  try {
+    await fs.access(filePath);
+  } catch {
+    return res.status(404).json({
+      success: false,
+      message: "Catalog file is missing on the server. Please upload the catalog again.",
+    });
+  }
+
   res.download(filePath, catalog.originalName);
 }));
 

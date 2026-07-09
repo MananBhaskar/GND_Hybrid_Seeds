@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AdminSidebar from './AdminSidebar';
+import { apiUrl } from '../../config/api';
 import './Admin.css';
 
 const statusFilters = [
@@ -23,7 +24,6 @@ function AdminDashboard() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
   const navigate = useNavigate();
-  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
   const adminToken = localStorage.getItem('adminToken') || '';
 
   const fetchSubmissions = useCallback(async () => {

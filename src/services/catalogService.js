@@ -1,4 +1,4 @@
-const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+import { apiUrl } from '../config/api';
 
 const getAdminHeaders = () => ({
   'Content-Type': 'application/json',
@@ -19,6 +19,41 @@ export const getCatalog = async () => {
 };
 
 export const getCatalogDownloadUrl = () => `${apiUrl}/catalog/download`;
+
+const getFilenameFromHeader = (header) => {
+  const match = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(header || '');
+  return match ? decodeURIComponent(match[1]) : 'GND-Hybrid-Seeds-Catalog.pdf';
+};
+
+export const downloadCatalog = async () => {
+  const response = await fetch(getCatalogDownloadUrl(), {
+    credentials: 'include',
+  });
+
+  if (!response.ok) {
+    let message = 'Could not download catalog.';
+
+    try {
+      const result = await response.json();
+      message = result.message || message;
+    } catch {
+      // The platform can return an HTML error page when the API route is missing.
+    }
+
+    throw new Error(message);
+  }
+
+  const blob = await response.blob();
+  const downloadUrl = window.URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  link.href = downloadUrl;
+  link.download = getFilenameFromHeader(response.headers.get('content-disposition'));
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.URL.revokeObjectURL(downloadUrl);
+};
 
 export const uploadCatalog = async ({ file, originalName }) => {
   const response = await fetch(`${apiUrl}/catalog`, {

@@ -1,6 +1,6 @@
 import { productsData as legacyProductsData, staticProductsData } from '../data/products';
+import { apiUrl } from '../config/api';
 
-const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 let productsRequest = null;
 
 const getAdminHeaders = () => ({
