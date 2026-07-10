@@ -27,9 +27,15 @@ const getFilenameFromHeader = (header) => {
 };
 
 export const downloadCatalog = async () => {
-  let response = await fetch(getCatalogDownloadUrl(), {
-    credentials: 'include',
-  });
+  let response;
+
+  try {
+    response = await fetch(getCatalogDownloadUrl(), {
+      credentials: 'include',
+    });
+  } catch {
+    response = await fetch(staticCatalogUrl);
+  }
 
   if (!response.ok) {
     const fallbackResponse = await fetch(staticCatalogUrl);

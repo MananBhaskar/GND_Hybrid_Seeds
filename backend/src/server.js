@@ -82,6 +82,12 @@ app.use("/api/products", productRoutes);
 app.use("/api/uploads", uploadRoutes);
 app.use("/api/catalog", catalogRoutes);
 
+app.use("/admin", adminRoutes);
+app.use("/inquiries", inquiryRoutes);
+app.use("/products", productRoutes);
+app.use("/uploads", uploadRoutes);
+app.use("/catalog", catalogRoutes);
+
 app.use((req, res) => {
   res.status(404).json({ success: false, message: "Route not found" });
 });

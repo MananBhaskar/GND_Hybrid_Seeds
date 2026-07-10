@@ -7,12 +7,73 @@ const adminAuth = require("../middleware/adminAuth");
 const router = express.Router();
 const maxCatalogSize = 75 * 1024 * 1024;
 const staticCatalogPath = path.join(__dirname, "..", "..", "..", "public", "catalog.pdf");
+const cloudinaryFolder = process.env.CLOUDINARY_CATALOG_FOLDER || "gnd-hybrid-seeds/catalog";
 
 const asyncHandler = (handler) => (req, res, next) => {
   Promise.resolve(handler(req, res, next)).catch(next);
 };
 
 const getLatestCatalog = () => Catalog.findOne().sort({ updatedAt: -1 });
+
+const getCloudinaryConfig = () => {
+  if (process.env.CLOUDINARY_URL) {
+    const url = new URL(process.env.CLOUDINARY_URL);
+
+    return {
+      cloudName: url.hostname,
+      apiKey: decodeURIComponent(url.username),
+      apiSecret: decodeURIComponent(url.password),
+    };
+  }
+
+  return {
+    cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+    apiKey: process.env.CLOUDINARY_API_KEY,
+    apiSecret: process.env.CLOUDINARY_API_SECRET,
+  };
+};
+
+const hasCloudinaryConfig = () => {
+  const config = getCloudinaryConfig();
+  return Boolean(config.cloudName && config.apiKey && config.apiSecret);
+};
+
+const uploadCatalogToCloudinary = async ({ file, originalName }) => {
+  const { cloudName, apiKey, apiSecret } = getCloudinaryConfig();
+
+  if (!cloudName || !apiKey || !apiSecret) {
+    throw new Error("Cloudinary environment variables are missing.");
+  }
+
+  const formData = new FormData();
+  const publicId = `${cloudinaryFolder}/catalog-${Date.now()}`;
+
+  formData.append("file", file);
+  formData.append("public_id", publicId);
+  formData.append("resource_type", "raw");
+  formData.append("overwrite", "true");
+  formData.append("use_filename", "false");
+  formData.append("filename_override", originalName);
+
+  const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/raw/upload`, {
+    method: "POST",
+    headers: {
+      Authorization: `Basic ${Buffer.from(`${apiKey}:${apiSecret}`).toString("base64")}`,
+    },
+    body: formData,
+  });
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error?.message || "Could not upload catalog to Cloudinary.");
+  }
+
+  return {
+    url: result.secure_url,
+    publicId: result.public_id,
+    resourceType: result.resource_type,
+  };
+};
 
 router.get("/", asyncHandler(async (req, res) => {
   const catalog = await getLatestCatalog();
@@ -31,6 +92,10 @@ router.get("/download", asyncHandler(async (req, res) => {
       success: false,
       message: "Catalog is not available yet.",
     });
+  }
+
+  if (catalog.storage === "cloudinary" && catalog.url) {
+    return res.redirect(catalog.url);
   }
 
   const filePath = path.join(__dirname, "..", "..", "uploads", "catalog", catalog.filename);
@@ -73,24 +138,44 @@ router.post("/", adminAuth, asyncHandler(async (req, res) => {
 
   const uploadDir = path.join(__dirname, "..", "..", "uploads", "catalog");
   const filename = `catalog-${Date.now()}.pdf`;
-  const uploadPath = path.join(uploadDir, filename);
   const previousCatalog = await getLatestCatalog();
+  let catalogPayload;
 
-  await fs.mkdir(uploadDir, { recursive: true });
-  await fs.writeFile(uploadPath, buffer);
+  if (hasCloudinaryConfig()) {
+    const cloudinaryCatalog = await uploadCatalogToCloudinary({ file, originalName });
 
-  if (previousCatalog?.filename) {
-    const previousPath = path.join(uploadDir, previousCatalog.filename);
-    await fs.unlink(previousPath).catch(() => {});
+    catalogPayload = {
+      originalName,
+      filename,
+      url: cloudinaryCatalog.url,
+      storage: "cloudinary",
+      cloudinaryPublicId: cloudinaryCatalog.publicId,
+      cloudinaryResourceType: cloudinaryCatalog.resourceType,
+    };
+  } else {
+    const uploadPath = path.join(uploadDir, filename);
+
+    await fs.mkdir(uploadDir, { recursive: true });
+    await fs.writeFile(uploadPath, buffer);
+
+    if (previousCatalog?.filename) {
+      const previousPath = path.join(uploadDir, previousCatalog.filename);
+      await fs.unlink(previousPath).catch(() => {});
+    }
+
+    catalogPayload = {
+      originalName,
+      filename,
+      url: `${req.protocol}://${req.get("host")}/api/catalog/download`,
+      storage: "local",
+      cloudinaryPublicId: undefined,
+      cloudinaryResourceType: undefined,
+    };
   }
 
   const catalog = await Catalog.findOneAndUpdate(
     {},
-    {
-      originalName,
-      filename,
-      url: `${req.protocol}://${req.get("host")}/api/catalog/download`,
-    },
+    catalogPayload,
     {
       new: true,
       upsert: true,

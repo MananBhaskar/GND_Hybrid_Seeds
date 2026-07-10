@@ -24,7 +24,10 @@ function AdminLogin() {
         },
         body: JSON.stringify({ email, password }),
       });
-      const result = await response.json();
+      const contentType = response.headers.get('content-type') || '';
+      const result = contentType.includes('application/json')
+        ? await response.json()
+        : { success: false, message: `API route not found or not deployed. Server returned ${response.status}.` };
 
       if (!response.ok || !result.success) {
         throw new Error(result.message || 'Invalid credentials.');

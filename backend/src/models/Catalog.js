@@ -17,6 +17,19 @@ const catalogSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    storage: {
+      type: String,
+      enum: ["local", "cloudinary"],
+      default: "local",
+    },
+    cloudinaryPublicId: {
+      type: String,
+      trim: true,
+    },
+    cloudinaryResourceType: {
+      type: String,
+      trim: true,
+    },
   },
   {
     timestamps: true,
