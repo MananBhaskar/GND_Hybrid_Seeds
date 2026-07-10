@@ -11,8 +11,6 @@ function AdminCatalog() {
   const navigate = useNavigate();
   const [catalog, setCatalog] = useState(null);
   const [selectedFile, setSelectedFile] = useState(null);
-  const [fileData, setFileData] = useState('');
-  const [isPreparingFile, setIsPreparingFile] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
@@ -53,43 +51,22 @@ function AdminCatalog() {
 
     if (!file) {
       setSelectedFile(null);
-      setFileData('');
-      setIsPreparingFile(false);
       return;
     }
 
     if (file.type !== 'application/pdf') {
       setSelectedFile(null);
-      setFileData('');
-      setIsPreparingFile(false);
       setErrorMsg('Please select a PDF file.');
       return;
     }
 
     if (file.size > maxCatalogSize) {
       setSelectedFile(null);
-      setFileData('');
-      setIsPreparingFile(false);
       setErrorMsg('Catalog PDF must be 75MB or smaller.');
       return;
     }
 
     setSelectedFile(file);
-    setFileData('');
-    setIsPreparingFile(true);
-
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      setFileData(reader.result || '');
-      setIsPreparingFile(false);
-    };
-    reader.onerror = () => {
-      setSelectedFile(null);
-      setFileData('');
-      setIsPreparingFile(false);
-      setErrorMsg('Could not read this PDF. Please choose the file again.');
-    };
-    reader.readAsDataURL(file);
   };
 
   const handleSubmit = async (event) => {
@@ -97,12 +74,7 @@ function AdminCatalog() {
     setErrorMsg('');
     setSuccessMsg('');
 
-    if (isPreparingFile) {
-      setErrorMsg('Please wait while the PDF is prepared for upload.');
-      return;
-    }
-
-    if (!fileData || !selectedFile) {
+    if (!selectedFile) {
       setErrorMsg('Please choose a PDF catalog before saving.');
       return;
     }
@@ -110,14 +82,12 @@ function AdminCatalog() {
     setIsSaving(true);
     try {
       const nextCatalog = await uploadCatalog({
-        file: fileData,
+        file: selectedFile,
         originalName: selectedFile.name,
       });
 
       setCatalog(nextCatalog);
       setSelectedFile(null);
-      setFileData('');
-      setIsPreparingFile(false);
       event.target.reset();
       setSuccessMsg('Catalog updated successfully.');
     } catch (error) {
@@ -186,11 +156,11 @@ function AdminCatalog() {
               {selectedFile && (
                 <div className="selected-catalog-file">
                   <FileText size={18} />
-                  <span>{isPreparingFile ? `Preparing ${selectedFile.name}...` : selectedFile.name}</span>
+                  <span>{selectedFile.name}</span>
                 </div>
               )}
 
-              <button type="submit" className="btn btn-primary btn-large w-full" disabled={isSaving || isPreparingFile || !fileData}>
+              <button type="submit" className="btn btn-primary btn-large w-full" disabled={isSaving || !selectedFile}>
                 <Upload size={18} /> {isSaving ? 'Uploading...' : 'Save Catalog'}
               </button>
             </form>

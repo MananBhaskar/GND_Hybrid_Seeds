@@ -5,6 +5,19 @@ const getAdminHeaders = () => ({
   'x-admin-token': localStorage.getItem('adminToken') || '',
 });
 
+const parseJsonResponse = async (response, fallbackMessage) => {
+  const contentType = response.headers.get('content-type') || '';
+
+  if (contentType.includes('application/json')) {
+    return response.json();
+  }
+
+  return {
+    success: false,
+    message: `${fallbackMessage} Server returned ${response.status}.`,
+  };
+};
+
 export const getCatalog = async () => {
   const response = await fetch(`${apiUrl}/catalog`, {
     credentials: 'include',
@@ -70,14 +83,57 @@ export const downloadCatalog = async () => {
   window.URL.revokeObjectURL(downloadUrl);
 };
 
+const getUploadSignature = async () => {
+  const response = await fetch(`${apiUrl}/catalog/upload-signature`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: getAdminHeaders(),
+  });
+  const result = await parseJsonResponse(response, 'Could not prepare catalog upload.');
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || 'Could not prepare catalog upload.');
+  }
+
+  return result;
+};
+
+const uploadFileToCloudinary = async (file) => {
+  const signature = await getUploadSignature();
+  const formData = new FormData();
+
+  formData.append('file', file);
+  formData.append('api_key', signature.apiKey);
+  formData.append('timestamp', signature.timestamp);
+  formData.append('public_id', signature.publicId);
+  formData.append('signature', signature.signature);
+
+  const response = await fetch(signature.uploadUrl, {
+    method: 'POST',
+    body: formData,
+  });
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error?.message || 'Could not upload catalog to Cloudinary.');
+  }
+
+  return {
+    url: result.secure_url,
+    publicId: result.public_id,
+    resourceType: result.resource_type,
+  };
+};
+
 export const uploadCatalog = async ({ file, originalName }) => {
+  const cloudinary = file instanceof File ? await uploadFileToCloudinary(file) : null;
   const response = await fetch(`${apiUrl}/catalog`, {
     method: 'POST',
     credentials: 'include',
     headers: getAdminHeaders(),
-    body: JSON.stringify({ file, originalName }),
+    body: JSON.stringify(cloudinary ? { cloudinary, originalName } : { file, originalName }),
   });
-  const result = await response.json();
+  const result = await parseJsonResponse(response, 'Could not update catalog.');
 
   if (!response.ok || !result.success) {
     throw new Error(result.message || 'Could not update catalog.');

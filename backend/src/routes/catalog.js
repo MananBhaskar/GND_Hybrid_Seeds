@@ -1,4 +1,5 @@
 const express = require("express");
+const crypto = require("crypto");
 const fs = require("fs/promises");
 const path = require("path");
 const Catalog = require("../models/Catalog");
@@ -36,6 +37,15 @@ const getCloudinaryConfig = () => {
 const hasCloudinaryConfig = () => {
   const config = getCloudinaryConfig();
   return Boolean(config.cloudName && config.apiKey && config.apiSecret);
+};
+
+const signCloudinaryParams = (params, apiSecret) => {
+  const payload = Object.keys(params)
+    .sort()
+    .map((key) => `${key}=${params[key]}`)
+    .join("&");
+
+  return crypto.createHash("sha1").update(`${payload}${apiSecret}`).digest("hex");
 };
 
 const uploadCatalogToCloudinary = async ({ file, originalName }) => {
@@ -117,8 +127,64 @@ router.get("/download", asyncHandler(async (req, res) => {
   res.download(filePath, catalog.originalName);
 }));
 
+router.post("/upload-signature", adminAuth, asyncHandler(async (req, res) => {
+  const { cloudName, apiKey, apiSecret } = getCloudinaryConfig();
+
+  if (!cloudName || !apiKey || !apiSecret) {
+    return res.status(500).json({
+      success: false,
+      message: "Cloudinary is not configured on the server.",
+    });
+  }
+
+  const timestamp = Math.round(Date.now() / 1000);
+  const publicId = `${cloudinaryFolder}/catalog-${Date.now()}`;
+  const params = {
+    public_id: publicId,
+    timestamp,
+  };
+
+  res.json({
+    success: true,
+    cloudName,
+    apiKey,
+    publicId,
+    timestamp,
+    signature: signCloudinaryParams(params, apiSecret),
+    uploadUrl: `https://api.cloudinary.com/v1_1/${cloudName}/raw/upload`,
+  });
+}));
+
 router.post("/", adminAuth, asyncHandler(async (req, res) => {
-  const { file, originalName = "GND-Hybrid-Seeds-Catalog.pdf" } = req.body;
+  const { file, originalName = "GND-Hybrid-Seeds-Catalog.pdf", cloudinary } = req.body;
+  const filename = `catalog-${Date.now()}.pdf`;
+
+  if (cloudinary?.url && cloudinary?.publicId) {
+    const catalog = await Catalog.findOneAndUpdate(
+      {},
+      {
+        originalName,
+        filename,
+        url: cloudinary.url,
+        storage: "cloudinary",
+        cloudinaryPublicId: cloudinary.publicId,
+        cloudinaryResourceType: cloudinary.resourceType || "raw",
+      },
+      {
+        new: true,
+        upsert: true,
+        runValidators: true,
+        setDefaultsOnInsert: true,
+      }
+    );
+
+    return res.status(201).json({
+      success: true,
+      message: "Catalog updated successfully.",
+      catalog,
+    });
+  }
+
   const match = /^data:application\/pdf;base64,(.+)$/.exec(file || "");
 
   if (!match) {
@@ -137,7 +203,6 @@ router.post("/", adminAuth, asyncHandler(async (req, res) => {
   }
 
   const uploadDir = path.join(__dirname, "..", "..", "uploads", "catalog");
-  const filename = `catalog-${Date.now()}.pdf`;
   const previousCatalog = await getLatestCatalog();
   let catalogPayload;
 
