@@ -13,6 +13,8 @@ function AdminCatalog() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadStatus, setUploadStatus] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const toastMessage = successMsg || errorMsg;
@@ -48,6 +50,8 @@ function AdminCatalog() {
     const file = event.target.files[0];
     setErrorMsg('');
     setSuccessMsg('');
+    setUploadProgress(0);
+    setUploadStatus('');
 
     if (!file) {
       setSelectedFile(null);
@@ -73,6 +77,8 @@ function AdminCatalog() {
     event.preventDefault();
     setErrorMsg('');
     setSuccessMsg('');
+    setUploadProgress(0);
+    setUploadStatus('');
 
     if (!selectedFile) {
       setErrorMsg('Please choose a PDF catalog before saving.');
@@ -84,12 +90,16 @@ function AdminCatalog() {
       const nextCatalog = await uploadCatalog({
         file: selectedFile,
         originalName: selectedFile.name,
+        onProgress: setUploadProgress,
+        onStatus: setUploadStatus,
       });
 
       setCatalog(nextCatalog);
       setSelectedFile(null);
       event.target.reset();
       setSuccessMsg('Catalog updated successfully.');
+      setUploadProgress(0);
+      setUploadStatus('');
     } catch (error) {
       setErrorMsg(error.message || 'Could not update catalog.');
     } finally {
@@ -156,12 +166,12 @@ function AdminCatalog() {
               {selectedFile && (
                 <div className="selected-catalog-file">
                   <FileText size={18} />
-                  <span>{selectedFile.name}</span>
+                  <span>{isSaving && uploadStatus ? `${uploadStatus} ${uploadProgress ? `${uploadProgress}%` : ''}` : selectedFile.name}</span>
                 </div>
               )}
 
               <button type="submit" className="btn btn-primary btn-large w-full" disabled={isSaving || !selectedFile}>
-                <Upload size={18} /> {isSaving ? 'Uploading...' : 'Save Catalog'}
+                <Upload size={18} /> {isSaving ? `${uploadProgress ? `${uploadProgress}%` : 'Uploading...'}` : 'Save Catalog'}
               </button>
             </form>
           </div>

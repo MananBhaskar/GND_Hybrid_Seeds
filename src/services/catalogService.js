@@ -98,7 +98,8 @@ const getUploadSignature = async () => {
   return result;
 };
 
-const uploadFileToCloudinary = async (file) => {
+const uploadFileToCloudinary = async (file, { onProgress, onStatus } = {}) => {
+  onStatus?.('Preparing Cloudinary upload...');
   const signature = await getUploadSignature();
   const formData = new FormData();
 
@@ -108,25 +109,52 @@ const uploadFileToCloudinary = async (file) => {
   formData.append('public_id', signature.publicId);
   formData.append('signature', signature.signature);
 
-  const response = await fetch(signature.uploadUrl, {
-    method: 'POST',
-    body: formData,
+  onStatus?.('Uploading PDF to Cloudinary...');
+
+  return new Promise((resolve, reject) => {
+    const request = new XMLHttpRequest();
+
+    request.open('POST', signature.uploadUrl);
+    request.timeout = 5 * 60 * 1000;
+
+    request.upload.onprogress = (event) => {
+      if (event.lengthComputable) {
+        onProgress?.(Math.round((event.loaded / event.total) * 100));
+      }
+    };
+
+    request.onload = () => {
+      let result;
+
+      try {
+        result = JSON.parse(request.responseText || '{}');
+      } catch {
+        reject(new Error(`Cloudinary returned an invalid response. Status ${request.status}.`));
+        return;
+      }
+
+      if (request.status < 200 || request.status >= 300) {
+        reject(new Error(result.error?.message || `Could not upload catalog to Cloudinary. Status ${request.status}.`));
+        return;
+      }
+
+      onProgress?.(100);
+      resolve({
+        url: result.secure_url,
+        publicId: result.public_id,
+        resourceType: result.resource_type,
+      });
+    };
+
+    request.onerror = () => reject(new Error('Cloudinary upload failed. Please check your internet connection and try again.'));
+    request.ontimeout = () => reject(new Error('Cloudinary upload timed out. Please try again on a stronger connection.'));
+    request.send(formData);
   });
-  const result = await response.json();
-
-  if (!response.ok) {
-    throw new Error(result.error?.message || 'Could not upload catalog to Cloudinary.');
-  }
-
-  return {
-    url: result.secure_url,
-    publicId: result.public_id,
-    resourceType: result.resource_type,
-  };
 };
 
-export const uploadCatalog = async ({ file, originalName }) => {
-  const cloudinary = file instanceof File ? await uploadFileToCloudinary(file) : null;
+export const uploadCatalog = async ({ file, originalName, onProgress, onStatus }) => {
+  const cloudinary = file instanceof File ? await uploadFileToCloudinary(file, { onProgress, onStatus }) : null;
+  onStatus?.('Saving catalog details...');
   const response = await fetch(`${apiUrl}/catalog`, {
     method: 'POST',
     credentials: 'include',
