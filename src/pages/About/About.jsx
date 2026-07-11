@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { ShieldCheck, Sprout, Leaf, FlaskConical, PackageCheck } from 'lucide-react';
 import './About.css';
 
@@ -27,7 +26,7 @@ function About() {
       <section className="commitment-section">
         <div className="commitment-images">
           <img
-            src="https://images.unsplash.com/photo-1595841696677-64df866c1f10?q=80&w=800&auto=format&fit=crop"
+            src="/hero_background.png"
             alt="Farmer inspecting crop"
             className="farmer-img"
           />
@@ -66,7 +65,7 @@ function About() {
             </div>
             <h3>Seed Selection</h3>
             <p>We handpick best-in-class parental lines based on deep marker-assisted trait screening to ensure high vigor and vitality.</p>
-            <img src="https://images.unsplash.com/photo-1628183610931-155700874e0d?q=80&w=600&auto=format&fit=crop" alt="Seed selection lab" />
+            <img src="/seed_bag.png" alt="Seed selection lab" />
           </div>
 
           <div className="process-card">
@@ -75,7 +74,7 @@ function About() {
             </div>
             <h3>Rigorous Testing</h3>
             <p>Another sequence of advanced tests verify germination rates, moisture tolerance, and disease resistance matrices.</p>
-            <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=600&auto=format&fit=crop" alt="Laboratory testing" />
+            <img src="/Enginerr_image.png" alt="Laboratory testing" />
           </div>
 
           <div className="process-card">
@@ -84,7 +83,7 @@ function About() {
             </div>
             <h3>Quality Packaging</h3>
             <p>Seeds are sealed dynamically using climate-resistant materials to maintain peak moisture content.</p>
-            <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=600&auto=format&fit=crop" alt="Seed packaging" />
+            <img src="/AboutUs_hero.png" alt="Seed packaging" />
           </div>
         </div>
       </section>
