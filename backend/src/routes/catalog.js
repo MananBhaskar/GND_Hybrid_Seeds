@@ -108,6 +108,10 @@ router.get("/download", asyncHandler(async (req, res) => {
     return res.redirect(catalog.url);
   }
 
+  if (catalog.storage === "vercel-blob" && catalog.url) {
+    return res.redirect(catalog.url);
+  }
+
   const filePath = path.join(__dirname, "..", "..", "uploads", "catalog", catalog.filename);
 
   try {
@@ -125,6 +129,36 @@ router.get("/download", asyncHandler(async (req, res) => {
   }
 
   res.download(filePath, catalog.originalName);
+}));
+
+router.post("/blob-upload", adminAuth, asyncHandler(async (req, res) => {
+  const { handleUpload } = await import("@vercel/blob/client");
+
+  try {
+    const jsonResponse = await handleUpload({
+      body: req.body,
+      request: req,
+      onBeforeGenerateToken: async (pathname) => {
+        if (!pathname.toLowerCase().endsWith(".pdf")) {
+          throw new Error("Only PDF catalog files are allowed.");
+        }
+
+        return {
+          allowedContentTypes: ["application/pdf"],
+          addRandomSuffix: true,
+          tokenPayload: JSON.stringify({ type: "catalog" }),
+        };
+      },
+      onUploadCompleted: async () => {},
+    });
+
+    res.json(jsonResponse);
+  } catch (error) {
+    res.status(400).json({
+      success: false,
+      message: error.message || "Could not upload catalog to Vercel Blob.",
+    });
+  }
 }));
 
 router.post("/upload-signature", adminAuth, asyncHandler(async (req, res) => {
@@ -156,8 +190,37 @@ router.post("/upload-signature", adminAuth, asyncHandler(async (req, res) => {
 }));
 
 router.post("/", adminAuth, asyncHandler(async (req, res) => {
-  const { file, originalName = "GND-Hybrid-Seeds-Catalog.pdf", cloudinary } = req.body;
+  const { file, originalName = "GND-Hybrid-Seeds-Catalog.pdf", blob, cloudinary } = req.body;
   const filename = `catalog-${Date.now()}.pdf`;
+
+  if (blob?.url && blob?.pathname) {
+    const catalog = await Catalog.findOneAndUpdate(
+      {},
+      {
+        originalName,
+        filename,
+        url: blob.url,
+        storage: "vercel-blob",
+        blobPathname: blob.pathname,
+        blobContentType: blob.contentType || "application/pdf",
+        blobSize: blob.size,
+        cloudinaryPublicId: undefined,
+        cloudinaryResourceType: undefined,
+      },
+      {
+        new: true,
+        upsert: true,
+        runValidators: true,
+        setDefaultsOnInsert: true,
+      }
+    );
+
+    return res.status(201).json({
+      success: true,
+      message: "Catalog updated successfully.",
+      catalog,
+    });
+  }
 
   if (cloudinary?.url && cloudinary?.publicId) {
     const catalog = await Catalog.findOneAndUpdate(

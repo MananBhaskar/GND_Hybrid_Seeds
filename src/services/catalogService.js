@@ -1,4 +1,5 @@
 import { apiUrl } from '../config/api';
+import { upload } from '@vercel/blob/client';
 
 const getAdminHeaders = () => ({
   'Content-Type': 'application/json',
@@ -83,102 +84,33 @@ export const downloadCatalog = async () => {
   window.URL.revokeObjectURL(downloadUrl);
 };
 
-const getUploadSignature = async () => {
-  const response = await fetch(`${apiUrl}/catalog/upload-signature`, {
-    method: 'POST',
-    credentials: 'include',
-    headers: getAdminHeaders(),
-  });
-  const result = await parseJsonResponse(response, 'Could not prepare catalog upload.');
+const uploadFileToBlob = async (file, { onProgress, onStatus } = {}) => {
+  onStatus?.('Uploading PDF to Vercel Blob...');
+  onProgress?.(0);
 
-  if (!response.ok || !result.success) {
-    throw new Error(result.message || 'Could not prepare catalog upload.');
-  }
-
-  return result;
-};
-
-const uploadChunkToCloudinary = ({ chunk, signature, uploadId, start, end, total }) =>
-  new Promise((resolve, reject) => {
-    const formData = new FormData();
-    const request = new XMLHttpRequest();
-
-    formData.append('file', chunk);
-    formData.append('api_key', signature.apiKey);
-    formData.append('timestamp', signature.timestamp);
-    formData.append('public_id', signature.publicId);
-    formData.append('signature', signature.signature);
-
-    request.open('POST', signature.uploadUrl);
-    request.timeout = 5 * 60 * 1000;
-    request.setRequestHeader('X-Unique-Upload-Id', uploadId);
-    request.setRequestHeader('Content-Range', `bytes ${start}-${end - 1}/${total}`);
-
-    request.onload = () => {
-      let result;
-
-      try {
-        result = JSON.parse(request.responseText || '{}');
-      } catch {
-        reject(new Error(`Cloudinary returned an invalid response. Status ${request.status}.`));
-        return;
-      }
-
-      if (request.status < 200 || request.status >= 300) {
-        reject(new Error(result.error?.message || `Could not upload catalog to Cloudinary. Status ${request.status}.`));
-        return;
-      }
-
-      resolve(result);
-    };
-
-    request.onerror = () => reject(new Error('Cloudinary upload failed. Please check your internet connection and try again.'));
-    request.ontimeout = () => reject(new Error('Cloudinary upload timed out. Please try again on a stronger connection.'));
-    request.send(formData);
+  const safeName = file.name.replace(/[^\w.\-]+/g, '-');
+  const blob = await upload(`catalog/${Date.now()}-${safeName}`, file, {
+    access: 'public',
+    handleUploadUrl: `${apiUrl}/catalog/blob-upload`,
   });
 
-const uploadFileToCloudinary = async (file, { onProgress, onStatus } = {}) => {
-  onStatus?.('Preparing Cloudinary upload...');
-  const signature = await getUploadSignature();
-  onStatus?.('Uploading PDF to Cloudinary...');
-  const chunkSize = 6 * 1024 * 1024;
-  const uploadId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  let lastResult = null;
-
-  for (let start = 0; start < file.size; start += chunkSize) {
-    const end = Math.min(start + chunkSize, file.size);
-    const chunk = file.slice(start, end);
-
-    lastResult = await uploadChunkToCloudinary({
-      chunk,
-      signature,
-      uploadId,
-      start,
-      end,
-      total: file.size,
-    });
-    onProgress?.(Math.round((end / file.size) * 100));
-  }
-
-  if (!lastResult?.secure_url) {
-    throw new Error('Cloudinary upload finished without a downloadable URL.');
-  }
-
+  onProgress?.(100);
   return {
-    url: lastResult.secure_url,
-    publicId: lastResult.public_id,
-    resourceType: lastResult.resource_type,
+    url: blob.url,
+    pathname: blob.pathname,
+    contentType: blob.contentType || file.type,
+    size: blob.size || file.size,
   };
 };
 
 export const uploadCatalog = async ({ file, originalName, onProgress, onStatus }) => {
-  const cloudinary = file instanceof File ? await uploadFileToCloudinary(file, { onProgress, onStatus }) : null;
+  const blob = file instanceof File ? await uploadFileToBlob(file, { onProgress, onStatus }) : null;
   onStatus?.('Saving catalog details...');
   const response = await fetch(`${apiUrl}/catalog`, {
     method: 'POST',
     credentials: 'include',
     headers: getAdminHeaders(),
-    body: JSON.stringify(cloudinary ? { cloudinary, originalName } : { file, originalName }),
+    body: JSON.stringify(blob ? { blob, originalName } : { file, originalName }),
   });
   const result = await parseJsonResponse(response, 'Could not update catalog.');
 

@@ -19,8 +19,19 @@ const catalogSchema = new mongoose.Schema(
     },
     storage: {
       type: String,
-      enum: ["local", "cloudinary"],
+      enum: ["local", "cloudinary", "vercel-blob"],
       default: "local",
+    },
+    blobPathname: {
+      type: String,
+      trim: true,
+    },
+    blobContentType: {
+      type: String,
+      trim: true,
+    },
+    blobSize: {
+      type: Number,
     },
     cloudinaryPublicId: {
       type: String,
