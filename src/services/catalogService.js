@@ -98,30 +98,21 @@ const getUploadSignature = async () => {
   return result;
 };
 
-const uploadFileToCloudinary = async (file, { onProgress, onStatus } = {}) => {
-  onStatus?.('Preparing Cloudinary upload...');
-  const signature = await getUploadSignature();
-  const formData = new FormData();
-
-  formData.append('file', file);
-  formData.append('api_key', signature.apiKey);
-  formData.append('timestamp', signature.timestamp);
-  formData.append('public_id', signature.publicId);
-  formData.append('signature', signature.signature);
-
-  onStatus?.('Uploading PDF to Cloudinary...');
-
-  return new Promise((resolve, reject) => {
+const uploadChunkToCloudinary = ({ chunk, signature, uploadId, start, end, total }) =>
+  new Promise((resolve, reject) => {
+    const formData = new FormData();
     const request = new XMLHttpRequest();
+
+    formData.append('file', chunk);
+    formData.append('api_key', signature.apiKey);
+    formData.append('timestamp', signature.timestamp);
+    formData.append('public_id', signature.publicId);
+    formData.append('signature', signature.signature);
 
     request.open('POST', signature.uploadUrl);
     request.timeout = 5 * 60 * 1000;
-
-    request.upload.onprogress = (event) => {
-      if (event.lengthComputable) {
-        onProgress?.(Math.round((event.loaded / event.total) * 100));
-      }
-    };
+    request.setRequestHeader('X-Unique-Upload-Id', uploadId);
+    request.setRequestHeader('Content-Range', `bytes ${start}-${end - 1}/${total}`);
 
     request.onload = () => {
       let result;
@@ -138,18 +129,46 @@ const uploadFileToCloudinary = async (file, { onProgress, onStatus } = {}) => {
         return;
       }
 
-      onProgress?.(100);
-      resolve({
-        url: result.secure_url,
-        publicId: result.public_id,
-        resourceType: result.resource_type,
-      });
+      resolve(result);
     };
 
     request.onerror = () => reject(new Error('Cloudinary upload failed. Please check your internet connection and try again.'));
     request.ontimeout = () => reject(new Error('Cloudinary upload timed out. Please try again on a stronger connection.'));
     request.send(formData);
   });
+
+const uploadFileToCloudinary = async (file, { onProgress, onStatus } = {}) => {
+  onStatus?.('Preparing Cloudinary upload...');
+  const signature = await getUploadSignature();
+  onStatus?.('Uploading PDF to Cloudinary...');
+  const chunkSize = 6 * 1024 * 1024;
+  const uploadId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  let lastResult = null;
+
+  for (let start = 0; start < file.size; start += chunkSize) {
+    const end = Math.min(start + chunkSize, file.size);
+    const chunk = file.slice(start, end);
+
+    lastResult = await uploadChunkToCloudinary({
+      chunk,
+      signature,
+      uploadId,
+      start,
+      end,
+      total: file.size,
+    });
+    onProgress?.(Math.round((end / file.size) * 100));
+  }
+
+  if (!lastResult?.secure_url) {
+    throw new Error('Cloudinary upload finished without a downloadable URL.');
+  }
+
+  return {
+    url: lastResult.secure_url,
+    publicId: lastResult.public_id,
+    resourceType: lastResult.resource_type,
+  };
 };
 
 export const uploadCatalog = async ({ file, originalName, onProgress, onStatus }) => {
