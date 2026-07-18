@@ -51,8 +51,7 @@ const uploadFileToBlob = async (file, { onProgress, onStatus } = {}) => {
   onStatus?.('Uploading PDF to Vercel Blob...');
   onProgress?.(0);
 
-  const safeName = file.name.replace(/[^\w.\-]+/g, '-');
-  const blob = await upload(`catalog/${Date.now()}-${safeName}`, file, {
+  const blob = await upload('catalog/GND-Brochure.pdf', file, {
     access: 'public',
     handleUploadUrl: `${apiUrl}/catalog/blob-upload`,
   });

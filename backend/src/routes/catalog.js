@@ -113,6 +113,7 @@ router.get("/download", asyncHandler(async (req, res) => {
     // changes the response to Content-Disposition: attachment.
     const downloadUrl = new URL(catalog.url);
     downloadUrl.searchParams.set("download", "1");
+    downloadUrl.searchParams.set("v", new Date(catalog.updatedAt).getTime().toString());
     return res.redirect(downloadUrl.toString());
   }
 
@@ -149,7 +150,8 @@ router.post("/blob-upload", adminAuth, asyncHandler(async (req, res) => {
 
         return {
           allowedContentTypes: ["application/pdf"],
-          addRandomSuffix: true,
+          addRandomSuffix: false,
+          allowOverwrite: true,
           tokenPayload: JSON.stringify({ type: "catalog" }),
         };
       },
