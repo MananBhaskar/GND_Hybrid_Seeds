@@ -109,7 +109,11 @@ router.get("/download", asyncHandler(async (req, res) => {
   }
 
   if (catalog.storage === "vercel-blob" && catalog.url) {
-    return res.redirect(catalog.url);
+    // Vercel Blob serves PDFs inline by default. Its download query parameter
+    // changes the response to Content-Disposition: attachment.
+    const downloadUrl = new URL(catalog.url);
+    downloadUrl.searchParams.set("download", "1");
+    return res.redirect(downloadUrl.toString());
   }
 
   const filePath = path.join(__dirname, "..", "..", "uploads", "catalog", catalog.filename);
