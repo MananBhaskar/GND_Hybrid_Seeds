@@ -1128,6 +1128,323 @@ export const staticProductsData = [
         ]
       }
     ]
+  },
+  {
+    id: 8,
+    name: "Chilli",
+    varieties: "3 Varieties",
+    image: "/Chilli.webp",
+    varietiesList: [
+      {
+        varietyId: "v8-1",
+        name: "GH-Mahima",
+        type: "O.P",
+        cropName: "Chilli",
+        image: "/Crops/Chilli/GH-Mahima/GH-Mahima1.png",
+        images: [
+          "/Crops/Chilli/GH-Mahima/GH-Mahima1.png",
+          "/Crops/Chilli/GH-Mahima/GH-Mahima2.png",
+        ],
+
+        benefits: [
+          "High yield production",
+          "Strong and healthy plant growth",
+          "High market demand crop",
+          "Low maintenance crop",
+          "Premium quality seeds",
+        ],
+        Parameters: [
+          { label: "First Picking", value: "55-60 Days after transplanting" },
+          { label: "Seed Quantity per acre", value: "250-300gm per acre" },
+          { label: "Sowing distance between plants ", value: "45-60 cm" },
+        ],
+        ObservableTraits: [
+          { label: "Fruit Color", value: " Pendant Green" },
+          { label: "Fruit Length", value: " 8-10 cm" },
+          { label: "Diameter", value: "1.0-1.2 cm" },
+
+        ]
+      },
+      {
+        varietyId: "v8-2",
+        name: "GH-Super-Bullet",
+        type: "F1 Hybrid",
+        cropName: "Chilli",
+        image: "/Crops/Chilli/GH-Super-Bullet/GH-Super-Bullet.png",
+        images: [
+          "/Crops/Chilli/GH-Super-Bullet/GH-Super-Bullet.png",
+          "/Crops/Chilli/GH-Super-Bullet/GH-Super-Bullet2.png",
+
+        ],
+        benefits: [
+          "High yield production.",
+          "Strong and healthy plant growth",
+          "High market demand crop",
+          "Low maintenance crop",
+          "Premium quality seeds"
+        ],
+        Parameters: [
+          { label: "First Picking", value: "60-65 Days after transplanting" },
+          { label: "Seed Quantity per acre", value: "250-300gm per acre" },
+          { label: "Sowing distance between plants ", value: "45-60 cm" },
+        ],
+        ObservableTraits: [
+          { label: "Fruit Color", value: "Mid Green to Dark Green" },
+          { label: "Fruit Weight", value: "7-8 cm" },
+          { label: "Diameter", value: "3-4 cm" },
+        ]
+      },
+      {
+        varietyId: "v8-3",
+        name: "Red-Fire (F1)",
+        type: "F1 Hybrid",
+        cropName: "Chilli",
+        image: "/Crops/Chilli/Red-Fire/Red-Fire.png",
+        images: [
+          "/Crops/Chilli/Red-Fire/Red-Fire.png",
+          "/Crops/Chilli/Red-Fire/Red-Fire2.png",
+
+        ],
+        benefits: [
+          "Higher yield production.",
+          "Strong and healthy plant growth",
+          "High market demand crop",
+          "Low maintenance crop",
+          "Premium quality seeds",
+        ],
+        Parameters: [
+          { label: "First Picking", value: "55-60 Days after transplanting" },
+          { label: "Seed Quantity per acre", value: "250-300gm per acre" },
+          { label: "Sowing distance between plants ", value: "45-60 cm" },
+        ],
+        ObservableTraits: [
+          { label: "Fruit Color", value: "Dark Red" },
+          { label: "Root Length", value: " 7-8 cm" },
+          { label: "Fruit Weight", value: "0.7-1cm" },
+
+        ]
+      }
+
+    ]
+  },
+  {
+    id: 9,
+    name: "Coriander",
+    varieties: "2 Varieties",
+    image: "/Coriander.jpg",
+    varietiesList: [
+      {
+        varietyId: "v9-1",
+        name: "Green-Leaf (Split IMP.)",
+        type: "O.P",
+        cropName: "Coriander",
+        image: "/Crops/Coriander/Green-Leaf/Green-Leaf-split.png",
+        images: [
+          "/Crops/Coriander/Green-Leaf/Green-Leaf-split.png",
+          "/Crops/Coriander/Green-Leaf/Green-Leaf-split-2.png",
+        ],
+
+        benefits: [
+          "High yield production",
+          "High market demand crop",
+          "Low maintenance crop",
+          "Premium quality seeds",
+
+        ],
+        Parameters: [
+          { label: "Maturity", value: "30-35 Days after transplanting" },
+          { label: "Seed Quantity per acre", value: "20-25 per acre" },
+          { label: "Cultivation ", value: "Around the year" },
+        ],
+        ObservableTraits: [
+          { label: "Color", value: "Dark Green" },
+          { label: "Leaves", value: "Broad" },
+        ]
+      },
+      {
+        varietyId: "v9-2",
+        name: "Green-Leaves (Bold IMP.)",
+        type: "O.P",
+        cropName: "Coriander",
+        image: "/Crops/Coriander/Green-Leaves/Green-Leaves-Bold.png",
+        images: [
+          "/Crops/Coriander/Green-Leaves/Green-Leaves-Bold.png",
+          "/Crops/Coriander/Green-Leaves/Green-Leaves-Bold 2.png",
+
+        ],
+        benefits: [
+          "High yield production.",
+          "High market demand crop",
+          "Low maintainence crop",
+          "Premium quality seeds"
+        ],
+        Parameters: [
+          { label: "Maturity", value: "28-35 Days after transplanting" },
+          { label: "Seed Quantity per acre", value: "25-30 per acre" },
+
+        ],
+        ObservableTraits: [
+          { label: "Color", value: "Very Dark Green" },
+          { label: "Leaves", value: "Broad" },
+        ]
+      },
+    ]
+  },
+  {
+    id: 10,
+    name: "Cucumber",
+    varieties: "4 Varieties",
+    image: "/Cucumber.png",
+    varietiesList: [
+      {
+        varietyId: "v10-1",
+        name: "Barsati (Double Season)",
+        type: "Hybrid",
+        cropName: "Cucumber",
+        image: "/Crops/Cucumber/Barsati(Double Season)/BARSATI.png",
+        images: [
+          "/Crops/Cucumber/Barsati(Double Season)/BARSATI.png",
+          "/Crops/Cucumber/Barsati(Double Season)/BARSATI-2.png",
+        ],
+
+        benefits: [
+          "High yield production",
+          "High market demand crop",
+          "Premium quality seeds",
+
+        ],
+        Parameters: [
+          { label: "Harvesting", value: "30-35 Days after transplanting" },
+          { label: "Seed Quantity per acre", value: " 45-60 cm " },
+          { label: "Premium Quality Seeds ", value: "2-3 kg per acre" },
+        ],
+        ObservableTraits: [
+          { label: "Color", value: "Light Green" },
+          { label: "Fruit Size", value: "22-24 cm " },
+          { label: "Fruit Width", value: "6-7 cm " },
+          { label: "Fruit Shape", value: "Cylindrical " },
+        ]
+      },
+      {
+        varietyId: "v10-2",
+        name: "GH-Deep",
+        type: "F1-Hybrid",
+        cropName: "Cucumber",
+        image: "/Crops/Cucumber/GH-Deep/GH-DEEP-2.png",
+        images: [
+          "/Crops/Cucumber/GH-Deep/GH-DEEP.png",
+          "/Crops/Cucumber/GH-Deep/GH-DEEP-2.png",
+
+        ],
+        benefits: [
+          "High yield production.",
+          "High market demand crop",
+          "Premium quality seeds"
+        ],
+        Parameters: [
+          { label: "Harvesting", value: "45-50 Days after transplanting" },
+          { label: "Seed Quantity per acre", value: "1.5-2kg per acre" },
+          { label: "Sowing distance Between Plants", value: "1.5-2kg per acre" },
+
+        ],
+        ObservableTraits: [
+          { label: "Color", value: "Shining Dark Green" },
+          { label: "Fruit Size", value: "15-20 cm" },
+          { label: "Fruit Width", value: "5-6 cm " },
+          { label: "Fruit Weight", value: "150-170 gm" },
+        ]
+      },
+      {
+        varietyId: "v10-3",
+        name: "GH-Etra",
+        type: "F1-Hybrid",
+        cropName: "Cucumber",
+        image: "/Crops/Cucumber/GH-Etra/GH-ETRA.png",
+        images: [
+          "/Crops/Cucumber/GH-Etra/GH-ETRA.png",
+          "/Crops/Cucumber/GH-Etra/GH-ETRA-2.png",
+
+        ],
+        benefits: [
+          "High yield production.",
+          "High market demand crop",
+          "Premium quality seeds"
+        ],
+        Parameters: [
+          { label: "Harvesting", value: "45-50 Days after transplanting" },
+          { label: "Seed Quantity per acre", value: "1.5-2kg per acre" },
+          { label: "Sowing distance Between Plants", value: "45-60 cm" },
+          { label: "Fruit Shape", value: "Cylindrical" },
+
+        ],
+        ObservableTraits: [
+          { label: "Color", value: "Dark Green" },
+          { label: "Fruit Size", value: "18-24 cm" },
+          { label: "Fruit Width", value: "5-6 cm " },
+          { label: "Fruit Weight", value: "180-200 gm" },
+        ]
+      },
+      {
+        varietyId: "v10-4",
+        name: "Mohi",
+        type: "F1-Hybrid",
+        cropName: "Cucumber",
+        image: "/Crops/Cucumber/Mohi/Mohi.png",
+        images: [
+          "/Crops/Cucumber/Mohi/Mohi.png",
+          "/Crops/Cucumber/Mohi-2/Mohi-2.png",
+
+        ],
+        benefits: [
+          "High yield production.",
+          "High market demand crop",
+          "Premium quality seeds"
+        ],
+        Parameters: [
+          { label: "Harvesting", value: "38-40 Days after transplanting" },
+          { label: "Seed Quantity per acre", value: "1.5-2kg per acre" },
+          { label: "Sowing distance Between Plants", value: "45-60 cm" },
+          { label: "Fruit Shape", value: "Cylindrical" },
+
+        ],
+        ObservableTraits: [
+          { label: "Color", value: "Green" },
+          { label: "Fruit Size", value: "18-24 cm" },
+          { label: "Fruit Width", value: "5-6 cm " },
+          { label: "Fruit Weight", value: "150-170 gm" },
+        ]
+      },
+      {
+        varietyId: "v10-5",
+        name: "Naaz",
+        type: "F1-Hybrid",
+        cropName: "Cucumber",
+        image: "/Crops/Cucumber/Naaz/Naaz.png",
+        images: [
+          "/Crops/Cucumber/Naaz/Naaz.png",
+          "/Crops/Cucumber/Naaz-2/Naaz-2.png",
+
+        ],
+        benefits: [
+          "High yield production.",
+          "High market demand crop",
+          "Premium quality seeds"
+        ],
+        Parameters: [
+          { label: "Harvesting", value: "40-45 Days after transplanting" },
+          { label: "Seed Quantity per acre", value: "1.5-2kg per acre" },
+          { label: "Sowing distance Between Plants", value: "45-60 cm" },
+
+
+        ],
+        ObservableTraits: [
+          { label: "Color", value: "Green" },
+          { label: "Fruit Size", value: "18-22 cm" },
+          { label: "Fruit Width", value: "5-6 cm " },
+          { label: "Fruit Weight", value: "150-170 gm" },
+        ]
+      },
+    ]
   }
 ];
 
