@@ -46,29 +46,32 @@ export const staticProductsData = [
     varietiesList: [
       {
         varietyId: "v2-1",
-        name: "Green Star (O.P)",
-        type: "Hybrid Corn",
-        cropName: "Maize",
+        name: "Green Star ",
+        type: "F1 Hybrid",
+        cropName: "Bhindi",
         image: "/Crops/Bhindi/GreenStar/GreenStar1.png",
         images: [
           "/Crops/Bhindi/GreenStar/GreenStar1.png",
           "/Crops/Bhindi/GreenStar/GreenStar2.png",
+
         ],
         benefits: [
-          "Escapes late-season droughts due to early maturity.",
-          "Good tolerance to stalk rot.",
-          "High shelling percentage (80%+)."
+          "Higher yield per acre.",
+          "Better disease resistance.",
+          "Tolerates heat, drought, and stress.",
+          "Faster growth and early harvest.",
         ],
-        technicalSpecifications: [
-          { label: "Maturity", value: "100-110 Days" },
-          { label: "Grain Color", value: "Yellow-Orange" },
-          { label: "Yield Potential", value: "35-40 q/acre" },
-          { label: "Plant Height", value: "Medium Tall" }
+        Parameters: [
+          { label: "First Harvest", value: "40-45 Days" },
+          { label: "Seed Quantity per acre", value: "5-6 kg" },
+          { label: "Sowing Distance between plants ", value: "30-45 cm" },
+
         ],
-        physicalFeatures: [
-          "Semi-flint grains.",
-          "Complete husk cover guarding against bird damage.",
-          "Ears are cylindrical and uniform."
+        ObservableTraits: [
+          { label: "Fruit Color", value: "Dark Green" },
+          { label: "Fruit Length", value: "15-16 cm" },
+          { label: "Fruit Width", value: "1.3-1.5 cm" },
+          { label: "Plant Height", value: "Tall" },
         ]
       },
       {
@@ -110,7 +113,7 @@ export const staticProductsData = [
         images: [
           "/Crops/Bhindi/SuperPari/SuperPari1.png",
           "/Crops/Bhindi/SuperPari/SuperPari2.png",
-          "/Crops/Bhindi/SuperPari/SuperPari3.png"
+          "/Crops/Bhindi/SuperPari/SuperPari3.jpg"
         ],
         benefits: [
           "Higher yield per acre.",
@@ -936,6 +939,65 @@ export const staticProductsData = [
           { label: "Curd Color", value: "White" },
 
         ]
+      },
+      {
+        varietyId: "v5-20",
+        name: "BlackRose",
+        type: "Super Selection",
+        cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/BlackRose/BlackRose1.png",
+        images: [
+          "/Crops/Cauliflower/BlackRose/BlackRose1.png",
+          "/Crops/Cauliflower/BlackRose/BlackRose2.png",
+        ],
+        benefits: [
+          "High yield production",
+          "Better tolerance to common diseases",
+          "High market demand crop.",
+          "Excellent head size and weight.",
+
+        ],
+        Parameters: [
+          { label: "Maturity", value: "80-85 Days after Transplanting" },
+          { label: "Group", value: "Late" },
+          { label: "Seed Quantity Per Acre", value: "350-400 gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Dome" },
+          { label: "Curd Weight", value: "1200-1500 gm" },
+          { label: "Curd Color", value: "Very White" },
+
+        ]
+      },
+      {
+        varietyId: "v5-21",
+        name: "GH-Simran Gold",
+        type: "F1 Hybrid",
+        cropName: "Cauliflower",
+        image: "/Crops/Cauliflower/GH-Simran-Gold/GH-SimranGold1.png",
+        images: [
+          "/Crops/Cauliflower/GH-Simran-Gold/GH-SimranGold1.png",
+          "/Crops/Cauliflower/GH-Simran-Gold/GH-SimranGold2.png",
+        ],
+        benefits: [
+          "High yield production",
+          "Better tolerance to common diseases",
+          "High market demand crop.",
+          "Excellent head size and weight",
+        ],
+        Parameters: [
+          { label: "Maturity", value: "60-65 Days after Transplanting" },
+          { label: "Group", value: "Early" },
+          { label: "Seed Quantity Per Acre", value: "350-400 gm per acre" },
+          { label: "Sowing Distance ", value: "25-30 cm" }
+        ],
+        ObservableTraits: [
+          { label: "Curd Shape", value: "Semi Dome" },
+          { label: "Curd Weight", value: "600-800 gm" },
+          { label: "Curd Color", value: "White" },
+
+        ]
       }
     ]
   },
@@ -1422,7 +1484,7 @@ export const staticProductsData = [
         image: "/Crops/Cucumber/Naaz/Naaz.png",
         images: [
           "/Crops/Cucumber/Naaz/Naaz.png",
-          "/Crops/Cucumber/Naaz-2/Naaz-2.png",
+          "/Crops/Cucumber/Naaz/Naaz-2.png",
 
         ],
         benefits: [
