@@ -69,12 +69,17 @@ export const mergeProducts = (customProducts = []) => {
       (variety) => !deletedVarietyIds.has(String(variety.varietyId))
     );
 
-    baseProduct.varietiesList = [
-      ...(baseProduct.varietiesList || []),
-      ...(product.varietiesList || []).filter(
-        (variety) => !deletedVarietyIds.has(String(variety.varietyId))
-      ),
-    ];
+    // An extension can override a built-in variety. Keep one entry per ID so
+    // saving an edit replaces the old variety instead of displaying both.
+    const varietiesById = new Map(
+      (baseProduct.varietiesList || []).map((variety) => [String(variety.varietyId), variety])
+    );
+    (product.varietiesList || []).forEach((variety) => {
+      if (!deletedVarietyIds.has(String(variety.varietyId))) {
+        varietiesById.set(String(variety.varietyId), variety);
+      }
+    });
+    baseProduct.varietiesList = [...varietiesById.values()];
     baseProduct.varieties = baseProduct.varietiesList.length === 1
         ? '1 Variety'
         : `${baseProduct.varietiesList.length} Varieties`;

@@ -99,12 +99,15 @@ function VarietyEditor({
         </div>
         <div className="form-group flex-1">
           <label>Type of Seed</label>
-          <input
-            type="text"
-            value={variety.type}
+          <select
+            value={(variety.type || '').trim()}
             onChange={(event) => onChange({ ...variety, type: event.target.value })}
-            placeholder="e.g. F1 Hybrid"
-          />
+          >
+            <option value="">Select type</option>
+            <option value="O.P">O.P</option>
+            <option value="F1 Hybrid">F1 Hybrid</option>
+            <option value="Super Selection">Super Selection</option>
+          </select>
         </div>
         <div className="form-group flex-1">
           <label>Crop Name</label>
