@@ -128,6 +128,27 @@ router.put('/:productId/varieties/:varietyId', adminAuth, asyncHandler(async (re
     }
   }
 
+  // Built-in products live in the frontend data, so the API has no document
+  // until an admin first edits one. Store that edit as an extension/override.
+  if (!mongoose.Types.ObjectId.isValid(productId)) {
+    const extension = await Product.findOneAndUpdate(
+      { baseProductId: String(productId) },
+      {
+        $setOnInsert: {
+          baseProductId: String(productId),
+          name: productName || variety.cropName || 'Existing Product',
+          image: productImage || '/seed_bag.png',
+          category: 'Existing Product',
+        },
+        $set: { isDeleted: false },
+        $push: { varietiesList: prepared },
+      },
+      { new: true, upsert: true, runValidators: true }
+    );
+
+    return res.json({ success: true, message: 'Variety updated', product: extension });
+  }
+
   res.status(404).json({ success: false, message: 'Variety not found' });
 }));
 

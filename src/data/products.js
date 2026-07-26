@@ -798,7 +798,7 @@ export const staticProductsData = [
         image: "/Crops/Cauliflower/SummerJeet/SummerJeet1.png",
         images: [
           "/Crops/Cauliflower/SummerJeet/SummerJeet1.png",
-          "/Crops/Cauliflower/SummerJeet/SummerJeet2.png",
+          "/Crops/Cauliflower/SummerJeet/Summer Jeet (2).png",
         ],
         benefits: [
           "High yield production",
@@ -1195,7 +1195,7 @@ export const staticProductsData = [
     id: 8,
     name: "Chilli",
     varieties: "3 Varieties",
-    image: "/Chilli.webp",
+    image: "/Crops/Chilli/GH-Mahima/GH-Mahima1.png",
     varietiesList: [
       {
         varietyId: "v8-1",
@@ -1293,7 +1293,7 @@ export const staticProductsData = [
     id: 9,
     name: "Coriander",
     varieties: "2 Varieties",
-    image: "/Coriander.jpg",
+    image: "/Crops/Coriander/Green-Leaf/Green-Leaf-split.png",
     varietiesList: [
       {
         varietyId: "v9-1",
@@ -1356,7 +1356,7 @@ export const staticProductsData = [
     id: 10,
     name: "Cucumber",
     varieties: "4 Varieties",
-    image: "/Cucumber.png",
+    image: "/Crops/Cucumber/Barsati/BARSATI.png",
     varietiesList: [
       {
         varietyId: "v10-1",
