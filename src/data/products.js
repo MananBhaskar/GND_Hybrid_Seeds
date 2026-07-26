@@ -975,10 +975,10 @@ export const staticProductsData = [
         name: "GH-Simran Gold",
         type: "F1 Hybrid",
         cropName: "Cauliflower",
-        image: "/Crops/Cauliflower/GH-Simran-Gold/GH-SimranGold1.png",
+        image: "/Crops/Cauliflower/GH-SimranGold/GH-SimranGold.png",
         images: [
-          "/Crops/Cauliflower/GH-Simran-Gold/GH-SimranGold1.png",
-          "/Crops/Cauliflower/GH-Simran-Gold/GH-SimranGold2.png",
+          "/Crops/Cauliflower/GH-SimranGold/GH-SimranGold.png",
+          "/Crops/Cauliflower/GH-SimranGold/GH-SimranGold2.png",
         ],
         benefits: [
           "High yield production",
