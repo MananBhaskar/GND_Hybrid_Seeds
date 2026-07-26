@@ -27,14 +27,6 @@ function Footer() {
           </ul>
         </div>
 
-        <div className="footer-links">
-          <h4>Legal</h4>
-          <ul>
-            <li><Link to="#">Privacy Policy</Link></li>
-            <li><Link to="#">Terms of Service</Link></li>
-
-          </ul>
-        </div>
 
         <div className="footer-map">
           <iframe

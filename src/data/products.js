@@ -47,7 +47,7 @@ export const staticProductsData = [
       {
         varietyId: "v2-1",
         name: "Green Star ",
-        type: "F1 Hybrid",
+        type: "Super Selection",
         cropName: "Bhindi",
         image: "/Crops/Bhindi/GreenStar/GreenStar1.png",
         images: [
@@ -71,7 +71,7 @@ export const staticProductsData = [
           { label: "Fruit Color", value: "Dark Green" },
           { label: "Fruit Length", value: "15-16 cm" },
           { label: "Fruit Width", value: "1.3-1.5 cm" },
-          { label: "Plant Height", value: "Tall" },
+
         ]
       },
       {
@@ -1103,7 +1103,7 @@ export const staticProductsData = [
     varietiesList: [
       {
         varietyId: "v7-1",
-        name: "GH Desi 501 (O.P)",
+        name: "GH Desi (O.P)",
         type: "O.P",
         cropName: "Carrot",
         image: "/Crops/Carrot/GHDesi/GHDesi1.png",
@@ -1264,7 +1264,7 @@ export const staticProductsData = [
         image: "/Crops/Chilli/Red-Fire/Red-Fire.png",
         images: [
           "/Crops/Chilli/Red-Fire/Red-Fire.png",
-          "/Crops/Chilli/Red-Fire/Red-Fire2.png",
+          "/Crops/Chilli/Red-Fire/Red-Fire-2.png",
 
         ],
         benefits: [
@@ -1331,7 +1331,7 @@ export const staticProductsData = [
         image: "/Crops/Coriander/Green-Leaves/Green-Leaves-Bold.png",
         images: [
           "/Crops/Coriander/Green-Leaves/Green-Leaves-Bold.png",
-          "/Crops/Coriander/Green-Leaves/Green-Leaves-Bold 2.png",
+          "/Crops/Coriander/Green-Leaves/Green-Leaves-Bold-2.png",
 
         ],
         benefits: [
@@ -1363,10 +1363,10 @@ export const staticProductsData = [
         name: "Barsati (Double Season)",
         type: "Hybrid",
         cropName: "Cucumber",
-        image: "/Crops/Cucumber/Barsati(Double Season)/BARSATI.png",
+        image: "/Crops/Cucumber/Barsati/BARSATI.png",
         images: [
-          "/Crops/Cucumber/Barsati(Double Season)/BARSATI.png",
-          "/Crops/Cucumber/Barsati(Double Season)/BARSATI-2.png",
+          "/Crops/Cucumber/Barsati/BARSATI.png",
+          "/Crops/Cucumber/Barsati/BARSATI-2.png",
         ],
 
         benefits: [
@@ -1454,7 +1454,7 @@ export const staticProductsData = [
         image: "/Crops/Cucumber/Mohi/Mohi.png",
         images: [
           "/Crops/Cucumber/Mohi/Mohi.png",
-          "/Crops/Cucumber/Mohi-2/Mohi-2.png",
+          "/Crops/Cucumber/Mohi/Mohi-2.png",
 
         ],
         benefits: [
