@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { productsData as fallbackProductsData } from '../../data/products';
 import { fetchProducts } from '../../services/productService';
 import { ArrowLeft } from 'lucide-react';
@@ -7,9 +7,19 @@ import './ProductDetails.css';
 
 function ProductDetails() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [products, setProducts] = useState(fallbackProductsData);
   const [isLoading, setIsLoading] = useState(true);
   const product = products.find(p => String(p.id) === String(id));
+
+  const goBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+      return;
+    }
+
+    navigate('/products', { replace: true });
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -54,9 +64,9 @@ function ProductDetails() {
   return (
     <div className="products-page">
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '2rem 1rem 0' }}>
-        <Link to="/products" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--primary-green)', textDecoration: 'none', fontWeight: '600', padding: '0.5rem 1rem', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+        <button type="button" onClick={goBack} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--primary-green)', textDecoration: 'none', fontWeight: '600', padding: '0.5rem 1rem', background: '#f8fafc', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
           <ArrowLeft size={20} /> Back to Products
-        </Link>
+        </button>
       </div>
 
       {/* Varieties Grid */}

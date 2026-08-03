@@ -336,11 +336,39 @@
 }
 
 @media (max-width: 768px) {
+  .contact-main,
+  .faq-section {
+    padding: 3rem 1rem;
+  }
+
+  .contact-form-side {
+    padding: 1.5rem;
+  }
+
   .form-row {
     flex-direction: column;
   }
 
   .contact-hero {
     padding: 4rem 1rem 3rem;
+  }
+
+  .contact-map {
+    height: 300px;
+    padding: 1rem;
+  }
+
+  .map-badge {
+    max-width: 100%;
+  }
+
+  .map-badge-text {
+    padding: 0.85rem 1rem;
+  }
+
+  .faq-question,
+  .faq-answer {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }

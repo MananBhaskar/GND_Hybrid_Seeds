@@ -65,7 +65,6 @@ function About() {
             </div>
             <h3>Seed Selection</h3>
             <p>We handpick best-in-class parental lines based on deep marker-assisted trait screening to ensure high vigor and vitality.</p>
-            <img src="/seed_bag.png" alt="Seed selection lab" />
           </div>
 
           <div className="process-card">
@@ -74,7 +73,6 @@ function About() {
             </div>
             <h3>Rigorous Testing</h3>
             <p>Another sequence of advanced tests verify germination rates, moisture tolerance, and disease resistance matrices.</p>
-            <img src="/Enginerr_image.png" alt="Laboratory testing" />
           </div>
 
           <div className="process-card">
@@ -83,7 +81,6 @@ function About() {
             </div>
             <h3>Quality Packaging</h3>
             <p>Seeds are sealed dynamically using climate-resistant materials to maintain peak moisture content.</p>
-            <img src="/AboutUs_hero.png" alt="Seed packaging" />
           </div>
         </div>
       </section>

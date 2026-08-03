@@ -34,8 +34,22 @@ function Home() {
   const [fade, setFade] = useState(true);
   const [carouselIndex, setCarouselIndex] = useState(0);
 
-  const itemsPerPage = 3;
+  const [itemsPerPage, setItemsPerPage] = useState(3);
   const maxIndex = Math.max(0, flagshipProducts.length - itemsPerPage);
+
+  useEffect(() => {
+    const updateItemsPerPage = () => {
+      setItemsPerPage(window.innerWidth < 640 ? 1 : window.innerWidth < 1024 ? 2 : 3);
+    };
+
+    updateItemsPerPage();
+    window.addEventListener('resize', updateItemsPerPage);
+    return () => window.removeEventListener('resize', updateItemsPerPage);
+  }, []);
+
+  useEffect(() => {
+    setCarouselIndex((currentIndex) => Math.min(currentIndex, maxIndex));
+  }, [maxIndex]);
 
   const nextSlide = () => {
     setCarouselIndex((prev) => (prev < maxIndex ? prev + 1 : 0));
@@ -91,26 +105,26 @@ function Home() {
         <div className="product-carousel">
           <button type="button" className="carousel-btn left" onClick={prevSlide} aria-label="Previous products">{'<'}</button>
 
-          <div style={{ flex: 1, overflow: 'hidden' }}>
+          <div className="carousel-viewport">
             <div
+              className="carousel-track"
               style={{
                 display: 'flex',
-                gap: '2.5rem',
+                gap: 'var(--carousel-gap)',
                 transition: 'transform 0.4s ease-in-out',
-                transform: `translateX(calc(-${carouselIndex} * (100% / 3 + 2.5rem / 3)))`,
+                transform: `translateX(calc(-${carouselIndex} * ((100% - ${(itemsPerPage - 1)} * var(--carousel-gap)) / ${itemsPerPage} + var(--carousel-gap))))`,
               }}
             >
               {flagshipProducts.map((product) => (
                 <div
                   key={product.id}
                   className="product-card"
-                  style={{ flex: '0 0 calc((100% - 5rem) / 3)' }}
+                  style={{ flex: `0 0 calc((100% - ${(itemsPerPage - 1)} * var(--carousel-gap)) / ${itemsPerPage})` }}
                 >
                   <div className="product-image-wrap">
                     <img src={product.image} alt={product.name} className="product-img" />
                   </div>
                   <h4>{product.name}</h4>
-                  <p className="request-price">Request for Price</p>
                   <Link to={`/products/${product.id}`} className="btn btn-primary full-width">View More</Link>
                 </div>
               ))}

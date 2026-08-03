@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { productsData as fallbackProductsData } from '../../data/products';
 import { fetchProducts } from '../../services/productService';
 import { ArrowLeft, CheckCircle } from 'lucide-react';
@@ -7,6 +7,7 @@ import './VarietyDetails.css';
 
 function VarietyDetails() {
   const { id, varietyId } = useParams();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('benefits'); // 'benefits', 'technical', 'physical'
   const [products, setProducts] = useState(fallbackProductsData);
   const [isLoading, setIsLoading] = useState(true);
@@ -17,6 +18,15 @@ function VarietyDetails() {
   const images = Array.isArray(variety?.images) && variety.images.length ? variety.images : [mainImg];
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const goBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+      return;
+    }
+
+    navigate(`/products/${id}`, { replace: true });
+  };
 
   useEffect(() => {
     if (images.length > 1) {
@@ -123,9 +133,9 @@ function VarietyDetails() {
   return (
     <div className="variety-details-page">
       <div className="variety-container">
-        <Link to={`/products/${id}`} className="back-link" style={{ alignSelf: 'flex-start', marginBottom: '-2rem', padding: '0.6rem', borderRadius: '50%', background: 'var(--primary-green)', color: 'white', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <button type="button" onClick={goBack} className="back-link" aria-label="Back to product" style={{ alignSelf: 'flex-start', marginBottom: '-2rem', padding: '0.6rem', borderRadius: '50%', background: 'var(--primary-green)', color: 'white', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <ArrowLeft size={20} />
-        </Link>
+        </button>
         {/* Top Section */}
         <div className="variety-top">
           <div className="variety-image-gallery">

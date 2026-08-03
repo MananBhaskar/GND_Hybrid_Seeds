@@ -280,6 +280,39 @@
 }
 
 @media (max-width: 768px) {
+  .variety-details-page {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .variety-container,
+  .variety-top {
+    gap: 1.5rem;
+  }
+
+  .variety-image-gallery {
+    gap: 0.75rem;
+  }
+
+  .variety-thumbnails {
+    gap: 0.5rem;
+  }
+
+  .thumbnail {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+  }
+
+  .variety-main-image,
+  .variety-table-box,
+  .tab-content {
+    padding: 1rem;
+  }
+
+  .variety-intro h1 {
+    font-size: 2.1rem;
+  }
+
   .tech-specs-grid {
     grid-template-columns: 1fr;
   }
@@ -290,5 +323,11 @@
   
   .tab-btn.active {
     box-shadow: none;
+  }
+
+  .tab-btn {
+    flex: auto;
+    text-align: left;
+    padding: 1rem;
   }
 }

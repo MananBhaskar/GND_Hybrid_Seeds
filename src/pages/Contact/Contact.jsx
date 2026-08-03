@@ -221,7 +221,7 @@ function Contact() {
               <div className="info-icon"><Phone size={24} color="var(--primary-green)" /></div>
               <div className="info-content">
                 <h4>Call Us</h4>
-                <p>+91-836005227<br />+91-7889183001</p>
+                <p>+91-8360052227<br />+91-7889183001</p>
               </div>
             </div>
 

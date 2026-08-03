@@ -145,6 +145,29 @@
   }
 }
 
+@media (max-width: 768px) {
+  .product-details-page {
+    padding: 2rem 1rem 3rem;
+  }
+
+  .product-details-image {
+    padding: 1.5rem;
+  }
+
+  .product-details-info h1 {
+    font-size: 2rem;
+  }
+
+  .sub-product-card {
+    padding: 1rem;
+  }
+
+  .sub-product-image-wrap {
+    height: min(90vw, 360px);
+    margin-bottom: 1rem;
+  }
+}
+
 .sub-product-card {
   background: white;
   padding: 1.5rem;
