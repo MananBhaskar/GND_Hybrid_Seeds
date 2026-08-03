@@ -280,6 +280,10 @@
 }
 
 @media (max-width: 768px) {
+  .variety-container > .back-link {
+    margin-bottom: 0 !important;
+  }
+
   .variety-details-page {
     padding: 1.5rem 1rem 3rem;
   }
