@@ -215,6 +215,10 @@ p {
   color: var(--primary-green);
 }
 
+.mobile-catalog-download {
+  display: none;
+}
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -937,6 +941,11 @@ p {
     display: flex;
   }
 
+  .mobile-catalog-download {
+    display: flex;
+    justify-content: center;
+  }
+
   .nav-actions .btn {
     display: none;
   }
@@ -994,7 +1003,23 @@ p {
   }
 
   .carousel-btn {
-    display: none;
+    display: flex;
+    position: absolute;
+    z-index: 2;
+    top: min(39vw, 170px);
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.94);
+  }
+
+  .carousel-btn.left {
+    left: -0.5rem;
+  }
+
+  .carousel-btn.right {
+    right: -0.5rem;
   }
 
   .testimonial {

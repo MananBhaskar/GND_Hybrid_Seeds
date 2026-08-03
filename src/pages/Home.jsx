@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Quote, ShieldCheck, Star, Sprout, ThumbsUp } from 'lucide-react';
-import { staticProductsData } from '../data/products';
+import { productsData as fallbackProductsData } from '../data/products';
+import { fetchProducts } from '../services/productService';
 
 const testimonials = [
   {
@@ -27,12 +28,17 @@ const testimonials = [
   },
 ];
 
-const flagshipProducts = staticProductsData.slice(0, 6);
+const featuredCropNames = ['Cauliflower', 'Watermelon', 'Radish', 'Bhindi', 'Tomato', 'Cucumber'];
+
+const getFeaturedCrops = (products) => featuredCropNames
+  .map((cropName) => products.find((product) => product.name?.trim().toLowerCase() === cropName.toLowerCase()))
+  .filter(Boolean);
 
 function Home() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [fade, setFade] = useState(true);
   const [carouselIndex, setCarouselIndex] = useState(0);
+  const [flagshipProducts, setFlagshipProducts] = useState(() => getFeaturedCrops(fallbackProductsData));
 
   const [itemsPerPage, setItemsPerPage] = useState(3);
   const maxIndex = Math.max(0, flagshipProducts.length - itemsPerPage);
@@ -45,6 +51,24 @@ function Home() {
     updateItemsPerPage();
     window.addEventListener('resize', updateItemsPerPage);
     return () => window.removeEventListener('resize', updateItemsPerPage);
+  }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    fetchProducts()
+      .then((products) => {
+        if (isMounted) {
+          setFlagshipProducts(getFeaturedCrops(products));
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   useEffect(() => {
