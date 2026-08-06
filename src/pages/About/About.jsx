@@ -24,13 +24,6 @@ function About() {
 
       {/* 2. COMMITMENT SECTION */}
       <section className="commitment-section">
-        <div className="commitment-images">
-          <img
-            src="/hero_background.png"
-            alt="Farmer inspecting crop"
-            className="farmer-img"
-          />
-        </div>
         <div className="commitment-text">
           <h2>Rooted in Commitment,<br />Cultivating Prosperity</h2>
           <p>
