@@ -114,7 +114,7 @@ function VarietyEditor({
             type="text"
             value={variety.cropName}
             onChange={(event) => onChange({ ...variety, cropName: event.target.value })}
-            placeholder="Defaults to product name"
+            placeholder="Defaults to crop name"
           />
         </div>
       </div>
@@ -359,7 +359,7 @@ function AdminAddProduct() {
       setProduct(emptyProduct);
       setSuccessMsg('Crop saved successfully. Add its varieties below.');
     } catch (error) {
-      setErrorMsg(error.message || 'Could not save product details.');
+      setErrorMsg(error.message || 'Could not save crop details.');
     } finally {
       setIsSaving(false);
     }
@@ -373,7 +373,7 @@ function AdminAddProduct() {
 
     try {
       if (!selectedProduct) {
-        throw new Error('Please select an existing product.');
+        throw new Error('Please select an existing crop.');
       }
 
       const variety = await prepareVarietyForSave(singleVariety, selectedProduct.name, selectedProduct.image);
@@ -397,7 +397,7 @@ function AdminAddProduct() {
 
   const handleDeleteProduct = async () => {
     if (!selectedManageProduct) {
-      setErrorMsg('Please select a product to delete.');
+      setErrorMsg('Please select a crop to delete.');
       return;
     }
 
@@ -421,7 +421,7 @@ function AdminAddProduct() {
       }
       setSuccessMsg(`${selectedManageProduct.name} deleted successfully.`);
     } catch (error) {
-      setErrorMsg(error.message || 'Could not delete product.');
+      setErrorMsg(error.message || 'Could not delete crop.');
     } finally {
       setIsSaving(false);
     }
@@ -514,9 +514,9 @@ function AdminAddProduct() {
       const refreshed = await refreshProducts();
       setProducts(refreshed);
       setEditingProduct(null);
-      setSuccessMsg('Product updated successfully.');
+      setSuccessMsg('Crop updated successfully.');
     } catch (error) {
-      setErrorMsg(error.message || 'Could not update product.');
+      setErrorMsg(error.message || 'Could not update crop.');
     } finally {
       setIsSaving(false);
     }
@@ -571,7 +571,7 @@ function AdminAddProduct() {
             <form onSubmit={handleAddVariety} className="admin-form">
               <h3 className="section-title">Add Variety</h3>
               <div className="form-group">
-                <label>Product <span className="req">*</span></label>
+                <label>Crop <span className="req">*</span></label>
                 <select
                   value={selectedProductId}
                   onChange={(event) => {
@@ -582,7 +582,7 @@ function AdminAddProduct() {
                   }}
                   required
                 >
-                  <option value="" disabled hidden>Select product</option>
+                  <option value="" disabled hidden>Select crop</option>
                   {products.map((item) => (
                     <option key={item.id} value={item.id}>{item.name}</option>
                   ))}
@@ -612,14 +612,14 @@ function AdminAddProduct() {
 
           <div className="admin-add-product-box form-wide">
             <div className="admin-form">
-              <h3 className="section-title">Manage Products & Varieties</h3>
+              <h3 className="section-title">Manage Crops & Varieties</h3>
               <div className="form-group">
-                <label>Product</label>
+                <label>Crop</label>
                 <select
                   value={selectedManageProductId}
                   onChange={(event) => setSelectedManageProductId(event.target.value)}
                 >
-                  <option value="" disabled hidden>Select product to manage</option>
+                  <option value="" disabled hidden>Select crop to manage</option>
                   {products.map((item) => (
                     <option key={item.id} value={item.id}>{item.name}</option>
                   ))}
@@ -628,8 +628,8 @@ function AdminAddProduct() {
 
               {!selectedManageProduct && (
                 <div className="manage-empty-state">
-                  <strong>Select a product to manage</strong>
-                  <span>Update product details, edit varieties, or remove outdated entries from one clean workspace.</span>
+                  <strong>Select a crop to manage</strong>
+                  <span>Update crop details, edit varieties, or remove outdated entries from one clean workspace.</span>
                 </div>
               )}
 
@@ -651,7 +651,7 @@ function AdminAddProduct() {
                     </div>
                     <div className="manage-actions">
                       <button type="button" className="btn btn-secondary btn-sm" onClick={handleStartEditProduct} disabled={isSaving}>
-                        <Edit3 size={15} /> Edit Product
+                        <Edit3 size={15} /> Edit Crop
                       </button>
                       <button type="button" className="btn btn-danger btn-sm" onClick={handleDeleteProduct} disabled={isSaving}>
                         <Trash2 size={15} /> Delete
@@ -661,9 +661,9 @@ function AdminAddProduct() {
 
                   {editingProduct && (
                     <div className="edit-product-panel">
-                      <h4>Edit Product</h4>
+                      <h4>Edit Crop</h4>
                       <div className="form-group">
-                        <label>Product Name <span className="req">*</span></label>
+                        <label>Crop Name <span className="req">*</span></label>
                         <input type="text" value={editingProduct.name || ''} onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })} required />
                       </div>
 
@@ -682,7 +682,7 @@ function AdminAddProduct() {
                       <div className="form-group">
                         <label>Main Image</label>
                         <input type="file" accept="image/*" onChange={(event) => handleImageUpload(event, (image) => setEditingProduct({ ...editingProduct, image }))} style={{ border: 'none', padding: 0 }} />
-                        {editingProduct.image && <img src={editingProduct.image} alt="Product preview" className="admin-image-preview" />}
+                        {editingProduct.image && <img src={editingProduct.image} alt="Crop preview" className="admin-image-preview" />}
                       </div>
 
                       <div className="form-actions">
@@ -737,7 +737,7 @@ function AdminAddProduct() {
                       ))}
                     </div>
                   ) : (
-                    <p className="no-varieties-text">No varieties available for this product.</p>
+                    <p className="no-varieties-text">No varieties available for this crop.</p>
                   )}
                 </>
               )}

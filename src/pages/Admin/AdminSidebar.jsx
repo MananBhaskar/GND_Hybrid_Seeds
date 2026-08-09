@@ -38,7 +38,7 @@ function AdminSidebar() {
           className={({ isActive }) => isActive ? "admin-nav-item active" : "admin-nav-item"}
         >
           <PackagePlus size={20} />
-          Products & Varieties
+          Crops & Varieties
         </NavLink>
         <NavLink
           to="/admin/catalog"
