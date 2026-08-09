@@ -20,9 +20,8 @@ const maxVarietyImages = 10;
 
 const emptyProduct = {
   name: '',
-  category: '',
+  category: 'Crops',
   image: '',
-  features: [''],
 };
 
 const makeEmptyVariety = (cropName = '', image = '') => ({
@@ -310,20 +309,6 @@ function AdminAddProduct() {
     setProduct((currentProduct) => ({ ...currentProduct, [name]: value }));
   };
 
-  const updateFeature = (index, value) => {
-    const features = [...product.features];
-    features[index] = value;
-    setProduct({ ...product, features });
-  };
-
-  const addFeature = () => {
-    setProduct({ ...product, features: [...product.features, ''] });
-  };
-
-  const removeFeature = (index) => {
-    setProduct({ ...product, features: product.features.filter((_, itemIndex) => itemIndex !== index) });
-  };
-
   const normalizeVariety = (variety, fallbackCropName, fallbackImage) => ({
     ...variety,
     cropName: variety.cropName || fallbackCropName,
@@ -358,21 +343,21 @@ function AdminAddProduct() {
     setIsSaving(true);
 
     try {
-      if (!product.name || !product.category) {
-        throw new Error('Product name and category are required.');
+      if (!product.name) {
+        throw new Error('Crop name is required.');
       }
 
       const productImage = await uploadImage(product.image || '/seed_bag.png');
       const savedProduct = await createProduct({
         ...product,
         image: productImage,
-        features: cleanStringArray(product.features),
+        features: [],
         varietiesList: [],
       });
 
       setProducts((currentProducts) => [...currentProducts, { ...savedProduct, id: savedProduct.id || savedProduct._id }]);
       setProduct(emptyProduct);
-      setSuccessMsg('Product saved successfully. Add its varieties from Product Varieties below.');
+      setSuccessMsg('Crop saved successfully. Add its varieties below.');
     } catch (error) {
       setErrorMsg(error.message || 'Could not save product details.');
     } finally {
@@ -548,66 +533,35 @@ function AdminAddProduct() {
         )}
 
         <div className="admin-header">
-          <h1>Products & Varieties</h1>
-          <p>Add complete crop products or append new varieties to products that already exist.</p>
+          <h1>Crops & Varieties</h1>
+          <p>Add crops or append new varieties to crops that already exist.</p>
         </div>
 
         <div className="admin-product-grid">
           <div className="admin-add-product-box form-wide">
             <form onSubmit={handleSubmit} className="admin-form">
-              <h3 className="section-title">Add Product</h3>
+              <h3 className="section-title">Add Crop</h3>
               <div className="form-row">
                 <div className="form-group flex-1">
-                  <label>Product Name <span className="req">*</span></label>
+                  <label>Crop Name <span className="req">*</span></label>
                   <input type="text" name="name" value={product.name} onChange={handleProductChange} placeholder="e.g. Tomato" required />
-                </div>
-                <div className="form-group flex-1">
-                  <label>Category <span className="req">*</span></label>
-                  <select name="category" value={product.category} onChange={handleProductChange} required>
-                    <option value="" disabled hidden>Select Category</option>
-                    <option value="Vegetables">Vegetables</option>
-                    <option value="Cereals">Cereals</option>
-                    <option value="Pulses">Pulses</option>
-                    <option value="Oilseeds">Oilseeds</option>
-                    <option value="Other">Other</option>
-                  </select>
                 </div>
               </div>
 
               <div className="form-group">
-                <label>Product Main Image</label>
+                <label>Crop Main Image</label>
                 <input
                   type="file"
                   accept="image/*"
                   onChange={(event) => handleImageUpload(event, (image) => setProduct({ ...product, image }))}
                   style={{ border: 'none', padding: 0 }}
                 />
-                {product.image && <img src={product.image} alt="Product preview" className="admin-image-preview" />}
-              </div>
-
-              <div className="dynamic-array-section">
-                <div className="flex-between">
-                  <label>Product Highlights</label>
-                  <button type="button" className="text-btn" onClick={addFeature}>+ Add Highlight</button>
-                </div>
-                {product.features.map((feature, index) => (
-                  <div key={index} className="dynamic-row">
-                    <input
-                      type="text"
-                      value={feature}
-                      onChange={(event) => updateFeature(index, event.target.value)}
-                      placeholder="e.g. Suitable for open field cultivation"
-                    />
-                    <button type="button" className="icon-btn sm danger" onClick={() => removeFeature(index)}>
-                      <Trash2 size={16} />
-                    </button>
-                  </div>
-                ))}
+                {product.image && <img src={product.image} alt="Crop preview" className="admin-image-preview" />}
               </div>
 
               <div className="form-actions mt-4">
                 <button type="submit" className="btn btn-primary btn-large w-full" disabled={isSaving}>
-                  {isSaving ? 'Saving...' : 'Save Product'}
+                  {isSaving ? 'Saving...' : 'Save Crop'}
                 </button>
               </div>
             </form>

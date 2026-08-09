@@ -13,7 +13,7 @@ function Footer() {
           <p>Revolutionizing Indian agriculture<br />through world-class hybrid seed<br />technology and farmer-first solutions.</p>
           <div className="social-links">
             <a href="https://www.instagram.com/_gndhybridseeds_?igsh=MTRkbGRmZTZ5Mm96dA=="><Instagram size={20} /></a>
-            <a href="mailto:[gnd.hybrid.seeds@gmail.com]"><Mail size={20} /></a>
+            <a href="mailto:gnd.hybrid.seeds@gmail.com" aria-label="Email GND Hybrid Seeds"><Mail size={20} /></a>
           </div>
         </div>
 
@@ -40,7 +40,7 @@ function Footer() {
 
       <div className="footer-bottom">
         <p>&copy; 2026 GND Hybrid Seeds India. All rights reserved.</p>
-        <p>ISO 9001:2015 Certified &nbsp;&nbsp;|&nbsp;&nbsp; Made in India</p>
+        <p>Made in India</p>
       </div>
     </footer>
   );
