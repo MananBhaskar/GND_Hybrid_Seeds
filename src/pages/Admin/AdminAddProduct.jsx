@@ -17,6 +17,7 @@ import { productsData as fallbackProductsData } from '../../data/products';
 import './Admin.css';
 
 const maxVarietyImages = 10;
+const cropCategoryOptions = ['F1 hybrid', 'O.P', 'Supe Selection'];
 
 const emptyProduct = {
   name: '',
@@ -53,6 +54,7 @@ function VarietyEditor({
   onRemove,
   onImageChange,
   canRemove = true,
+  showCropName = true,
 }) {
   const updateArrayItem = (arrayName, index, value) => {
     const nextItems = [...variety[arrayName]];
@@ -108,15 +110,17 @@ function VarietyEditor({
             <option value="Super Selection">Super Selection</option>
           </select>
         </div>
-        <div className="form-group flex-1">
-          <label>Crop Name</label>
-          <input
-            type="text"
-            value={variety.cropName}
-            onChange={(event) => onChange({ ...variety, cropName: event.target.value })}
-            placeholder="Defaults to crop name"
-          />
-        </div>
+        {showCropName && (
+          <div className="form-group flex-1">
+            <label>Crop Name</label>
+            <input
+              type="text"
+              value={variety.cropName}
+              onChange={(event) => onChange({ ...variety, cropName: event.target.value })}
+              placeholder="Defaults to crop name"
+            />
+          </div>
+        )}
       </div>
 
       <div className="form-group">
@@ -599,6 +603,7 @@ function AdminAddProduct() {
                     handleImageUpload(event, (image) => setSingleVariety({ ...singleVariety, images: [...(singleVariety.images || []), image] }))
                   }
                   canRemove={false}
+                  showCropName={false}
                 />
               )}
 
@@ -671,11 +676,9 @@ function AdminAddProduct() {
                         <label>Category</label>
                         <select value={editingProduct.category || ''} onChange={(e) => setEditingProduct({ ...editingProduct, category: e.target.value })}>
                           <option value="" disabled hidden>Select Category</option>
-                          <option value="Vegetables">Vegetables</option>
-                          <option value="Cereals">Cereals</option>
-                          <option value="Pulses">Pulses</option>
-                          <option value="Oilseeds">Oilseeds</option>
-                          <option value="Other">Other</option>
+                          {cropCategoryOptions.map((category) => (
+                            <option key={category} value={category}>{category}</option>
+                          ))}
                         </select>
                       </div>
 

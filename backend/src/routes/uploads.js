@@ -11,6 +11,19 @@ const allowedImageTypes = new Map([
   ["image/webp", "webp"],
 ]);
 
+const blobImageFolder = process.env.BLOB_IMAGE_FOLDER || "gnd-hybrid-seeds/images";
+
+const uploadImageToBlob = async ({ buffer, filename, contentType }) => {
+  const { put } = await import("@vercel/blob");
+  const pathname = `${blobImageFolder}/${filename}`;
+
+  return put(pathname, buffer, {
+    access: "public",
+    contentType,
+    addRandomSuffix: true,
+  });
+};
+
 router.post("/image", adminAuth, async (req, res, next) => {
   try {
     const { image } = req.body;
@@ -31,8 +44,19 @@ router.post("/image", adminAuth, async (req, res, next) => {
       });
     }
 
-    const extension = allowedImageTypes.get(match[1]);
+    const contentType = match[1];
+    const extension = allowedImageTypes.get(contentType);
     const filename = `${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
+
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
+      const blob = await uploadImageToBlob({ buffer, filename, contentType });
+
+      return res.status(201).json({
+        success: true,
+        url: blob.url,
+      });
+    }
+
     const uploadDir = path.join(__dirname, "..", "..", "uploads");
     const uploadPath = path.join(uploadDir, filename);
 
