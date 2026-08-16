@@ -32,7 +32,8 @@ const featuredCropNames = ['Cauliflower', 'Watermelon', 'Radish', 'Bhindi', 'Tom
 
 const getFeaturedCrops = (products) => featuredCropNames
   .map((cropName) => products.find((product) => product.name?.trim().toLowerCase() === cropName.toLowerCase()))
-  .filter(Boolean);
+  .filter(Boolean)
+  .sort((firstProduct, secondProduct) => firstProduct.name.localeCompare(secondProduct.name));
 
 function Home() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);

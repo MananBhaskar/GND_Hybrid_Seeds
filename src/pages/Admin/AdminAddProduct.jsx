@@ -99,12 +99,13 @@ function VarietyEditor({
           />
         </div>
         <div className="form-group flex-1">
-          <label>Type of Seed</label>
+          <label>Type of Variety <span className="req">*</span></label>
           <select
             value={(variety.type || '').trim()}
             onChange={(event) => onChange({ ...variety, type: event.target.value })}
+            required
           >
-            <option value="">Select type</option>
+            <option value="">Select type of variety</option>
             <option value="O.P">O.P</option>
             <option value="F1 Hybrid">F1 Hybrid</option>
             <option value="Super Selection">Super Selection</option>

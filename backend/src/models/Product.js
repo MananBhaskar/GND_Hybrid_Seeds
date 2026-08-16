@@ -31,6 +31,7 @@ const varietySchema = new mongoose.Schema(
     },
     type: {
       type: String,
+      required: [true, "Type of variety is required"],
       trim: true,
       maxlength: 80,
     },
