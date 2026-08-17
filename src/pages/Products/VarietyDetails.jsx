@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { productsData as fallbackProductsData } from '../../data/products';
 import { fetchProducts } from '../../services/productService';
 import { productUrl, toUrlSlug } from '../../utils/catalogUrl';
 import { ArrowLeft, CheckCircle } from 'lucide-react';
@@ -10,7 +9,8 @@ function VarietyDetails() {
   const { id, varietyId, productSlug, varietySlug } = useParams();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('benefits'); // 'benefits', 'technical', 'physical'
-  const [products, setProducts] = useState(fallbackProductsData);
+  // Avoid briefly showing hardcoded variety data while the saved catalogue loads.
+  const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
   const product = productSlug

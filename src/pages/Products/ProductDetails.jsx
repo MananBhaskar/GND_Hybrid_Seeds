@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { productsData as fallbackProductsData } from '../../data/products';
 import { fetchProducts } from '../../services/productService';
 import { toUrlSlug, varietyUrl } from '../../utils/catalogUrl';
 import { ArrowLeft } from 'lucide-react';
@@ -9,7 +8,9 @@ import './ProductDetails.css';
 function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [products, setProducts] = useState(fallbackProductsData);
+  // Wait for the merged catalogue so edited varieties never flash back to
+  // their hardcoded versions before the API response arrives.
+  const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const product = products.find((item) => String(item.id) === String(id) || toUrlSlug(item.name) === id);
 

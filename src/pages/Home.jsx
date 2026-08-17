@@ -29,7 +29,7 @@ const testimonials = [
   },
 ];
 
-const featuredCropNames = ['Cauliflower', 'Watermelon', 'Radish', 'Bhindi', 'Tomato', 'Cucumber'];
+const featuredCropNames = ['Cauliflower', 'Water melon', 'Radish', 'Bhindi', 'Tomato', 'Cucumber'];
 
 const getFeaturedCrops = (products) => featuredCropNames
   .map((cropName) => products.find((product) => product.name?.trim().toLowerCase() === cropName.toLowerCase()))
