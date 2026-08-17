@@ -9,21 +9,21 @@ const testimonials = [
     id: 1,
     name: 'Kulwinder Singh',
     location: 'Punjab',
-    text: 'The GND Pro-Yield Maize variety has transformed my farm. The yield was incredible and the plants were highly disease-resistant.',
+    text: 'The GND  Summerdeep variety has transformed my farm. The yield was incredible and the plants were highly disease-resistant.',
     avatar: '/default-avatar.svg',
   },
   {
     id: 2,
     name: 'Sukhbir Singh',
     location: 'Punjab',
-    text: "I've been using GND Seeds for the past 3 years. The Super Gold Tomato gave us double the yield compared to local varieties.",
+    text: "I've been using GND Seeds for the past 3 years. The Tomato gave us double the yield compared to local varieties.",
     avatar: '/default-avatar.svg',
   },
   {
     id: 3,
     name: 'Amrit Rathor',
     location: 'Maharashtra',
-    text: 'Excellent germination rates! The Emerald Chili seeds provided consistent growth and a fantastic harvest.',
+    text: 'Excellent germination rates! The Chili seeds provided consistent growth and a fantastic harvest.',
     avatar: '/default-avatar.svg',
   },
 ];
@@ -150,7 +150,7 @@ function Home() {
                     <img src={product.image} alt={product.name} className="product-img" />
                   </div>
                   <h4>{product.name}</h4>
-                  <Link to={`/products/${product.id}`} className="btn btn-primary full-width">View More</Link>
+                  <Link to={`/p/${product.id}`} className="btn btn-primary full-width">View More</Link>
                 </div>
               ))}
             </div>

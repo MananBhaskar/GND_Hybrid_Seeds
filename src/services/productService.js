@@ -19,7 +19,7 @@ const resolveImageUrl = (image) => {
 const normalizeProduct = (product) => ({
   ...product,
   id: product.id || product._id,
-  image: product.image || '/seed_bag.png',
+  image: Object.prototype.hasOwnProperty.call(product, 'image') ? product.image : '/seed_bag.png',
   varietiesList: product.varietiesList || [],
 });
 
@@ -62,6 +62,14 @@ export const mergeProducts = (customProducts = []) => {
     if (product.isDeleted) {
       productsById.delete(String(product.baseProductId));
       return;
+    }
+
+    // Product extensions store edits to built-in crops, which otherwise only
+    // exist in the frontend catalog.
+    baseProduct.name = product.name || baseProduct.name;
+    baseProduct.category = product.category || baseProduct.category;
+    if (Object.prototype.hasOwnProperty.call(product, 'image')) {
+      baseProduct.image = product.image;
     }
 
     const deletedVarietyIds = new Set((product.deletedVarietyIds || []).map(String));

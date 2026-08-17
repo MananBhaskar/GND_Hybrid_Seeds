@@ -84,7 +84,7 @@ function ProductDetails() {
               </div>
               <h4>{variety.name}</h4>
 
-              <Link to={`/products/${product.id}/variety/${variety.varietyId}`} className="btn btn-primary full-width">View More</Link>
+              <Link to={`/v/${variety.varietyId}`} className="btn btn-primary full-width">View More</Link>
             </div>
           ))}
         </div>

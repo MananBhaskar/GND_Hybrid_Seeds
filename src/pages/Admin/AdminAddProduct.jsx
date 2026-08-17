@@ -317,8 +317,10 @@ function AdminAddProduct() {
   const normalizeVariety = (variety, fallbackCropName, fallbackImage) => ({
     ...variety,
     cropName: variety.cropName || fallbackCropName,
-    images: Array.isArray(variety.images) && variety.images.length ? variety.images : (variety.image ? [variety.image] : (fallbackImage ? [fallbackImage] : [])),
-    image: Array.isArray(variety.images) && variety.images.length ? variety.images[0] : (variety.image || fallbackImage || '/seed_bag.png'),
+    // An explicit empty images array means the admin removed every image.
+    // Only legacy records without an images array inherit a fallback image.
+    images: Array.isArray(variety.images) ? variety.images : (variety.image ? [variety.image] : (fallbackImage ? [fallbackImage] : [])),
+    image: Array.isArray(variety.images) ? (variety.images[0] || '') : (variety.image || fallbackImage || '/seed_bag.png'),
     benefits: cleanStringArray(variety.benefits),
     Parameters: cleanDetailArray(variety.Parameters),
     ObservableTraits: cleanDetailArray(variety.ObservableTraits),
@@ -337,7 +339,7 @@ function AdminAddProduct() {
     return {
       ...normalizedVariety,
       images: images.slice(0, maxVarietyImages),
-      image: images[0] || normalizedVariety.image,
+      image: images[0] || '',
     };
   };
 
@@ -686,7 +688,21 @@ function AdminAddProduct() {
                       <div className="form-group">
                         <label>Main Image</label>
                         <input type="file" accept="image/*" onChange={(event) => handleImageUpload(event, (image) => setEditingProduct({ ...editingProduct, image }))} style={{ border: 'none', padding: 0 }} />
-                        {editingProduct.image && <img src={editingProduct.image} alt="Crop preview" className="admin-image-preview" />}
+                        {editingProduct.image && (
+                          <div className="admin-image-item crop-image-item">
+                            <img src={editingProduct.image} alt="Crop preview" className="admin-image-preview" />
+                            <button
+                              type="button"
+                              className="icon-btn sm danger"
+                              onClick={() => setEditingProduct({ ...editingProduct, image: '' })}
+                              disabled={isSaving}
+                              aria-label="Remove crop image"
+                              title="Remove crop image"
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
+                        )}
                       </div>
 
                       <div className="form-actions">

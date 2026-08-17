@@ -21,7 +21,8 @@ const cleanDetailItems = (items = []) =>
     .filter((item) => item.label || item.value);
 
 const makeVariety = (variety, fallbackCropName, fallbackImage) => {
-  const images = Array.isArray(variety.images) && variety.images.length
+  const hasImagesField = Array.isArray(variety.images);
+  const images = hasImagesField
     ? variety.images
     : (variety.image ? [variety.image] : (fallbackImage ? [fallbackImage] : []));
 
@@ -34,7 +35,7 @@ const makeVariety = (variety, fallbackCropName, fallbackImage) => {
     cropName: variety.cropName || fallbackCropName,
     // legacy single `image` kept for compatibility; `images` is primary
     images: normalizedImages,
-    image: normalizedImages[0] || variety.image || fallbackImage || "/seed_bag.png",
+    image: normalizedImages[0] || (hasImagesField ? "" : (variety.image || fallbackImage || "/seed_bag.png")),
     benefits: cleanStringArray(variety.benefits),
     Parameters: cleanDetailItems(variety.Parameters),
     ObservableTraits: cleanDetailItems(variety.ObservableTraits),
@@ -45,12 +46,13 @@ const makeVariety = (variety, fallbackCropName, fallbackImage) => {
 router.put("/:productId", adminAuth, asyncHandler(async (req, res) => {
   const { productId } = req.params;
   const { name, category, image, features } = req.body;
+  const hasImage = Object.prototype.hasOwnProperty.call(req.body, 'image');
 
   if (mongoose.Types.ObjectId.isValid(productId)) {
     const updated = await Product.findByIdAndUpdate(productId, {
       ...(name ? { name } : {}),
       ...(category ? { category } : {}),
-      ...(image ? { image } : {}),
+      ...(hasImage ? { image } : {}),
       ...(features ? { features: cleanStringArray(features) } : {}),
     }, { new: true, runValidators: true });
 
@@ -58,6 +60,13 @@ router.put("/:productId", adminAuth, asyncHandler(async (req, res) => {
   }
 
   // update extension product (baseProductId)
+  const extensionUpdates = {
+    isDeleted: false,
+    ...(name ? { name } : {}),
+    ...(category ? { category } : {}),
+    ...(hasImage ? { image } : {}),
+    ...(features ? { features: cleanStringArray(features) } : {}),
+  };
   const updatedExt = await Product.findOneAndUpdate(
     { baseProductId: String(productId) },
     {
@@ -67,10 +76,7 @@ router.put("/:productId", adminAuth, asyncHandler(async (req, res) => {
         image: image || '/seed_bag.png',
         category: category || 'Existing Product',
       },
-      $set: {
-        isDeleted: false,
-      },
-      ...(features ? { $set: { features: cleanStringArray(features) } } : {}),
+      $set: extensionUpdates,
     },
     { new: true, upsert: true, runValidators: true }
   );

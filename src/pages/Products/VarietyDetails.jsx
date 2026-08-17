@@ -12,7 +12,9 @@ function VarietyDetails() {
   const [products, setProducts] = useState(fallbackProductsData);
   const [isLoading, setIsLoading] = useState(true);
 
-  const product = products.find(p => String(p.id) === String(id));
+  const product = id
+    ? products.find((item) => String(item.id) === String(id))
+    : products.find((item) => item.varietiesList?.some((itemVariety) => String(itemVariety.varietyId) === String(varietyId)));
   const variety = product?.varietiesList?.find(v => v.varietyId === varietyId);
   const mainImg = variety?.image || product?.image || '/seed_bag.png';
   const images = Array.isArray(variety?.images) && variety.images.length ? variety.images : [mainImg];
@@ -25,14 +27,14 @@ function VarietyDetails() {
       return;
     }
 
-    navigate(`/products/${id}`, { replace: true });
+    navigate(product ? `/p/${product.id}` : '/products', { replace: true });
   };
 
   useEffect(() => {
     if (images.length > 1) {
       const interval = setInterval(() => {
         setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
-      }, 3000);
+      }, 8000);
       return () => clearInterval(interval);
     }
   }, [images.length]);
@@ -72,7 +74,7 @@ function VarietyDetails() {
     return (
       <div className="product-not-found">
         <h2>Variety Not Found</h2>
-        <Link to={`/products/${id}`} className="btn btn-primary">Back to Product</Link>
+        <Link to={product ? `/p/${product.id}` : '/products'} className="btn btn-primary">Back to Products</Link>
       </div>
     );
   }

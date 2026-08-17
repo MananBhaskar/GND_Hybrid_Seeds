@@ -38,8 +38,10 @@ function Products() {
         </div>
 
         <div className="product-grid">
-          {products.map(product => (
-            <Link key={product.id} to={`/products/${product.id}`} className="product-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+          {[...products]
+            .sort((first, second) => (first.name || '').localeCompare(second.name || '', undefined, { sensitivity: 'base' }))
+            .map((product) => (
+            <Link key={product.id} to={`/p/${product.id}`} className="product-card" style={{ textDecoration: 'none', color: 'inherit' }}>
               <div className="product-image-wrap">
                 <img src={product.image} alt={product.name} className="product-img" />
               </div>
@@ -51,7 +53,7 @@ function Products() {
               </p>
               <div className="btn btn-primary full-width">View More</div>
             </Link>
-          ))}
+            ))}
         </div>
       </section>
     </div>
