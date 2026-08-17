@@ -25,6 +25,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/products/:productSlug/:varietySlug" element={<VarietyDetails />} />
           <Route path="/p/:id" element={<ProductDetails />} />
           <Route path="/v/:varietyId" element={<VarietyDetails />} />
           {/* Keep the original URLs available for previously shared links. */}

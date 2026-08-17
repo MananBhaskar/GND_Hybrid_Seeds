@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { productsData as fallbackProductsData } from '../../data/products';
 import { fetchProducts } from '../../services/productService';
+import { toUrlSlug, varietyUrl } from '../../utils/catalogUrl';
 import { ArrowLeft } from 'lucide-react';
 import './ProductDetails.css';
 
@@ -10,7 +11,7 @@ function ProductDetails() {
   const navigate = useNavigate();
   const [products, setProducts] = useState(fallbackProductsData);
   const [isLoading, setIsLoading] = useState(true);
-  const product = products.find(p => String(p.id) === String(id));
+  const product = products.find((item) => String(item.id) === String(id) || toUrlSlug(item.name) === id);
 
   const goBack = () => {
     if (window.history.length > 1) {
@@ -84,7 +85,7 @@ function ProductDetails() {
               </div>
               <h4>{variety.name}</h4>
 
-              <Link to={`/v/${variety.varietyId}`} className="btn btn-primary full-width">View More</Link>
+              <Link to={varietyUrl(product, variety)} className="btn btn-primary full-width">View More</Link>
             </div>
           ))}
         </div>

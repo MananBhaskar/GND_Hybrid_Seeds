@@ -2,20 +2,25 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { productsData as fallbackProductsData } from '../../data/products';
 import { fetchProducts } from '../../services/productService';
+import { productUrl, toUrlSlug } from '../../utils/catalogUrl';
 import { ArrowLeft, CheckCircle } from 'lucide-react';
 import './VarietyDetails.css';
 
 function VarietyDetails() {
-  const { id, varietyId } = useParams();
+  const { id, varietyId, productSlug, varietySlug } = useParams();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('benefits'); // 'benefits', 'technical', 'physical'
   const [products, setProducts] = useState(fallbackProductsData);
   const [isLoading, setIsLoading] = useState(true);
 
-  const product = id
+  const product = productSlug
+    ? products.find((item) => toUrlSlug(item.name) === productSlug)
+    : id
     ? products.find((item) => String(item.id) === String(id))
     : products.find((item) => item.varietiesList?.some((itemVariety) => String(itemVariety.varietyId) === String(varietyId)));
-  const variety = product?.varietiesList?.find(v => v.varietyId === varietyId);
+  const variety = product?.varietiesList?.find((item) => (
+    varietySlug ? toUrlSlug(item.name) === varietySlug : String(item.varietyId) === String(varietyId)
+  ));
   const mainImg = variety?.image || product?.image || '/seed_bag.png';
   const images = Array.isArray(variety?.images) && variety.images.length ? variety.images : [mainImg];
 
@@ -27,7 +32,7 @@ function VarietyDetails() {
       return;
     }
 
-    navigate(product ? `/p/${product.id}` : '/products', { replace: true });
+    navigate(product ? productUrl(product) : '/products', { replace: true });
   };
 
   useEffect(() => {
@@ -74,7 +79,7 @@ function VarietyDetails() {
     return (
       <div className="product-not-found">
         <h2>Variety Not Found</h2>
-        <Link to={product ? `/p/${product.id}` : '/products'} className="btn btn-primary">Back to Products</Link>
+        <Link to={product ? productUrl(product) : '/products'} className="btn btn-primary">Back to Products</Link>
       </div>
     );
   }

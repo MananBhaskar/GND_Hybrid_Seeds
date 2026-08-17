@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { productsData as fallbackProductsData } from '../../data/products';
 import { fetchProducts } from '../../services/productService';
+import { productUrl } from '../../utils/catalogUrl';
 import './Products.css';
 
 function Products() {
@@ -41,7 +42,7 @@ function Products() {
           {[...products]
             .sort((first, second) => (first.name || '').localeCompare(second.name || '', undefined, { sensitivity: 'base' }))
             .map((product) => (
-            <Link key={product.id} to={`/p/${product.id}`} className="product-card" style={{ textDecoration: 'none', color: 'inherit' }}>
+            <Link key={product.id} to={productUrl(product)} className="product-card" style={{ textDecoration: 'none', color: 'inherit' }}>
               <div className="product-image-wrap">
                 <img src={product.image} alt={product.name} className="product-img" />
               </div>

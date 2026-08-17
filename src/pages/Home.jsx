@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Quote, ShieldCheck, Star, Sprout, ThumbsUp } from 'lucide-react';
 import { productsData as fallbackProductsData } from '../data/products';
 import { fetchProducts } from '../services/productService';
+import { productUrl } from '../utils/catalogUrl';
 
 const testimonials = [
   {
@@ -150,7 +151,7 @@ function Home() {
                     <img src={product.image} alt={product.name} className="product-img" />
                   </div>
                   <h4>{product.name}</h4>
-                  <Link to={`/p/${product.id}`} className="btn btn-primary full-width">View More</Link>
+                  <Link to={productUrl(product)} className="btn btn-primary full-width">View More</Link>
                 </div>
               ))}
             </div>
