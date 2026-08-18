@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Quote, ShieldCheck, Star, Sprout, ThumbsUp } from 'lucide-react';
-import { productsData as fallbackProductsData } from '../data/products';
 import { fetchProducts } from '../services/productService';
 import { productUrl } from '../utils/catalogUrl';
 
@@ -40,7 +39,9 @@ function Home() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [fade, setFade] = useState(true);
   const [carouselIndex, setCarouselIndex] = useState(0);
-  const [flagshipProducts, setFlagshipProducts] = useState(() => getFeaturedCrops(fallbackProductsData));
+  // Do not render the bundled catalogue while the saved catalogue is loading.
+  const [flagshipProducts, setFlagshipProducts] = useState([]);
+  const [isProductsLoading, setIsProductsLoading] = useState(true);
 
   const [itemsPerPage, setItemsPerPage] = useState(3);
   const maxIndex = Math.max(0, flagshipProducts.length - itemsPerPage);
@@ -66,6 +67,11 @@ function Home() {
       })
       .catch((error) => {
         console.error(error);
+      })
+      .finally(() => {
+        if (isMounted) {
+          setIsProductsLoading(false);
+        }
       });
 
     return () => {
@@ -128,8 +134,14 @@ function Home() {
           <p>Discover high-performance seeds designed for superior yield, strong resistance, and healthy crop growth, ideal for both traditional and modern farming practices.</p>
         </div>
 
-        <div className="product-carousel">
-          <button type="button" className="carousel-btn left" onClick={prevSlide} aria-label="Previous products">{'<'}</button>
+        {isProductsLoading ? (
+          <div className="product-carousel" aria-live="polite">
+            <p>Loading seed varieties...</p>
+          </div>
+        ) : (
+          <>
+            <div className="product-carousel">
+              <button type="button" className="carousel-btn left" onClick={prevSlide} aria-label="Previous products">{'<'}</button>
 
           <div className="carousel-viewport">
             <div
@@ -157,17 +169,19 @@ function Home() {
             </div>
           </div>
 
-          <button type="button" className="carousel-btn right" onClick={nextSlide} aria-label="Next products">{'>'}</button>
-        </div>
-        <div className="carousel-dots">
-          {[...Array(maxIndex + 1)].map((_, idx) => (
-            <span
-              key={idx}
-              className={`dot ${idx === carouselIndex ? 'active' : ''}`}
-              onClick={() => setCarouselIndex(idx)}
-            />
-          ))}
-        </div>
+              <button type="button" className="carousel-btn right" onClick={nextSlide} aria-label="Next products">{'>'}</button>
+            </div>
+            <div className="carousel-dots">
+              {[...Array(maxIndex + 1)].map((_, idx) => (
+                <span
+                  key={idx}
+                  className={`dot ${idx === carouselIndex ? 'active' : ''}`}
+                  onClick={() => setCarouselIndex(idx)}
+                />
+              ))}
+            </div>
+          </>
+        )}
       </section>
 
       <section className="section engineered-success">

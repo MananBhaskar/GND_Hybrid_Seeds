@@ -98,10 +98,15 @@ router.get("/download", asyncHandler(async (req, res) => {
   const catalog = await getLatestCatalog();
 
   if (!catalog) {
-    return res.status(404).json({
-      success: false,
-      message: "Catalog is not available yet.",
-    });
+    try {
+      await fs.access(staticCatalogPath);
+      return res.download(staticCatalogPath, "GND-Hybrid-Seeds-Catalog.pdf");
+    } catch {
+      return res.status(404).json({
+        success: false,
+        message: "Catalog is not available yet.",
+      });
+    }
   }
 
   if (catalog.storage === "cloudinary" && catalog.url) {

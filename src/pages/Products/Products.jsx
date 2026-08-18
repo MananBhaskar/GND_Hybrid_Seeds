@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { productsData as fallbackProductsData } from '../../data/products';
 import { fetchProducts } from '../../services/productService';
 import { productUrl } from '../../utils/catalogUrl';
 import './Products.css';
 
 function Products() {
-  const [products, setProducts] = useState(fallbackProductsData);
+  // Wait for the saved catalogue instead of flashing the bundled crop data.
+  const [products, setProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let isMounted = true;
@@ -19,6 +20,11 @@ function Products() {
       })
       .catch((error) => {
         console.error(error);
+      })
+      .finally(() => {
+        if (isMounted) {
+          setIsLoading(false);
+        }
       });
 
     return () => {
@@ -38,8 +44,13 @@ function Products() {
           <p>Browse through our collection to find the perfect match for your farm.<br />Each variety is engineered for success in Indian climates.</p>
         </div>
 
-        <div className="product-grid">
-          {[...products]
+        {isLoading ? (
+          <div className="product-grid" aria-live="polite">
+            <p>Loading seed collection...</p>
+          </div>
+        ) : (
+          <div className="product-grid">
+            {[...products]
             .sort((first, second) => (first.name || '').localeCompare(second.name || '', undefined, { sensitivity: 'base' }))
             .map((product) => (
             <Link key={product.id} to={productUrl(product)} className="product-card" style={{ textDecoration: 'none', color: 'inherit' }}>
@@ -55,7 +66,8 @@ function Products() {
               <div className="btn btn-primary full-width">View More</div>
             </Link>
             ))}
-        </div>
+          </div>
+        )}
       </section>
     </div>
   );

@@ -57,6 +57,15 @@ router.post("/image", adminAuth, async (req, res, next) => {
       });
     }
 
+    // Serverless filesystems are temporary. Returning a local URL in
+    // production would make an uploaded crop image disappear after a restart.
+    if (process.env.NODE_ENV === "production") {
+      return res.status(503).json({
+        success: false,
+        message: "Image storage is not configured. Set BLOB_READ_WRITE_TOKEN before uploading images.",
+      });
+    }
+
     const uploadDir = path.join(__dirname, "..", "..", "uploads");
     const uploadPath = path.join(uploadDir, filename);
 
