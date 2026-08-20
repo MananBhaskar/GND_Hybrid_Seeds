@@ -20,6 +20,16 @@ const cleanDetailItems = (items = []) =>
     }))
     .filter((item) => item.label || item.value);
 
+const safeText = (value, fallback = "Untitled Crop") => {
+  const text = String(value ?? "").trim();
+  return text || fallback;
+};
+
+const safeImage = (value, fallback = "/no-image.svg") => {
+  const image = String(value ?? "").trim();
+  return image || fallback;
+};
+
 const makeVariety = (variety, fallbackCropName, fallbackImage) => {
   const hasImagesField = Array.isArray(variety.images);
   const images = hasImagesField
@@ -35,7 +45,7 @@ const makeVariety = (variety, fallbackCropName, fallbackImage) => {
     cropName: variety.cropName || fallbackCropName,
     // legacy single `image` kept for compatibility; `images` is primary
     images: normalizedImages,
-    image: normalizedImages[0] || (hasImagesField ? "" : (variety.image || fallbackImage || "/seed_bag.png")),
+    image: normalizedImages[0] || (hasImagesField ? "" : (variety.image || fallbackImage || "/no-image.svg")),
     benefits: cleanStringArray(variety.benefits),
     Parameters: cleanDetailItems(variety.Parameters),
     ObservableTraits: cleanDetailItems(variety.ObservableTraits),
@@ -62,9 +72,9 @@ router.put("/:productId", adminAuth, asyncHandler(async (req, res) => {
   // update extension product (baseProductId)
   const extensionUpdates = {
     isDeleted: false,
-    ...(name ? { name } : {}),
-    ...(category ? { category } : {}),
-    ...(hasImage ? { image } : {}),
+    ...(name ? { name: safeText(name, 'Untitled Crop') } : {}),
+    ...(category ? { category: safeText(category, 'Crops') } : {}),
+    ...(hasImage ? { image: safeImage(image, '/no-image.svg') } : {}),
     ...(features ? { features: cleanStringArray(features) } : {}),
   };
   const updatedExt = await Product.findOneAndUpdate(
@@ -72,9 +82,9 @@ router.put("/:productId", adminAuth, asyncHandler(async (req, res) => {
     {
       $setOnInsert: {
         baseProductId: String(productId),
-        name: name || 'Existing Product',
-        image: image || '/seed_bag.png',
-        category: category || 'Existing Product',
+        name: safeText(name, 'Untitled Crop'),
+        image: safeImage(image, '/no-image.svg'),
+        category: safeText(category, 'Crops'),
       },
       $set: extensionUpdates,
     },
@@ -142,9 +152,9 @@ router.put('/:productId/varieties/:varietyId', adminAuth, asyncHandler(async (re
       {
         $setOnInsert: {
           baseProductId: String(productId),
-          name: productName || variety.cropName || 'Existing Product',
-          image: productImage || '/seed_bag.png',
-          category: 'Existing Product',
+          name: safeText(productName || variety.cropName, 'Untitled Crop'),
+          image: safeImage(productImage, '/no-image.svg'),
+          category: 'Crops',
         },
         $set: { isDeleted: false },
         $push: { varietiesList: prepared },
@@ -169,14 +179,27 @@ router.get("/", asyncHandler(async (req, res) => {
 
 router.post("/", adminAuth, asyncHandler(async (req, res) => {
   const { name, category, image, features = [], varietiesList = [] } = req.body;
-  const productImage = image || "/seed_bag.png";
+  const productName = safeText(name, 'Untitled Crop');
+  const productImage = safeImage(image, "/no-image.svg");
+
+  const duplicate = await Product.findOne({
+    name: { $regex: `^${productName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, $options: 'i' },
+    isDeleted: false,
+  });
+
+  if (duplicate) {
+    return res.status(409).json({
+      success: false,
+      message: `A crop named "${productName}" already exists. Rename it or select the existing crop to add varieties.`,
+    });
+  }
 
   const product = await Product.create({
-    name,
-    category,
+    name: productName,
+    category: safeText(category, 'Crops'),
     image: productImage,
     features: cleanStringArray(features),
-    varietiesList: varietiesList.map((variety) => makeVariety(variety, name, productImage)),
+    varietiesList: varietiesList.map((variety) => makeVariety(variety, productName, productImage)),
   });
 
   res.status(201).json({
@@ -216,15 +239,15 @@ router.post("/:productId/varieties", adminAuth, asyncHandler(async (req, res) =>
     {
       $setOnInsert: {
         baseProductId: String(productId),
-        name: productName || variety.cropName || "Existing Product",
-        image: productImage || "/seed_bag.png",
-        category: "Existing Product",
+        name: safeText(productName || variety.cropName, "Untitled Crop"),
+        image: safeImage(productImage, "/no-image.svg"),
+        category: "Crops",
       },
       $set: {
         isDeleted: false,
       },
       $push: {
-        varietiesList: makeVariety(variety, productName || variety.cropName, productImage),
+        varietiesList: makeVariety(variety, safeText(productName || variety.cropName, "Untitled Crop"), safeImage(productImage, "/no-image.svg")),
       },
     },
     { new: true, upsert: true, runValidators: true }
@@ -251,8 +274,8 @@ router.delete("/:productId", adminAuth, asyncHandler(async (req, res) => {
         $setOnInsert: {
           baseProductId: String(productId),
           name: "Deleted Product",
-          image: "/seed_bag.png",
-          category: "Existing Product",
+          image: "/no-image.svg",
+          category: "Crops",
         },
         $set: {
           isDeleted: true,
@@ -288,9 +311,9 @@ router.delete("/:productId/varieties/:varietyId", adminAuth, asyncHandler(async 
     {
       $setOnInsert: {
         baseProductId: String(productId),
-        name: "Existing Product",
-        image: "/seed_bag.png",
-        category: "Existing Product",
+        name: "Deleted Product",
+        image: "/no-image.svg",
+        category: "Crops",
       },
       $pull: {
         varietiesList: { varietyId },

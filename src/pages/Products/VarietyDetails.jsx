@@ -21,7 +21,7 @@ function VarietyDetails() {
   const variety = product?.varietiesList?.find((item) => (
     varietySlug ? toUrlSlug(item.name) === varietySlug : String(item.varietyId) === String(varietyId)
   ));
-  const mainImg = variety?.image || product?.image || '/seed_bag.png';
+  const mainImg = variety?.image || product?.image || '/no-image.svg';
   const images = Array.isArray(variety?.images) && variety.images.length ? variety.images : [mainImg];
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);

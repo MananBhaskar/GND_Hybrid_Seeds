@@ -320,7 +320,7 @@ function AdminAddProduct() {
     // An explicit empty images array means the admin removed every image.
     // Only legacy records without an images array inherit a fallback image.
     images: Array.isArray(variety.images) ? variety.images : (variety.image ? [variety.image] : (fallbackImage ? [fallbackImage] : [])),
-    image: Array.isArray(variety.images) ? (variety.images[0] || '') : (variety.image || fallbackImage || '/seed_bag.png'),
+    image: Array.isArray(variety.images) ? (variety.images[0] || '') : (variety.image || fallbackImage || '/no-image.svg'),
     benefits: cleanStringArray(variety.benefits),
     Parameters: cleanDetailArray(variety.Parameters),
     ObservableTraits: cleanDetailArray(variety.ObservableTraits),
@@ -350,13 +350,20 @@ function AdminAddProduct() {
     setIsSaving(true);
 
     try {
-      if (!product.name) {
+      const cleanProductName = String(product.name || '').trim();
+      if (!cleanProductName) {
         throw new Error('Crop name is required.');
       }
 
-      const productImage = await uploadImage(product.image || '/seed_bag.png');
+      const duplicateName = products.some((item) => String(item.name || '').trim().toLowerCase() === cleanProductName.toLowerCase());
+      if (duplicateName) {
+        throw new Error(`A crop named "${cleanProductName}" already exists. Rename it or select the existing crop to add varieties.`);
+      }
+
+      const productImage = await uploadImage(product.image || '/no-image.svg');
       const savedProduct = await createProduct({
         ...product,
+        name: cleanProductName,
         image: productImage,
         features: [],
         varietiesList: [],
@@ -646,7 +653,7 @@ function AdminAddProduct() {
                   <div className="manage-product-header">
                     <div className="manage-product-summary">
                       <img
-                        src={selectedManageProduct.image || '/seed_bag.png'}
+                        src={selectedManageProduct.image || '/no-image.svg'}
                         alt={selectedManageProduct.name}
                         className="manage-product-thumb"
                       />

@@ -19,7 +19,7 @@ const resolveImageUrl = (image) => {
 const normalizeProduct = (product) => ({
   ...product,
   id: product.id || product._id,
-  image: Object.prototype.hasOwnProperty.call(product, 'image') ? product.image : '/seed_bag.png',
+  image: Object.prototype.hasOwnProperty.call(product, 'image') ? product.image : '/no-image.svg',
   varietiesList: product.varietiesList || [],
 });
 
@@ -36,7 +36,21 @@ export const mergeProducts = (customProducts = []) => {
     ])
   );
 
-  const normalizedProducts = [...legacyCustomProducts, ...customProducts].map(normalizeProduct);
+  const seenProductNames = new Set();
+  const normalizedProducts = [...legacyCustomProducts, ...customProducts]
+    .map(normalizeProduct)
+    .filter((product) => {
+      const name = String(product.name || '').trim().toLowerCase();
+      if (!name) {
+        return true;
+      }
+      if (seenProductNames.has(name)) {
+        return false;
+      }
+      seenProductNames.add(name);
+      return true;
+    });
+
   const standaloneProducts = normalizedProducts.filter((product) => !product.baseProductId);
   const extensionProducts = normalizedProducts.filter((product) => product.baseProductId);
 
