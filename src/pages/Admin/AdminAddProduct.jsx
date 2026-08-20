@@ -320,7 +320,7 @@ function AdminAddProduct() {
     // An explicit empty images array means the admin removed every image.
     // Only legacy records without an images array inherit a fallback image.
     images: Array.isArray(variety.images) ? variety.images : (variety.image ? [variety.image] : (fallbackImage ? [fallbackImage] : [])),
-    image: Array.isArray(variety.images) ? (variety.images[0] || '') : (variety.image || fallbackImage || '/no-image.svg'),
+    image: Array.isArray(variety.images) ? (variety.images[0] || '') : (variety.image || fallbackImage || '/seed_bag.png'),
     benefits: cleanStringArray(variety.benefits),
     Parameters: cleanDetailArray(variety.Parameters),
     ObservableTraits: cleanDetailArray(variety.ObservableTraits),
@@ -350,20 +350,13 @@ function AdminAddProduct() {
     setIsSaving(true);
 
     try {
-      const cleanProductName = String(product.name || '').trim();
-      if (!cleanProductName) {
+      if (!product.name) {
         throw new Error('Crop name is required.');
       }
 
-      const duplicateName = products.some((item) => String(item.name || '').trim().toLowerCase() === cleanProductName.toLowerCase());
-      if (duplicateName) {
-        throw new Error(`A crop named "${cleanProductName}" already exists. Rename it or select the existing crop to add varieties.`);
-      }
-
-      const productImage = await uploadImage(product.image || '/no-image.svg');
+      const productImage = await uploadImage(product.image || '/seed_bag.png');
       const savedProduct = await createProduct({
         ...product,
-        name: cleanProductName,
         image: productImage,
         features: [],
         varietiesList: [],
