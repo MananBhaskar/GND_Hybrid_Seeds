@@ -82,7 +82,7 @@ function ProductDetails() {
           {product.varietiesList && product.varietiesList.map((variety, idx) => (
             <div key={idx} className="sub-product-card">
               <div className="sub-product-image-wrap">
-                <img src={variety.images?.[0] || variety.image || product.image} alt={variety.name} className="sub-product-img" />
+                <img src={variety.images?.[0] || variety.image || '/no-image.svg'} alt={variety.name} className="sub-product-img" />
               </div>
               <h4>{variety.name}</h4>
 

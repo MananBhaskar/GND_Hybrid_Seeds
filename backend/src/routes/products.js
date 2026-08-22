@@ -169,7 +169,7 @@ router.get("/", asyncHandler(async (req, res) => {
 
 router.post("/", adminAuth, asyncHandler(async (req, res) => {
   const { name, category, image, features = [], varietiesList = [] } = req.body;
-  const productImage = image || "/seed_bag.png";
+  const productImage = image || "";
 
   const product = await Product.create({
     name,

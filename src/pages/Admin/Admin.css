@@ -528,6 +528,19 @@
   object-fit: cover;
 }
 
+.admin-image-empty {
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
 .crop-image-item {
   display: flex;
   align-items: flex-start;

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AdminSidebar from './AdminSidebar';
-import { Edit3, Trash2 } from 'lucide-react';
+import { Edit3, ImageOff, Trash2 } from 'lucide-react';
 import {
   addVarietyToProduct,
   createProduct,
@@ -147,6 +147,12 @@ function VarietyEditor({
               </button>
             </div>
           ))}
+          {!(variety.images || []).length && (
+            <div className="admin-image-empty" aria-label="No image selected">
+              <ImageOff size={28} />
+              <span>No image selected</span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -281,7 +287,7 @@ function AdminAddProduct() {
     setSingleVariety((currentVariety) => ({
       ...currentVariety,
       cropName: selectedProduct.name,
-      image: currentVariety.image || selectedProduct.image || '',
+      image: currentVariety.image || '',
     }));
   }, [selectedProduct]);
 
@@ -367,7 +373,7 @@ function AdminAddProduct() {
         throw new Error('Crop name is required.');
       }
 
-      const productImage = await uploadImage(product.image || '/seed_bag.png');
+      const productImage = product.image ? await uploadImage(product.image) : '';
       const savedProduct = await createProduct({
         ...product,
         image: productImage,
@@ -406,7 +412,7 @@ function AdminAddProduct() {
 
       const refreshedProducts = await refreshProducts();
       setProducts(refreshedProducts);
-      setSingleVariety(makeEmptyVariety(selectedProduct.name, selectedProduct.image));
+      setSingleVariety(makeEmptyVariety(selectedProduct.name));
       setSuccessMsg(`New variety added to ${selectedProduct.name}.`);
     } catch (error) {
       setErrorMsg(error.message || 'Could not add variety.');
@@ -598,7 +604,7 @@ function AdminAddProduct() {
                     const nextProductId = event.target.value;
                     const nextProduct = products.find((item) => String(item.id) === String(nextProductId));
                     setSelectedProductId(nextProductId);
-                    setSingleVariety(makeEmptyVariety(nextProduct?.name || '', nextProduct?.image || ''));
+                    setSingleVariety(makeEmptyVariety(nextProduct?.name || ''));
                   }}
                   required
                 >
@@ -614,7 +620,7 @@ function AdminAddProduct() {
                   title={`New ${selectedProduct.name} Variety`}
                   variety={singleVariety}
                   onChange={setSingleVariety}
-                  onRemove={() => setSingleVariety(makeEmptyVariety(selectedProduct.name, selectedProduct.image))}
+                  onRemove={() => setSingleVariety(makeEmptyVariety(selectedProduct.name))}
                   onImageChange={(event) =>
                     handleImageUpload(event, (image) => setSingleVariety({ ...singleVariety, images: [...(singleVariety.images || []), image] }))
                   }

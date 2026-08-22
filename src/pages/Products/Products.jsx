@@ -55,7 +55,7 @@ function Products() {
             .map((product) => (
             <Link key={product.id} to={productUrl(product)} className="product-card" style={{ textDecoration: 'none', color: 'inherit' }}>
               <div className="product-image-wrap">
-                <img src={product.image} alt={product.name} className="product-img" />
+                <img src={product.image || '/no-image.svg'} alt={product.name} className="product-img" />
               </div>
               <h4>{product.name}</h4>
               <p style={{ minHeight: 'auto', marginBottom: '1.5rem', fontWeight: '600', color: 'var(--primary-green)' }}>

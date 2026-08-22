@@ -33,7 +33,7 @@ const resolveImageUrl = (image) => {
 const normalizeProduct = (product) => ({
   ...product,
   id: product.id || product._id,
-  image: Object.prototype.hasOwnProperty.call(product, 'image') ? product.image : '/seed_bag.png',
+  image: Object.prototype.hasOwnProperty.call(product, 'image') ? product.image : '',
   varietiesList: product.varietiesList || [],
 });
 
@@ -80,9 +80,16 @@ export const mergeProducts = (customProducts = []) => {
 
     // Product extensions store edits to built-in crops, which otherwise only
     // exist in the frontend catalog.
-    baseProduct.name = product.name || baseProduct.name;
-    baseProduct.category = product.category || baseProduct.category;
-    if (Object.prototype.hasOwnProperty.call(product, 'image')) {
+    // Delete operations on built-in products create an extension record only
+    // to store deleted variety IDs. Its legacy placeholders must not replace
+    // the built-in product metadata.
+    if (product.name && product.name !== 'Existing Product') {
+      baseProduct.name = product.name;
+    }
+    if (product.category && product.category !== 'Existing Product') {
+      baseProduct.category = product.category;
+    }
+    if (product.image && product.image !== '/seed_bag.png') {
       baseProduct.image = product.image;
     }
 
