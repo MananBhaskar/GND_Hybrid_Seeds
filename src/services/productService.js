@@ -8,6 +8,20 @@ const getAdminHeaders = () => ({
   'x-admin-token': localStorage.getItem('adminToken') || '',
 });
 
+const parseJsonResponse = async (response, fallbackMessage) => {
+  const contentType = response.headers.get('content-type') || '';
+
+  if (contentType.includes('application/json')) {
+    return response.json();
+  }
+
+  const message = (await response.text()).trim();
+  return {
+    success: false,
+    message: message || `${fallbackMessage} Server returned ${response.status}.`,
+  };
+};
+
 const resolveImageUrl = (image) => {
   if (!image || image.startsWith('data:') || image.startsWith('http') || image.startsWith('/')) {
     return image;
@@ -137,7 +151,7 @@ export const uploadImage = async (image) => {
     headers: getAdminHeaders(),
     body: JSON.stringify({ image }),
   });
-  const result = await response.json();
+  const result = await parseJsonResponse(response, 'Could not upload image.');
 
   if (!response.ok || !result.success) {
     throw new Error(result.message || 'Could not upload image.');
@@ -170,7 +184,7 @@ export const addVarietyToProduct = async (productId, payload) => {
     headers: getAdminHeaders(),
     body: JSON.stringify(payload),
   });
-  const result = await response.json();
+  const result = await parseJsonResponse(response, 'Could not add variety.');
 
   if (!response.ok || !result.success) {
     throw new Error(result.message || 'Could not add variety.');
