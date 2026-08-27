@@ -373,6 +373,12 @@ function AdminAddProduct() {
         throw new Error('Crop name is required.');
       }
 
+      const cropNameTrimmed = product.name.trim().toLowerCase();
+      const cropExists = products.some((p) => p.name.trim().toLowerCase() === cropNameTrimmed && !p.isDeleted);
+      if (cropExists) {
+        throw new Error('Crop already exists!');
+      }
+
       const productImage = product.image ? await uploadImage(product.image) : '';
       const savedProduct = await createProduct({
         ...product,
@@ -400,6 +406,18 @@ function AdminAddProduct() {
     try {
       if (!selectedProduct) {
         throw new Error('Please select an existing crop.');
+      }
+
+      if (!singleVariety.name) {
+        throw new Error('Variety name is required.');
+      }
+
+      const varietyNameTrimmed = singleVariety.name.trim().toLowerCase();
+      const varietyExists = selectedProduct.varietiesList?.some(
+        (v) => v.name.trim().toLowerCase() === varietyNameTrimmed
+      );
+      if (varietyExists) {
+        throw new Error('Variety already exists!');
       }
 
       const variety = await prepareVarietyForSave(singleVariety, selectedProduct.name, selectedProduct.image);
@@ -495,6 +513,18 @@ function AdminAddProduct() {
     setIsSaving(true);
 
     try {
+      if (!editingVariety.name) {
+        throw new Error('Variety name is required.');
+      }
+
+      const varietyNameTrimmed = editingVariety.name.trim().toLowerCase();
+      const varietyExists = selectedManageProduct.varietiesList?.some(
+        (v) => v.varietyId !== editingVariety.varietyId && v.name.trim().toLowerCase() === varietyNameTrimmed
+      );
+      if (varietyExists) {
+        throw new Error('Another variety with this name already exists!');
+      }
+
       const prepared = await prepareVarietyForSave(editingVariety, selectedManageProduct.name, selectedManageProduct.image);
       await updateVariety(selectedManageProduct.id, prepared.varietyId || editingVariety.varietyId, {
         variety: prepared,
@@ -528,6 +558,20 @@ function AdminAddProduct() {
     setIsSaving(true);
 
     try {
+      if (!editingProduct.name) {
+        throw new Error('Crop name is required.');
+      }
+
+      const cropNameTrimmed = editingProduct.name.trim().toLowerCase();
+      const cropExists = products.some((p) => 
+        String(p.id) !== String(selectedManageProduct.id) && 
+        p.name.trim().toLowerCase() === cropNameTrimmed && 
+        !p.isDeleted
+      );
+      if (cropExists) {
+        throw new Error('Another crop with this name already exists!');
+      }
+
       const image = editingProduct.image;
       const uploadedImage = image && image.startsWith && image.startsWith('data:') ? await uploadImage(image) : image;
 

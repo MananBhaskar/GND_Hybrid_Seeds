@@ -81,15 +81,237 @@
   background-color: #f5f5f5;
 }
 
+/* SECTION: MEMORIAL */
+.memorial-section {
+  padding: 6rem 5%;
+  background: linear-gradient(135deg, #ffffff 0%, #f7faf7 100%);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.memorial-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr;
+  gap: 5rem;
+  align-items: stretch;
+}
+
+.memorial-image-col {
+  position: relative;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.memorial-image-wrapper {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.06);
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+  display: flex;
+  flex-grow: 1;
+  height: 100%;
+}
+
+.memorial-image-wrapper:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18), 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+.memorial-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.memorial-text-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.memorial-badge {
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--primary-green);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+}
+
+.memorial-text-col h2 {
+  font-size: 2.5rem;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.memorial-highlight {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: var(--text-dark);
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+  border-left: 4px solid var(--primary-green);
+  padding-left: 1.25rem;
+}
+
+.memorial-body-text {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-gray);
+  margin-bottom: 1.25rem;
+}
+
+/* SECTION: CONTINUING VISION */
+.continuing-vision-section {
+  padding: 6rem 5%;
+  background-color: #ffffff;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.vision-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.vision-badge {
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--primary-green);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+}
+
+.vision-container h2 {
+  font-size: 2.75rem;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.vision-lead {
+  font-size: 1.2rem;
+  line-height: 1.75;
+  color: var(--text-gray);
+  max-width: 800px;
+  margin: 0 auto 3.5rem auto;
+}
+
+.vision-traits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 4.5rem;
+}
+
+.trait-card {
+  background: var(--light-green);
+  border-radius: 12px;
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s ease;
+  border: 1px solid rgba(13, 106, 53, 0.08);
+}
+
+.trait-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(13, 106, 53, 0.12);
+}
+
+.trait-icon-wrapper {
+  width: 40px;
+  height: 40px;
+  background-color: var(--primary-green);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(13, 106, 53, 0.2);
+}
+
+.trait-card h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.trait-card.highlight {
+  grid-column: span 3;
+  flex-direction: row;
+  padding: 1.5rem 2.5rem;
+}
+
+.trait-card.highlight .trait-icon-wrapper {
+  flex-shrink: 0;
+}
+
+.vision-quote-wrapper {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.vision-quote-card {
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--accent-green) 100%);
+  border-radius: 16px;
+  padding: 2.25rem 3rem;
+  box-shadow: 0 15px 35px rgba(13, 106, 53, 0.15);
+  position: relative;
+  overflow: hidden;
+  border: none;
+}
+
+.vision-quote-card p {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: white;
+  font-style: italic;
+  line-height: 1.5;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.vision-quote-card::before {
+  content: '"';
+  position: absolute;
+  top: -20px;
+  left: 20px;
+  font-size: 10rem;
+  color: rgba(255, 255, 255, 0.08);
+  font-family: serif;
+  z-index: 1;
+  line-height: 1;
+}
+
 /* SECTION: COMMITMENT */
 .commitment-section {
   padding: 6rem 5%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
   background-color: #fffafb;
   /* Very light pink/gray */
+}
+
+.commitment-text {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .commitment-images {
@@ -392,6 +614,24 @@
 /* RESPONSIVE */
 @media (max-width: 1024px) {
 
+  .memorial-container {
+    gap: 3rem;
+    grid-template-columns: 1.1fr 1.9fr;
+  }
+
+  .memorial-text-col h2 {
+    font-size: 2.25rem;
+  }
+
+  .vision-traits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .trait-card.highlight {
+    grid-column: span 2;
+  }
+
   .commitment-section,
   .impact-section {
     display: flex;
@@ -411,11 +651,64 @@
 
 @media (max-width: 768px) {
   .about-hero,
+  .memorial-section,
+  .continuing-vision-section,
   .commitment-section,
   .process-section,
   .impact-section,
   .vision-section {
     padding: 4rem 1.25rem;
+  }
+
+  .memorial-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .memorial-image-col {
+    max-width: 420px;
+    margin: 0 auto;
+    height: auto;
+    display: block;
+  }
+
+  .memorial-image-wrapper {
+    height: auto;
+  }
+
+  .memorial-img {
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .vision-container h2 {
+    font-size: 2rem;
+  }
+
+  .vision-lead {
+    margin-bottom: 2.5rem;
+    font-size: 1.05rem;
+  }
+
+  .vision-traits-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .trait-card.highlight {
+    grid-column: span 1;
+    flex-direction: column;
+    text-align: center;
+    padding: 1.75rem 1.5rem;
+  }
+
+  .vision-quote-card {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .vision-quote-card p {
+    font-size: 1.15rem;
   }
 
   .about-hero {

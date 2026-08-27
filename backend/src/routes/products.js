@@ -48,6 +48,18 @@ router.put("/:productId", adminAuth, asyncHandler(async (req, res) => {
   const { name, category, image, features } = req.body;
   const hasImage = Object.prototype.hasOwnProperty.call(req.body, 'image');
 
+  if (name) {
+    const existingProduct = await Product.findOne({
+      _id: { $ne: mongoose.Types.ObjectId.isValid(productId) ? productId : new mongoose.Types.ObjectId() },
+      baseProductId: { $ne: String(productId) },
+      name: { $regex: new RegExp(`^${name.trim().replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')}$`, "i") },
+      isDeleted: { $ne: true }
+    });
+    if (existingProduct) {
+      return res.status(400).json({ success: false, message: "Another crop with this name already exists!" });
+    }
+  }
+
   if (mongoose.Types.ObjectId.isValid(productId)) {
     const updated = await Product.findByIdAndUpdate(productId, {
       ...(name ? { name } : {}),
@@ -89,9 +101,11 @@ router.put('/:productId/varieties/:varietyId', adminAuth, asyncHandler(async (re
   const { productId, varietyId } = req.params;
   const { variety, productName, productImage } = req.body;
 
-  if (!variety) {
-    return res.status(400).json({ success: false, message: 'Variety payload is required' });
+  if (!variety || !variety.name) {
+    return res.status(400).json({ success: false, message: 'Variety name is required' });
   }
+
+  const varietyNameTrimmed = variety.name.trim().toLowerCase();
 
   // The URL identifies the variety being edited. Do not allow an edit to
   // silently acquire a new ID and become a second variety.
@@ -105,6 +119,13 @@ router.put('/:productId/varieties/:varietyId', adminAuth, asyncHandler(async (re
   if (mongoose.Types.ObjectId.isValid(productId)) {
     const product = await Product.findById(productId);
     if (product) {
+      const varietyExists = (product.varietiesList || []).some(
+        (v) => v.varietyId !== varietyId && v.name.trim().toLowerCase() === varietyNameTrimmed
+      );
+      if (varietyExists) {
+        return res.status(400).json({ success: false, message: "Another variety with this name already exists!" });
+      }
+
       const idx = (product.varietiesList || []).findIndex((v) => v.varietyId === varietyId);
       if (idx !== -1) {
         product.varietiesList = product.varietiesList.filter((v) => v.varietyId !== varietyId);
@@ -125,6 +146,13 @@ router.put('/:productId/varieties/:varietyId', adminAuth, asyncHandler(async (re
   // extension document. An edit must find and replace that entry, never push.
   const ext = await Product.findOne({ baseProductId: String(productId) });
   if (ext) {
+    const varietyExists = (ext.varietiesList || []).some(
+      (v) => v.varietyId !== varietyId && v.name.trim().toLowerCase() === varietyNameTrimmed
+    );
+    if (varietyExists) {
+      return res.status(400).json({ success: false, message: "Another variety with this name already exists!" });
+    }
+
     const idx = (ext.varietiesList || []).findIndex((v) => v.varietyId === varietyId);
     if (idx !== -1) {
       ext.varietiesList = ext.varietiesList.filter((v) => v.varietyId !== varietyId);
@@ -169,6 +197,23 @@ router.get("/", asyncHandler(async (req, res) => {
 
 router.post("/", adminAuth, asyncHandler(async (req, res) => {
   const { name, category, image, features = [], varietiesList = [] } = req.body;
+  
+  if (!name) {
+    return res.status(400).json({ success: false, message: "Crop name is required." });
+  }
+
+  const existingProduct = await Product.findOne({
+    name: { $regex: new RegExp(`^${name.trim().replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')}$`, "i") },
+    isDeleted: { $ne: true }
+  });
+
+  if (existingProduct) {
+    return res.status(400).json({
+      success: false,
+      message: "Crop already exists!"
+    });
+  }
+
   const productImage = image || "";
 
   const product = await Product.create({
@@ -190,18 +235,27 @@ router.post("/:productId/varieties", adminAuth, asyncHandler(async (req, res) =>
   const { productId } = req.params;
   const { productName, productImage, variety } = req.body;
 
-  if (!variety) {
+  if (!variety || !variety.name) {
     return res.status(400).json({
       success: false,
-      message: "Variety details are required",
+      message: "Variety name is required",
     });
   }
+
+  const varietyNameTrimmed = variety.name.trim().toLowerCase();
 
   const product = mongoose.Types.ObjectId.isValid(productId)
     ? await Product.findById(productId)
     : null;
 
   if (product) {
+    const varietyExists = (product.varietiesList || []).some(
+      (v) => v.name.trim().toLowerCase() === varietyNameTrimmed
+    );
+    if (varietyExists) {
+      return res.status(400).json({ success: false, message: "Variety already exists!" });
+    }
+
     product.varietiesList.push(makeVariety(variety, product.name, product.image));
     await product.save();
     return res.status(201).json({
@@ -209,6 +263,16 @@ router.post("/:productId/varieties", adminAuth, asyncHandler(async (req, res) =>
       message: "Variety added successfully",
       product,
     });
+  }
+
+  const ext = await Product.findOne({ baseProductId: String(productId) });
+  if (ext) {
+    const varietyExists = (ext.varietiesList || []).some(
+      (v) => v.name.trim().toLowerCase() === varietyNameTrimmed
+    );
+    if (varietyExists) {
+      return res.status(400).json({ success: false, message: "Variety already exists!" });
+    }
   }
 
   const extension = await Product.findOneAndUpdate(
