@@ -20,6 +20,41 @@ const cleanDetailItems = (items = []) =>
     }))
     .filter((item) => item.label || item.value);
 
+const normalizeCropName = (name = "") =>
+  String(name)
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "");
+
+const findDuplicateCrop = (products, name, excludedProductId = null) => {
+  const normalizedName = normalizeCropName(name);
+
+  if (!normalizedName) {
+    return null;
+  }
+
+  return products.find((product) => {
+    const productId = product.id || product._id || product.baseProductId;
+
+    return (
+      normalizeCropName(product.name) === normalizedName &&
+      String(productId) !== String(excludedProductId) &&
+      String(product.baseProductId || "") !== String(excludedProductId) &&
+      product.isDeleted !== true
+    );
+  });
+};
+
+const findDuplicateKnownCropName = (names = [], name) => {
+  const normalizedName = normalizeCropName(name);
+
+  if (!normalizedName || !Array.isArray(names)) {
+    return null;
+  }
+
+  return names.find((knownName) => normalizeCropName(knownName) === normalizedName);
+};
+
 const makeVariety = (variety, fallbackCropName, fallbackImage) => {
   const hasImagesField = Array.isArray(variety.images);
   const images = hasImagesField
@@ -45,24 +80,30 @@ const makeVariety = (variety, fallbackCropName, fallbackImage) => {
 // Update product details
 router.put("/:productId", adminAuth, asyncHandler(async (req, res) => {
   const { productId } = req.params;
-  const { name, category, image, features } = req.body;
+  const { name, category, image, features, existingCropNames = [] } = req.body;
   const hasImage = Object.prototype.hasOwnProperty.call(req.body, 'image');
 
+  if (name && !name.trim()) {
+    return res.status(400).json({ success: false, message: "Crop name is required." });
+  }
+
   if (name) {
-    const existingProduct = await Product.findOne({
-      _id: { $ne: mongoose.Types.ObjectId.isValid(productId) ? productId : new mongoose.Types.ObjectId() },
-      baseProductId: { $ne: String(productId) },
-      name: { $regex: new RegExp(`^${name.trim().replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')}$`, "i") },
-      isDeleted: { $ne: true }
-    });
+    const products = await Product.find({ isDeleted: { $ne: true } });
+    const existingProduct = findDuplicateCrop(products, name, productId);
+    const knownProductName = findDuplicateKnownCropName(existingCropNames, name);
+
     if (existingProduct) {
-      return res.status(400).json({ success: false, message: "Another crop with this name already exists!" });
+      return res.status(400).json({ success: false, message: `Another crop with this name already exists: ${existingProduct.name}.` });
+    }
+
+    if (knownProductName) {
+      return res.status(400).json({ success: false, message: `Another crop with this name already exists: ${knownProductName}.` });
     }
   }
 
   if (mongoose.Types.ObjectId.isValid(productId)) {
     const updated = await Product.findByIdAndUpdate(productId, {
-      ...(name ? { name } : {}),
+      ...(name ? { name: name.trim() } : {}),
       ...(category ? { category } : {}),
       ...(hasImage ? { image } : {}),
       ...(features ? { features: cleanStringArray(features) } : {}),
@@ -74,7 +115,7 @@ router.put("/:productId", adminAuth, asyncHandler(async (req, res) => {
   // update extension product (baseProductId)
   const extensionUpdates = {
     isDeleted: false,
-    ...(name ? { name } : {}),
+    ...(name ? { name: name.trim() } : {}),
     ...(category ? { category } : {}),
     ...(hasImage ? { image } : {}),
     ...(features ? { features: cleanStringArray(features) } : {}),
@@ -196,28 +237,34 @@ router.get("/", asyncHandler(async (req, res) => {
 }));
 
 router.post("/", adminAuth, asyncHandler(async (req, res) => {
-  const { name, category, image, features = [], varietiesList = [] } = req.body;
+  const { name, category, image, features = [], varietiesList = [], existingCropNames = [] } = req.body;
   
-  if (!name) {
+  if (!name || !name.trim()) {
     return res.status(400).json({ success: false, message: "Crop name is required." });
   }
 
-  const existingProduct = await Product.findOne({
-    name: { $regex: new RegExp(`^${name.trim().replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')}$`, "i") },
-    isDeleted: { $ne: true }
-  });
+  const products = await Product.find({ isDeleted: { $ne: true } });
+  const existingProduct = findDuplicateCrop(products, name);
+  const knownProductName = findDuplicateKnownCropName(existingCropNames, name);
 
   if (existingProduct) {
     return res.status(400).json({
       success: false,
-      message: "Crop already exists!"
+      message: `Crop with this name already exists: ${existingProduct.name}.`
+    });
+  }
+
+  if (knownProductName) {
+    return res.status(400).json({
+      success: false,
+      message: `Crop with this name already exists: ${knownProductName}.`
     });
   }
 
   const productImage = image || "";
 
   const product = await Product.create({
-    name,
+    name: name.trim(),
     category,
     image: productImage,
     features: cleanStringArray(features),

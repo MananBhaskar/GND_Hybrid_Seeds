@@ -47,6 +47,26 @@ const cleanDetailArray = (items) =>
     }))
     .filter((item) => item.label || item.value);
 
+const normalizeCropName = (name = '') =>
+  String(name)
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '');
+
+const findDuplicateCrop = (products, cropName, excludedProductId = null) => {
+  const normalizedCropName = normalizeCropName(cropName);
+
+  if (!normalizedCropName) {
+    return null;
+  }
+
+  return products.find((item) => (
+    normalizeCropName(item.name) === normalizedCropName &&
+    String(item.id) !== String(excludedProductId) &&
+    !item.isDeleted
+  ));
+};
+
 function VarietyEditor({
   variety,
   title,
@@ -369,22 +389,23 @@ function AdminAddProduct() {
     setIsSaving(true);
 
     try {
-      if (!product.name) {
+      if (!product.name.trim()) {
         throw new Error('Crop name is required.');
       }
 
-      const cropNameTrimmed = product.name.trim().toLowerCase();
-      const cropExists = products.some((p) => p.name.trim().toLowerCase() === cropNameTrimmed && !p.isDeleted);
-      if (cropExists) {
-        throw new Error('Crop already exists!');
+      const duplicateCrop = findDuplicateCrop(products, product.name);
+      if (duplicateCrop) {
+        throw new Error(`Crop with this name already exists: ${duplicateCrop.name}.`);
       }
 
       const productImage = product.image ? await uploadImage(product.image) : '';
       const savedProduct = await createProduct({
         ...product,
+        name: product.name.trim(),
         image: productImage,
         features: [],
         varietiesList: [],
+        existingCropNames: products.filter((item) => !item.isDeleted).map((item) => item.name),
       });
 
       setProducts((currentProducts) => [...currentProducts, { ...savedProduct, id: savedProduct.id || savedProduct._id }]);
@@ -558,27 +579,25 @@ function AdminAddProduct() {
     setIsSaving(true);
 
     try {
-      if (!editingProduct.name) {
+      if (!editingProduct.name.trim()) {
         throw new Error('Crop name is required.');
       }
 
-      const cropNameTrimmed = editingProduct.name.trim().toLowerCase();
-      const cropExists = products.some((p) => 
-        String(p.id) !== String(selectedManageProduct.id) && 
-        p.name.trim().toLowerCase() === cropNameTrimmed && 
-        !p.isDeleted
-      );
-      if (cropExists) {
-        throw new Error('Another crop with this name already exists!');
+      const duplicateCrop = findDuplicateCrop(products, editingProduct.name, selectedManageProduct.id);
+      if (duplicateCrop) {
+        throw new Error(`Another crop with this name already exists: ${duplicateCrop.name}.`);
       }
 
       const image = editingProduct.image;
       const uploadedImage = image && image.startsWith && image.startsWith('data:') ? await uploadImage(image) : image;
 
       await updateProduct(selectedManageProduct.id, {
-        name: editingProduct.name,
+        name: editingProduct.name.trim(),
         category: editingProduct.category,
         image: uploadedImage,
+        existingCropNames: products
+          .filter((item) => String(item.id) !== String(selectedManageProduct.id) && !item.isDeleted)
+          .map((item) => item.name),
       });
 
       const refreshed = await refreshProducts();
