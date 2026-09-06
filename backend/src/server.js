@@ -67,6 +67,9 @@ app.get("/api/health", (req, res) => {
   res.json({ success: true, message: "GND Seeds API is running" });
 });
 
+app.use("/api/admin", adminRoutes);
+app.use("/admin", adminRoutes);
+
 app.use(async (req, res, next) => {
   try {
     await connectDatabase();
@@ -76,13 +79,11 @@ app.use(async (req, res, next) => {
   }
 });
 
-app.use("/api/admin", adminRoutes);
 app.use("/api/inquiries", inquiryRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/uploads", uploadRoutes);
 app.use("/api/catalog", catalogRoutes);
 
-app.use("/admin", adminRoutes);
 app.use("/inquiries", inquiryRoutes);
 app.use("/products", productRoutes);
 app.use("/uploads", uploadRoutes);
