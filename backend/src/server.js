@@ -9,21 +9,67 @@ const productRoutes = require("./routes/products");
 const uploadRoutes = require("./routes/uploads");
 const catalogRoutes = require("./routes/catalog");
 
-dotenv.config();
+[
+  path.resolve(process.cwd(), ".env"),
+  path.join(__dirname, "..", ".env"),
+  path.join(__dirname, "..", "..", ".env"),
+].forEach((envPath) => {
+  dotenv.config({ path: envPath });
+});
 
 const app = express();
 const port = process.env.PORT || 5000;
+// const defaultAllowedOrigins = [
+//   "http://localhost:5173",
+//   "http://127.0.0.1:5173",
+//   "https://localhost:5173",
+//   "https://127.0.0.1:5173",
+// ];
+// const configuredAllowedOrigins = (process.env.CLIENT_URL || "")
+//   .split(",")
+//   .map((origin) => origin.trim())
+//   .filter(Boolean);
+// const allowedOrigins = new Set([...defaultAllowedOrigins, ...configuredAllowedOrigins]);
+// const allowedOriginPatterns = [
+//   /^https:\/\/gnd-hybrid-seeds(?:-[a-z0-9-]+)?\.vercel\.app$/i,
+// ];
+
+// const isAllowedOrigin = (origin) =>
+//   !origin ||
+//   allowedOrigins.has(origin) ||
+//   allowedOriginPatterns.some((pattern) => pattern.test(origin));
+
+// app.use(
+//   cors({
+//     origin(origin, callback) {
+//       if (isAllowedOrigin(origin)) {
+//         return callback(null, true);
+//       }
+
+//       return callback(new Error("Not allowed by CORS"));
+//     },
+//     credentials: true,
+//   })
+// );
+
+
 const defaultAllowedOrigins = [
   "http://localhost:5173",
   "http://127.0.0.1:5173",
   "https://localhost:5173",
   "https://127.0.0.1:5173",
 ];
+
 const configuredAllowedOrigins = (process.env.CLIENT_URL || "")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
-const allowedOrigins = new Set([...defaultAllowedOrigins, ...configuredAllowedOrigins]);
+
+const allowedOrigins = new Set([
+  ...defaultAllowedOrigins,
+  ...configuredAllowedOrigins,
+]);
+
 const allowedOriginPatterns = [
   /^https:\/\/gnd-hybrid-seeds(?:-[a-z0-9-]+)?\.vercel\.app$/i,
 ];
@@ -45,6 +91,8 @@ app.use(
     credentials: true,
   })
 );
+
+
 app.use(express.json({ limit: "110mb" }));
 app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
 
@@ -117,16 +165,13 @@ app.use((error, req, res, next) => {
 });
 
 if (require.main === module) {
-  connectDatabase()
-    .then(() => {
-      app.listen(port, () => {
-        console.log(`GND Seeds API running on port ${port}`);
-      });
-    })
-    .catch((error) => {
-      console.error("Database connection failed:", error.message);
-      process.exit(1);
-    });
+  app.listen(port, () => {
+    console.log(`GND Seeds API running on port ${port}`);
+  });
+
+  connectDatabase().catch((error) => {
+    console.error("Database connection failed:", error.message);
+  });
 }
 
 module.exports = app;
