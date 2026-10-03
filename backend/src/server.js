@@ -86,6 +86,8 @@ app.use(
         return callback(null, true);
       }
 
+      console.log("Blocked CORS origin:", origin);
+
       return callback(new Error("Not allowed by CORS"));
     },
     credentials: true,
